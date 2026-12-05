@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Cadence</string>
+
+    <!-- Navegación -->
+    <string name="nav_radio">Radio</string>
+    <string name="nav_music">Música</string>
+    <string name="nav_now_playing">Reproduciendo</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Reanudar -->
+    <string name="last_played_prefix">Última reproducción: %1$s</string>
+    <string name="last_played_empty">Aún no se ha reproducido ningún elemento reciente</string>
+    <string name="play_last_played">Reanudar</string>
+
+    <!-- Radio -->
+    <string name="radio_title">Emisoras de radio</string>
+    <string name="radio_live_indicator">Transmisión en directo</string>
+    <string name="radio_buffering">Almacenando en búfer...</string>
+    <string name="radio_retry_status">Restableciendo conexión... Intento %1$d de %2$d</string>
+    <string name="radio_error_failed">La conexión con la transmisión falló tras 5 intentos. Comprueba tu conexión a internet.</string>
+    <string name="radio_search_hint">Buscar emisora...</string>
+    <string name="radio_empty_search">No se encontraron emisoras de radio</string>
+    <string name="radio_station_count">%1$d emisoras</string>
+    <string name="radio_group_nl">Países Bajos</string>
+    <string name="radio_group_gb">Reino Unido</string>
+    <string name="radio_group_us">Estados Unidos</string>
+    <string name="radio_group_xmas">Navidad</string>
+    <string name="radio_station_npo1">NPO Radio 1 (NOS)</string>
+    <string name="radio_station_npo2">NPO Radio 2</string>
+    <string name="radio_station_538">Radio 538</string>
+    <string name="radio_station_sky">Sky Radio</string>
+    <string name="radio_station_qmusic">Qmusic</string>
+
+    <!-- Música -->
+    <string name="music_title">Música local</string>
+    <string name="music_search_hint">Buscar título, artista o álbum...</string>
+    <string name="music_empty">No se encontraron archivos de música en /sdcard/Music.</string>
+    <string name="music_sort_by">Ordenar por</string>
+    <string name="music_sort_title">Título</string>
+    <string name="music_sort_artist">Artista</string>
+    <string name="music_sort_album">Álbum</string>
+    <string name="unknown_artist">Artista desconocido</string>
+    <string name="unknown_album">Álbum desconocido</string>
+    <string name="unknown_title">Canción desconocida</string>
+    <string name="music_queue">Cola de reproducción</string>
+
+    <!-- Reproduciendo -->
+    <string name="now_playing_title">Reproduciendo</string>
+    <string name="now_playing_empty">No hay ningún elemento activo seleccionado</string>
+    <string name="now_playing_select_prompt">Elige una emisora de radio o una canción para reproducir.</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_previous">Canción anterior</string>
+    <string name="action_next">Siguiente canción</string>
+    <string name="action_shuffle">Aleatorio</string>
+    <string name="action_repeat">Repetir</string>
+    <string name="sleep_timer">Temporizador de apagado</string>
+    <string name="sleep_timer_off">Temporizador desactivado</string>
+    <string name="sleep_timer_15">15 minutos</string>
+    <string name="sleep_timer_30">30 minutos</string>
+    <string name="sleep_timer_60">60 minutos</string>
+    <string name="sleep_timer_active">Temporizador activo: quedan %1$d min</string>
+    <string name="sleep_timer_dialog_title">Configurar temporizador</string>
+    <string name="sleep_timer_dialog_cancel">Desactivar</string>
+    <string name="back">Atrás</string>
+    <string name="close">Cerrar</string>
+    <string name="clear">Borrar</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_playback_header">Reproducción y conexión</string>
+    <string name="settings_bt_resume_title">Reanudar automáticamente con Bluetooth</string>
+    <string name="settings_bt_resume_desc">Reanuda la reproducción automáticamente en cuanto se conecta un dispositivo Bluetooth vinculado y no hay nada sonando.</string>
+    <string name="settings_boot_resume_title">Reanudar tras reiniciar el dispositivo</string>
+    <string name="settings_boot_resume_desc">Reanuda automáticamente el último elemento reproducido una vez el dispositivo haya arrancado por completo.</string>
+    <string name="settings_volume_title">Volumen predeterminado</string>
+    <string name="settings_volume_desc">El volumen de audio se deja completamente a los botones del sistema y la app no lo ajusta.</string>
+    <string name="settings_clear_resume_title">Borrar el último elemento reproducido</string>
+    <string name="settings_clear_resume_desc">Elimina el elemento guardado de la memoria.</string>
+    <string name="settings_clear_resume_button">Borrar elemento</string>
+    <string name="settings_clear_resume_done">El último elemento reproducido se ha borrado correctamente.</string>
+    <string name="settings_about_header">Información</string>
+    <string name="settings_app_version">Versión de la app: %1$s (compilación %2$d)</string>
+    <string name="settings_cast_status">Transmitir: %1$s</string>
+    <string name="settings_about_desc">Cadence para AOSP y GrapheneOS sin dependencias de servicios en la nube externos.</string>
+
+    <!-- Permisos -->
+    <string name="permission_audio_title">Acceso a archivos de audio</string>
+    <string name="permission_audio_desc">El permiso de archivos de audio es necesario para leer y reproducir tu colección musical desde la carpeta /sdcard/Music.</string>
+    <string name="permission_notification_title">Permitir notificaciones</string>
+    <string name="permission_notification_desc">Las notificaciones son necesarias para mostrar el reproductor multimedia en la pantalla de bloqueo y en el panel de notificaciones.</string>
+    <string name="permission_bluetooth_title">Permitir conexiones Bluetooth</string>
+    <string name="permission_bluetooth_desc">El permiso para dispositivos Bluetooth cercanos es necesario para reconocer dispositivos vinculados al conectarse.</string>
+    <string name="permission_grant_button">Conceder permiso</string>
+
+    <!-- Cast / Google Nest -->
+    <string name="cast_button_description">Conectar con dispositivo Cast</string>
+    <string name="cast_connected_to">Reproduciendo en: %1$s</string>
+    <string name="cast_action">Reproducir en dispositivo</string>
+    <string name="cast_dialog_title">Reproducir en</string>
+    <string name="cast_dialog_hint">Elige un Chromecast o un altavoz de Google en la misma red.</string>
+    <string name="cast_stop">Detener transmisión (volver a este dispositivo)</string>
+    <string name="cast_no_devices">No se encontraron dispositivos. Asegúrate de que el dispositivo esté encendido y en la misma red.</string>
+    <string name="cast_close">Cerrar</string>
+
+    <!-- Navegación y secciones principales de Grabaciones -->
+    <string name="nav_recordings">Grabaciones</string>
+    <string name="recordings_title">Grabaciones</string>
+    <string name="recordings_tab_planned">Grabaciones programadas</string>
+    <string name="recordings_tab_mass">Grabación masiva</string>
+    <string name="recordings_tab_recorded">Grabadas</string>
+    <string name="recordings_empty_planned">No hay grabaciones programadas.</string>
+    <string name="recordings_empty_recorded">Aún no hay grabaciones disponibles en Music/Opnames.</string>
+    <string name="recordings_exact_alarm_warning">El sistema no permite alarmas exactas. La hora de inicio de la grabación puede variar.</string>
+    <string name="recordings_grant_exact_alarm">Abrir ajustes</string>
+    <string name="recordings_delete_rule_title">Eliminar regla de grabación</string>
+    <string name="recordings_delete_rule_message">¿Seguro que deseas eliminar esta regla de grabación?</string>
+    <string name="recordings_delete_active_recording_message">Actualmente hay una grabación en curso para esta regla. ¿Seguro que deseas eliminar la regla y detener la grabación en curso?</string>
+    <string name="recordings_delete_confirm">Eliminar</string>
+    <string name="recordings_delete_cancel">Cancelar</string>
+    <string name="recordings_stop_recording">Detener grabación</string>
+    <string name="recordings_share">Compartir</string>
+    <string name="recordings_play">Reproducir</string>
+    <string name="recordings_duration">Duración: %1$s</string>
+    <string name="recordings_size">Tamaño: %1$s</string>
+    <string name="recordings_status_recording">Grabando...</string>
+    <string name="recordings_notification_channel">Grabaciones de radio</string>
+    <string name="recordings_notification_title">Grabación: %1$s</string>
+    <string name="recordings_notification_text">%1$s</string>
+    <string name="recordings_notification_stop">Detener</string>
+
+    <!-- Fase F4: cadenas de grabación masiva -->
+    <string name="mass_recording_title">Grabación masiva</string>
+    <string name="mass_recording_subtitle">Graba varias emisoras de radio a la vez en archivos de audio independientes.</string>
+    <string name="mass_recording_start">Iniciar grabación masiva</string>
+    <string name="mass_recording_start_count">Iniciar grabación masiva (%1$d)</string>
+    <string name="mass_recording_stop_all">Detener todas las grabaciones</string>
+    <string name="mass_recording_stop_all_count">Detener todo (%1$d activas)</string>
+    <string name="mass_recording_active_count">%1$d emisoras activas</string>
+    <string name="mass_recording_selected_count">%1$d seleccionadas</string>
+    <string name="mass_recording_select_all">Seleccionar todo</string>
+    <string name="mass_recording_deselect_all">Deseleccionar todo</string>
+    <string name="mass_recording_status_idle">Listo</string>
+    <string name="mass_recording_status_connecting">Conectando...</string>
+    <string name="mass_recording_status_recording">Grabando...</string>
+    <string name="mass_recording_status_stopped">Completado</string>
+    <string name="mass_recording_status_error">Error</string>
+    <string name="mass_recording_stop_station">Detener</string>
+    <string name="mass_recording_start_station">Grabar</string>
+    <string name="mass_recording_duration">Duración: %1$s</string>
+    <string name="mass_recording_bytes">Grabado: %1$s</string>
+    <string name="mass_recording_filter_all">Todas</string>
+    <string name="mass_recording_search_hint">Buscar emisora para grabación masiva...</string>
+    <string name="mass_recording_empty_selection">Selecciona una o más emisoras de radio para grabar simultáneamente.</string>
+    <string name="mass_recording_active_section">Grabaciones activas (%1$d)</string>
+    <string name="mass_recording_stations_section">Emisoras de radio (%1$d)</string>
+    <string name="mass_recording_notification_channel">Grabaciones masivas</string>
+    <string name="mass_recording_notification_title">Grabación masiva activa</string>
+    <string name="mass_recording_notification_text">Grabando %1$d emisoras de radio simultáneamente</string>
+    <string name="mass_recording_notification_stop_all">Detener todo</string>
+    <string name="mass_recording_starting">Iniciando grabaciones...</string>
+    <string name="mass_recording_total_bytes">Total: %1$s</string>
+    <string name="mass_recording_total_duration">Duración: %1$s</string>
+    <string name="mass_recording_active_banner">Grabación masiva activa: %1$d emisoras (%2$s)</string>
+    <string name="mass_recording_view_tab">Ver</string>
+    <string name="mass_recording_no_stations_found">No se encontraron emisoras de radio para \"%1$s\".</string>
+
+    <!-- Hoja inferior de grabación (EPG y temporizador) -->
+    <string name="recording_sheet_title">Programar grabación: %1$s</string>
+    <string name="recording_tab_programme">Grabar programa</string>
+    <string name="recording_tab_timer">Temporizador</string>
+    <string name="recording_epg_empty">No hay programación disponible - usa el temporizador</string>
+    <string name="recording_epg_loading">Obteniendo programación...</string>
+    <string name="recording_timer_start_time">Hora de inicio</string>
+    <string name="recording_timer_duration">Duración</string>
+    <string name="recording_timer_repeat">Repetición</string>
+    <string name="recording_repeat_once">Una vez</string>
+    <string name="recording_repeat_daily">Diariamente</string>
+    <string name="recording_repeat_weekly">Semanalmente</string>
+    <string name="recording_mode_programme">Programa</string>
+    <string name="recording_mode_timer">Temporizador</string>
+    <string name="recording_save_button">Guardar regla</string>
+    <string name="recording_saved_toast">Grabación programada correctamente</string>
+    <string name="recording_duration_15m">15 minutos</string>
+    <string name="recording_duration_30m">30 minutos</string>
+    <string name="recording_duration_45m">45 minutos</string>
+    <string name="recording_duration_60m">1 hora</string>
+    <string name="recording_duration_120m">2 horas</string>
+    <string name="recording_action_record">Grabar</string>
+
+    <!-- Guía de programación -->
+    <string name="nav_guide">Guía</string>
+    <string name="guide_title">Guía de programación</string>
+    <string name="guide_loading">Obteniendo programación...</string>
+    <string name="guide_empty">No se encontraron emisiones para este día.</string>
+    <string name="guide_error">No se pudo obtener la programación.</string>
+    <string name="guide_retry">Reintentar</string>
+    <string name="guide_today">Hoy</string>
+    <string name="guide_tomorrow">Mañana</string>
+    <string name="guide_day_after">Pasado mañana</string>
+    <string name="guide_now">Ahora</string>
+    <string name="guide_record">Grabar</string>
+    <string name="guide_listen">Escuchar</string>
+    <string name="guide_recorded">Grabación programada</string>
+    <string name="guide_hint">Solo las emisoras de NPO y Radio 538/Radio 10 publican una programación; en otras emisoras usa el temporizador.</string>
+
+    <!-- Ecualizador -->
+    <string name="equalizer_title">Ecualizador</string>
+    <string name="settings_equalizer_desc">Efectos de audio, refuerzo de graves y preajustes del ecualizador</string>
+    <string name="equalizer_switch_title">Ecualizador activado</string>
+    <string name="equalizer_presets_header">Preajustes</string>
+    <string name="equalizer_bands_header">Bandas de frecuencia</string>
+    <string name="equalizer_effects_header">Efectos de audio</string>
+    <string name="equalizer_bass_boost">Refuerzo de graves</string>
+    <string name="equalizer_virtualizer">Sonido espacial virtual</string>
+    <string name="equalizer_loudness">Refuerzo de volumen</string>
+    <string name="equalizer_reset">Restaurar valores predeterminados</string>
+    <string name="equalizer_cast_warning">El ecualizador está desactivado durante la transmisión. CastPlayer transmite directamente al dispositivo externo y no tiene sesión de audio local.</string>
+    <string name="equalizer_not_supported">El hardware de audio de este dispositivo no admite el ecualizador.</string>
+    <string name="eq_preset_flat">Plano</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_classical">Clásica</string>
+    <string name="eq_preset_bass">Graves</string>
+    <string name="eq_preset_vocal">Voz</string>
+    <string name="eq_preset_custom">Personalizado</string>
+
+    <!-- Favoritos / Lista de deseos -->
+    <string name="favorite_add">Añadir a favoritos</string>
+    <string name="favorite_remove">Quitar de favoritos</string>
+    <string name="radio_filter_favorites">Favoritas (%1$d)</string>
+    <string name="music_filter_favorites">Favoritas (%1$d)</string>
+    <string name="radio_empty_favorites">Aún no tienes emisoras de radio favoritas. Toca el icono de estrella de una emisora para añadirla.</string>
+    <string name="music_empty_favorites">Aún no tienes canciones favoritas. Toca el icono de estrella de una canción para añadirla.</string>
+
+    <!-- Fase 2: añadir y editar emisora -->
+    <string name="station_add_title">Añadir emisora</string>
+    <string name="station_edit_title">Editar emisora</string>
+    <string name="station_name_label">Nombre de la emisora</string>
+    <string name="station_name_hint">p. ej. Emisora Local</string>
+    <string name="station_url_label">URL de transmisión</string>
+    <string name="station_url_hint">https://... o http://...</string>
+    <string name="station_genre_label">Género / etiquetas (opcional)</string>
+    <string name="station_genre_hint">p. ej. pop, rock, noticias (separados por comas)</string>
+    <string name="station_country_label">País / Categoría</string>
+    <string name="station_save">Guardar</string>
+    <string name="station_cancel">Cancelar</string>
+    <string name="station_validating">Comprobando transmisión...</string>
+    <string name="station_custom_badge">Emisora propia</string>
+    <string name="station_action_edit">Editar emisora</string>
+    <string name="station_action_delete">Eliminar emisora</string>
+    <string name="station_delete_confirm_title">Eliminar emisora</string>
+    <string name="station_delete_confirm_message">¿Seguro que deseas eliminar \"%1$s\"?</string>
+    <string name="station_delete_confirm_action">Eliminar</string>
+    <string name="station_filter_custom">Emisoras propias (%1$d)</string>
+    <string name="station_empty_custom">Aún no has añadido emisoras propias. Toca el botón de abajo a la derecha para añadir una nueva emisora.</string>
+
+    <!-- Fase 2: errores de validación al comprobar la transmisión -->
+    <string name="station_add_error_name_empty">Introduce un nombre de emisora.</string>
+    <string name="station_add_error_url_empty">Introduce una URL de transmisión.</string>
+    <string name="station_add_error_invalid_protocol">La URL de transmisión debe empezar con http:// o https://.</string>
+    <string name="station_add_error_invalid_url">Dirección web no válida: %1$s</string>
+    <string name="station_add_error_redirect_failed">Falló la redirección de la transmisión.</string>
+    <string name="station_add_error_too_many_redirects">Demasiadas redirecciones (bucle de redirección).</string>
+    <string name="station_add_error_http_status">La transmisión no está disponible (estado HTTP %1$s).</string>
+    <string name="station_add_error_html_received">La URL indicada devuelve una página web (HTML) en lugar de una transmisión de audio.</string>
+    <string name="station_add_error_insufficient_bytes">No se encontró ninguna transmisión de audio válida (menos de 50 KB de bytes de audio o transmisión inactiva).</string>
+    <string name="station_add_error_unknown_host">No se pudo encontrar el servidor \"%1$s\". Comprueba la URL.</string>
+    <string name="station_add_error_timeout">Tiempo de espera agotado al conectar con la transmisión. El servidor no responde a tiempo.</string>
+    <string name="station_add_error_connection_failed">Falló la conexión con la transmisión: %1$s</string>
+
+    <!-- Fase 2: búsqueda y géneros -->
+    <string name="search_empty_title">No se encontró nada</string>
+    <string name="search_empty_radio_query">No se encontraron emisoras de radio para \"%1$s\".</string>
+    <string name="search_empty_music_query">No se encontraron canciones para \"%1$s\".</string>
+    <string name="search_clear">Borrar búsqueda</string>
+    <string name="genre_filter_all">Todos los géneros</string>
+
+    <string name="genre_chip_title">Géneros</string>
+    <string name="genre_empty_filter">No hay emisoras con los géneros seleccionados.</string>
+
+    <!-- Editar metadatos (ID3) de música local (Fase 7) -->
+    <string name="edit_tags_title">Editar canciones</string>
+    <string name="edit_tags_menu_action">Editar canción</string>
+    <string name="edit_tags_save">Guardar</string>
+    <string name="edit_tags_saving">Guardando...</string>
+    <string name="edit_tags_cancel">Cancelar</string>
+    <string name="edit_tags_success">Metadatos actualizados correctamente en MediaStore.</string>
+    <string name="edit_tags_field_title">Título</string>
+    <string name="edit_tags_field_artist">Artista</string>
+    <string name="edit_tags_field_album">Álbum</string>
+    <string name="edit_tags_field_genre">Género</string>
+    <string name="edit_tags_field_year">Año</string>
+    <string name="edit_tags_info_duration">Duración: %1$s</string>
+    <string name="edit_tags_info_id">ID: %1$d</string>
+    <string name="edit_tags_info_path">Archivo: %1$s</string>
+    <string name="edit_tags_permission_denied">No se concedió permiso para editar el archivo de audio. No se ha guardado nada.</string>
+    <string name="edit_tags_error_generic">Error al guardar los metadatos: %1$s</string>
+    <string name="edit_tags_not_found">No se pueden cargar los metadatos de esta canción desde MediaStore.</string>
+    <string name="edit_tags_info_footer">Los metadatos se guardan mediante Android MediaStore. En Android 11 y versiones posteriores, el sistema operativo solicita permiso mediante un diálogo del sistema.</string>
+    <string name="edit_tags_year_invalid">Introduce un año válido (p. ej. 2024).</string>
+    <string name="edit_tags_loading">Obteniendo metadatos...</string>
+
+    <!-- Widgets de pantalla de inicio -->
+    <string name="widget_standard_name">Cadence - Estándar</string>
+    <string name="widget_standard_desc">Control multimedia estándar con carátula, título, artista y botones de reproducción.</string>
+    <string name="widget_transparent_name">Cadence - Transparente</string>
+    <string name="widget_transparent_desc">Control multimedia transparente con carátula, título, artista y botones de reproducción.</string>
+    <string name="widget_card_name">Cadence - Tarjeta</string>
+    <string name="widget_card_desc">Control multimedia en forma de tarjeta con esquinas redondeadas.</string>
+    <string name="widget_small_name">Cadence - Pequeño (2x1)</string>
+    <string name="widget_small_desc">Widget compacto 2x1 con botón de reproducción y línea de título/emisora.</string>
+
+    <!-- Fase F3: ajustes de medios y transmisiones -->
+    <string name="settings_media_streams_title">Medios y transmisiones</string>
+    <string name="settings_media_streams_desc">Bitrate preferido para transmisiones de radio y ajustes de medios</string>
+    <string name="media_streams_title">Medios y transmisiones</string>
+    <string name="media_streams_bitrate_header">Transmisiones de radio y bitrate</string>
+    <string name="media_streams_bitrate_desc">Elige tu bitrate preferido para las transmisiones de radio. La app elige la variante de transmisión que mejor se ajuste de la emisora, o deja la elección a la emisora.</string>
+    <string name="bitrate_pref_auto_title">Dejar la elección a la emisora (predeterminado)</string>
+    <string name="bitrate_pref_auto_desc">Reproduce la transmisión de radio estándar recomendada por la emisora.</string>
+    <string name="bitrate_pref_low_title">Bitrate bajo (ahorro de datos)</string>
+    <string name="bitrate_pref_low_desc">≤ 96 kbps • Menos consumo de datos; ideal para desplazamientos y redes móviles.</string>
+    <string name="bitrate_pref_medium_title">Bitrate medio (equilibrado)</string>
+    <string name="bitrate_pref_medium_desc">~128 kbps • Buen equilibrio entre calidad de sonido y consumo de datos.</string>
+    <string name="bitrate_pref_high_title">Bitrate alto (mejor calidad)</string>
+    <string name="bitrate_pref_high_desc">≥ 192 kbps • Máxima calidad de audio para wifi y altavoces de alta gama.</string>
+    <string name="media_streams_preferences_header">Preferencias de medios</string>
+    <string name="pref_show_metadata_title">Mostrar metadatos y carátula</string>
+    <string name="pref_show_metadata_desc">Muestra el título, el artista y la carátula en la app, la notificación y los widgets.</string>
+    <string name="pref_pause_interruption_title">Pausar en interrupciones</string>
+    <string name="pref_pause_interruption_desc">Pausa la reproducción automáticamente cuando otras apps o notificaciones emiten sonido (enfoque de audio).</string>
+
+    <!-- Fase F5: grabación automática por lista de deseos -->
+    <string name="recordings_tab_wishlist">Lista de deseos</string>
+    <string name="wishlist_title">Lista de deseos y grabación automática</string>
+    <string name="wishlist_description">Configura tus artistas y canciones favoritas. En cuanto una emisora de radio reproduzca una canción coincidente, la app la grabará automáticamente.</string>
+    <string name="wishlist_auto_record_switch">Grabación automática de lista de deseos activada</string>
+    <string name="wishlist_auto_record_switch_desc">Graba automáticamente las canciones deseadas mientras escuchas la radio</string>
+    <string name="wishlist_tab_items">Canciones deseadas (%1$d)</string>
+    <string name="wishlist_tab_recorded">Elementos grabados (%1$d)</string>
+    <string name="wishlist_add_item">Añadir canción o artista</string>
+    <string name="wishlist_add_dialog_title">Añadir a la lista de deseos</string>
+    <string name="wishlist_add_artist_label">Artista</string>
+    <string name="wishlist_add_artist_hint">p. ej. Queen, Coldplay, Dua Lipa</string>
+    <string name="wishlist_add_title_label">Canción / Título (opcional)</string>
+    <string name="wishlist_add_title_hint">p. ej. Bohemian Rhapsody, Fix You</string>
+    <string name="wishlist_add_confirm">Añadir</string>
+    <string name="wishlist_add_cancel">Cancelar</string>
+    <string name="wishlist_add_error_empty">Introduce al menos un artista o título (mínimo 2 caracteres).</string>
+    <string name="wishlist_item_enabled">Activo</string>
+    <string name="wishlist_item_disabled">En pausa</string>
+    <string name="wishlist_match_count_zero">Aún no grabada</string>
+    <string name="wishlist_match_count_singular">Grabada %1$d vez</string>
+    <string name="wishlist_match_count_plural">Grabada %1$d veces</string>
+    <string name="wishlist_empty_items_title">No hay elementos en la lista de deseos</string>
+    <string name="wishlist_empty_items_desc">Añade artistas o canciones que quieras grabar automáticamente en cuanto suenen en la radio.</string>
+    <string name="wishlist_empty_recorded_title">Aún no se ha grabado ninguna canción</string>
+    <string name="wishlist_empty_recorded_desc">En cuanto se reconozca una canción deseada en la radio, el archivo grabado aparecerá aquí.</string>
+    <string name="wishlist_delete_item_title">Eliminar elemento de la lista de deseos</string>
+    <string name="wishlist_delete_item_message">¿Seguro que deseas eliminar \"%1$s\" de la lista de deseos?</string>
+    <string name="wishlist_delete_file_title">Eliminar grabación</string>
+    <string name="wishlist_delete_file_message">¿Seguro que deseas eliminar la grabación de \"%1$s\"?</string>
+    <string name="wishlist_active_recording_header">Grabando ahora (Lista de deseos)</string>
+    <string name="wishlist_active_recording_title">Grabación: %1$s</string>
+    <string name="wishlist_active_recording_station">Emisora: %1$s</string>
+    <string name="wishlist_active_recording_stop">Finalizar grabación</string>
+    <string name="wishlist_active_recording_duration">Duración: %1$s</string>
+    <string name="wishlist_active_recording_bytes">Grabado: %1$s</string>
+    <string name="wishlist_notification_channel">Grabación automática de lista de deseos</string>
+    <string name="wishlist_notification_title">Grabación automática de lista de deseos activa</string>
+    <string name="wishlist_notification_text">%1$s - %2$s (%3$s)</string>
+    <string name="wishlist_notification_starting">Iniciando grabación automática...</string>
+    <string name="wishlist_notification_stop">Detener</string>
+    <string name="wishlist_added_from_now_playing">Añadido a la lista de deseos: %1$s</string>
+    <string name="wishlist_now_playing_add">Añadir a la lista de deseos</string>
+    <string name="wishlist_badge">Lista de deseos</string>
+    <string name="wishlist_simulate_button">Probar reconocimiento</string>
+    <string name="wishlist_simulate_dialog_title">Simular metadatos de radio</string>
+    <string name="wishlist_simulate_dialog_desc">Prueba el reconocimiento y la grabación automática introduciendo un título de canción para la emisora actual.</string>
+    <string name="wishlist_simulate_dialog_confirm">Iniciar simulación</string>
+    <string name="wishlist_simulate_error_no_radio">Primero inicia una emisora de radio para probar el reconocimiento.</string>
+    <string name="wishlist_filter_search_hint">Buscar en la lista de deseos o en las grabaciones...</string>
+
+    <!-- Fase F8: planificador y despertador de radio -->
+    <string name="recordings_tab_planner">Planificación y alarmas</string>
+    <string name="schedule_action_type_label">Tipo de acción</string>
+    <string name="schedule_action_alarm">Alarma</string>
+    <string name="schedule_action_recording">Grabación</string>
+    <string name="schedule_action_both">Alarma y grabación</string>
+    <string name="schedule_action_alarm_desc">Inicia la emisora de radio elegida con pantalla de despertador</string>
+    <string name="schedule_action_recording_desc">Graba la emisión en segundo plano</string>
+    <string name="schedule_action_both_desc">Activa la alarma y graba la emisión</string>
+
+    <string name="schedule_repeat_weekdays">Días laborables (lun. - vie.)</string>
+    <string name="schedule_repeat_weekends">Fin de semana (sáb. - dom.)</string>
+    <string name="schedule_repeat_custom_days">Días personalizados</string>
+    <string name="schedule_days_header">Días de la semana</string>
+    <string name="day_mon_short">Lu</string>
+    <string name="day_tue_short">Ma</string>
+    <string name="day_wed_short">Mi</string>
+    <string name="day_thu_short">Ju</string>
+    <string name="day_fri_short">Vi</string>
+    <string name="day_sat_short">Sá</string>
+    <string name="day_sun_short">Do</string>
+
+    <string name="schedule_dialog_title_new">Nueva planificación o alarma</string>
+    <string name="schedule_dialog_title_edit">Editar planificación</string>
+    <string name="schedule_station_label">Emisora de radio</string>
+    <string name="schedule_station_select">Elige una emisora...</string>
+    <string name="schedule_time_label">Hora</string>
+    <string name="schedule_date_label">Fecha de inicio</string>
+    <string name="schedule_date_today">Hoy</string>
+    <string name="schedule_date_tomorrow">Mañana</string>
+    <string name="schedule_date_day_after_tomorrow">Pasado mañana</string>
+    <string name="schedule_date_pick">Elegir fecha...</string>
+    <string name="schedule_date_custom_chip">Elegido: %1$s</string>
+    <string name="schedule_default_alarm_title">Alarma %1$s</string>
+    <string name="schedule_next_execution_details">Siguiente: %1$s • %2$d min</string>
+    <string name="recording_start_now">Ahora</string>
+    <string name="recording_start_5m">+5 min</string>
+    <string name="recording_start_15m">+15 min</string>
+    <string name="schedule_duration_label">Duración</string>
+    <string name="schedule_duration_mins">%1$d min</string>
+    <string name="schedule_title_label">Descripción (opcional)</string>
+    <string name="schedule_title_hint">p. ej. Alarma matutina, Noticias de la tarde</string>
+    <string name="schedule_save_button">Guardar</string>
+    <string name="schedule_cancel_button">Cancelar</string>
+    <string name="schedule_toast_saved">Planificación guardada</string>
+    <string name="schedule_toast_deleted">Planificación eliminada</string>
+    <string name="schedule_add_button">Nueva alarma / planificación</string>
+    <string name="schedule_filter_all">Todas (%1$d)</string>
+    <string name="schedule_filter_alarms">Alarmas (%1$d)</string>
+    <string name="schedule_filter_recordings">Grabaciones (%1$d)</string>
+    <string name="schedule_switch_enabled">Activa</string>
+    <string name="schedule_switch_disabled">Desactivada</string>
+    <string name="schedule_next_execution">Siguiente: %1$s</string>
+    <string name="schedule_expired">Caducada</string>
+    <string name="schedule_test_alarm">Probar alarma</string>
+    <string name="schedule_empty_title">Aún no hay planificación ni alarma</string>
+    <string name="schedule_empty_desc">Configura una alarma para despertar con tu emisora de radio favorita, o planifica una emisión para grabarla.</string>
+
+    <!-- Pantalla de despertador / AlarmRingActivity -->
+    <string name="alarm_ring_title">Despertador de radio</string>
+    <string name="alarm_notification_title">Despertador de radio: %1$s</string>
+    <string name="alarm_notification_desc">La alarma está sonando. Toca para abrir o apagar.</string>
+    <string name="alarm_action_snooze">Posponer (5 min)</string>
+    <string name="alarm_action_snooze_10">Posponer (10 min)</string>
+    <string name="alarm_action_stop">Apagar alarma</string>
+    <string name="alarm_action_open_app">Seguir escuchando</string>
+    <string name="alarm_status_playing">La radio suena en directo</string>
+    <string name="alarm_status_connecting">Conectando con la radio...</string>
+    <string name="alarm_status_fallback">Señal de despertador alternativa activa</string>
+    <string name="alarm_snoozed_toast">Alarma pospuesta %1$d minutos</string>
+    <string name="alarm_stopped_toast">Alarma detenida</string>
+    <string name="alarm_channel_name">Despertador de radio</string>
+    <string name="alarm_channel_desc">Notificaciones y pantalla completa de despertador para la alarma de radio</string>
+
+    <!-- Android Auto y navegador multimedia del sistema (Fase F10) -->
+    <string name="auto_media_root">Cadence</string>
+    <string name="auto_tab_favorites">Favoritas</string>
+    <string name="auto_tab_radio">Radio</string>
+    <string name="auto_tab_music">Música</string>
+    <string name="auto_tab_recordings">Grabaciones</string>
+    <string name="auto_tab_recent">Reciente</string>
+    <string name="auto_tab_podcasts">Podcasts</string>
+    <string name="auto_podcast_downloaded">%1$d sin conexión</string>
+    <string name="auto_group_custom">Emisoras propias</string>
+    <string name="auto_favorites_fallback">Emisoras populares</string>
+    <string name="auto_live_radio">Radio en directo</string>
+    <string name="settings_android_auto_status">Android Auto: MediaLibraryService listo</string>
+
+    <!-- Fase F11: gestión completa de grabaciones y notificaciones -->
+    <string name="recordings_search_hint">Buscar en grabaciones (título, emisora, artista)...</string>
+    <string name="recordings_search_clear">Borrar búsqueda</string>
+    <string name="recordings_filter_all">Todas (%1$d)</string>
+    <string name="recordings_filter_radio">Radio (%1$d)</string>
+    <string name="recordings_filter_wishlist">Lista de deseos (%1$d)</string>
+    <string name="recordings_filter_external">Externas (%1$d)</string>
+    <string name="recordings_sort_label">Ordenar</string>
+    <string name="recordings_sort_date_desc">Más recientes primero</string>
+    <string name="recordings_sort_date_asc">Más antiguas primero</string>
+    <string name="recordings_sort_title_asc">Título (A - Z)</string>
+    <string name="recordings_sort_title_desc">Título (Z - A)</string>
+    <string name="recordings_sort_size_desc">Tamaño (mayor)</string>
+    <string name="recordings_sort_duration_desc">Duración (más larga)</string>
+    <string name="recordings_rename">Renombrar</string>
+    <string name="recordings_rename_title">Renombrar grabación</string>
+    <string name="recordings_rename_label">Nuevo nombre</string>
+    <string name="recordings_rename_confirm">Guardar</string>
+    <string name="recordings_rename_cancel">Cancelar</string>
+    <string name="recordings_rename_success">Grabación renombrada correctamente a %1$s</string>
+    <string name="recordings_rename_error">Error al renombrar. Comprueba el nombre del archivo.</string>
+    <string name="recordings_delete_title">Eliminar grabación</string>
+    <string name="recordings_delete_message">¿Seguro que deseas eliminar \'%1$s\'? El archivo de audio se borrará permanentemente.</string>
+    <string name="recordings_delete_success">Grabación eliminada</string>
+    <string name="recordings_badge_external">Externa</string>
+    <string name="recordings_badge_radio">Radio</string>
+    <string name="recordings_badge_wishlist">Lista de deseos</string>
+    <string name="recordings_total_count">%1$d grabaciones encontradas</string>
+    <string name="recordings_total_count_single">1 grabación encontrada</string>
+    <string name="recordings_empty_search">No se encontraron grabaciones para \'%1$s\'</string>
+    <string name="recordings_empty_filter">No se encontraron grabaciones en esta categoría.</string>
+    <string name="recordings_rescan">Volver a escanear grabaciones</string>
+    <string name="recordings_source_external_title">Grabación externa</string>
+    <string name="notification_action_stop">Detener</string>
+    <string name="notification_action_rewind">Retroceder 10s</string>
+    <string name="notification_action_forward">Avanzar 30s</string>
+    <string name="notification_action_prev_station">Emisora anterior</string>
+    <string name="notification_action_next_station">Siguiente emisora</string>
+    <string name="notification_subtext_radio">Radio en directo</string>
+    <string name="notification_subtext_track">Reproduciendo música</string>
+    <string name="notification_subtext_recording">Reproduciendo grabación</string>
+    <string name="settings_recording_management_status">Gestión de grabaciones: ResultatenProvider y BD activos</string>
+
+    <!-- Fase F12: pantalla de inicio personalizada ('Home') -->
+    <string name="nav_home">Inicio</string>
+    <string name="home_title">Inicio</string>
+    <string name="home_greeting_morning">Buenos días</string>
+    <string name="home_greeting_afternoon">Buenas tardes</string>
+    <string name="home_greeting_evening">Buenas tardes</string>
+    <string name="home_greeting_night">Buenas noches</string>
+    <string name="home_subtitle">Tu resumen personal de radio y música</string>
+    <string name="home_tile_favorites">Favoritas</string>
+    <string name="home_tile_favorites_desc">Acceso rápido a favoritas</string>
+    <string name="home_tile_favorites_count_sub">%1$d favoritas marcadas</string>
+    <string name="home_tile_recent">Reproducido recientemente</string>
+    <string name="home_tile_recent_desc">Reanudar lo último reproducido</string>
+    <string name="home_tile_recordings">Grabaciones</string>
+    <string name="home_tile_recordings_desc">Ver tus grabaciones</string>
+    <string name="home_tile_recordings_count_sub">%1$d grabaciones disponibles</string>
+    <string name="home_tile_stations">Emisoras</string>
+    <string name="home_tile_stations_desc">Todas las emisoras de radio</string>
+    <string name="home_tile_stations_count_sub">%1$d emisoras de radio</string>
+    <string name="home_badge_new">%1$d nueva(s)</string>
+    <string name="home_badge_new_single">1 nueva</string>
+    <string name="home_badge_count">%1$d</string>
+    <string name="home_badge_playing_now">Activo ahora</string>
+    <string name="home_badge_idle">Listo</string>
+    <string name="home_badge_resume">Reanudar</string>
+    <string name="home_now_playing_banner">Reproduciendo ahora • En directo</string>
+    <string name="home_now_playing_open">Ir al reproductor</string>
+    <string name="home_welcome_prompt">Elige una emisora de radio o una grabación para escuchar directamente.</string>
+    <string name="home_section_favorites">Emisoras favoritas</string>
+    <string name="home_section_popular">Emisoras de radio recomendadas</string>
+    <string name="home_section_recordings">Grabaciones recientes</string>
+    <string name="home_section_shortcuts">Accesos directos</string>
+    <string name="home_view_all_stations">Todas las emisoras</string>
+    <string name="home_view_all_recordings">Todas las grabaciones</string>
+    <string name="home_no_favorites_hint">Toca una emisora para reproducirla o márcala con una estrella como favorita.</string>
+    <string name="home_no_recordings_hint">Aún no se ha hecho ninguna grabación. Planifica una grabación desde la guía o inicia una grabación directamente.</string>
+    <string name="home_shortcut_guide">Guía</string>
+    <string name="home_shortcut_music">Música</string>
+    <string name="home_shortcut_mass">Grabación masiva</string>
+    <string name="home_shortcut_equalizer">Ecualizador</string>
+    <string name="home_badge_new_recording_tag">NUEVO</string>
+    <string name="settings_home_status">Pantalla de inicio: mosaicos e insignias personalizadas activos</string>
+
+    <!-- ========================================== -->
+    <!-- FASE F13: COMPARTIR, AJUSTES Y AYUDA        -->
+    <!-- ========================================== -->
+
+    <!-- Acciones de compartir (Android Share Intent) -->
+    <string name="share_action">Compartir</string>
+    <string name="podcast_notif_new_episodes">%1$d episodios nuevos</string>
+    <string name="podcast_notif_downloads_started">%1$d descargados</string>
+    <string name="podcast_inbox_tab">Bandeja</string>
+    <string name="podcast_inbox_title">Nuevos episodios</string>
+    <string name="podcast_inbox_empty">No hay episodios sin escuchar</string>
+    <string name="podcast_inbox_empty_desc">Los nuevos episodios de tus podcasts guardados aparecen aquí en cuanto estén disponibles.</string>
+    <string name="podcast_continue_listening">Seguir escuchando</string>
+    <string name="podcast_continue_empty">Nada que reanudar</string>
+    <string name="podcast_resume_at">Reanudar desde %1$s</string>
+    <string name="podcast_progress_remaining">Quedan %1$s</string>
+    <string name="podcast_progress_listened">Escuchado</string>
+    <string name="podcast_mark_unplayed">Marcar como no escuchado</string>
+    <string name="podcast_mark_played">Marcar como escuchado</string>
+    <string name="podcast_play_from_start">Reproducir desde el principio</string>
+    <string name="podcast_episode_resume">Reanudar</string>
+    <string name="podcast_header_new_badge">Nuevo</string>
+    <string name="podcast_settings_title">Ajustes de podcasts</string>
+    <string name="podcast_settings_autodownload">Descargas automáticas</string>
+    <string name="podcast_settings_autodownload_desc">Descarga nuevos episodios automáticamente en segundo plano.</string>
+    <string name="podcast_settings_count">Episodios por podcast</string>
+    <string name="podcast_settings_wifi_only">Descargar solo por Wi-Fi</string>
+    <string name="podcast_settings_wifi_only_desc">Evita el consumo de datos móviles.</string>
+    <string name="podcast_settings_notifications">Notificaciones de nuevos episodios</string>
+    <string name="podcast_settings_notifications_desc">Recibe una notificación cuando un podcast guardado publique un nuevo episodio.</string>
+    <string name="podcast_settings_interval">Intervalo de comprobación</string>
+    <string name="podcast_settings_interval_desc">Con qué frecuencia se comprueban los feeds.</string>
+    <string name="podcast_settings_interval_manual">Solo manual</string>
+    <string name="podcast_settings_interval_hours">Cada %1$d horas</string>
+    <string name="podcast_settings_check_now">Comprobar ahora</string>
+    <string name="podcast_settings_check_running">Comprobando...</string>
+    <string name="podcast_settings_storage">Almacenamiento</string>
+    <string name="podcast_settings_total_size">%1$s usados por %2$d episodios</string>
+    <string name="podcast_per_podcast_autodownload">Descargas automáticas</string>
+    <string name="podcast_per_podcast_autodownload_desc">Descargar nuevos episodios solo para este podcast.</string>
+    <string name="podcast_per_podcast_notifications">Notificaciones</string>
+    <string name="podcast_per_podcast_count">Cantidad: %1$d</string>
+    <string name="podcast_filter_all">Todo</string>
+    <string name="podcast_filter_unplayed">Sin escuchar</string>
+    <string name="podcast_filter_downloaded">Descargado</string>
+    <string name="podcast_filter_in_progress">En curso</string>
+    <string name="podcast_sort_newest">Más recientes primero</string>
+    <string name="podcast_sort_oldest">Más antiguos primero</string>
+    <string name="more_options">Más opciones</string>
+    <string name="share_station_action">Compartir emisora</string>
+    <string name="share_recording_action">Compartir grabación</string>
+    <string name="share_track_action">Compartir canción</string>
+    <string name="share_station_subject">Emisora de radio: %1$s</string>
+    <string name="share_station_text">¡Escucha %1$s a través de Cadence!\nTransmisión: %2$s</string>
+    <string name="share_station_text_with_desc">¡Escucha %1$s (%2$s) a través de Cadence!\nTransmisión: %3$s</string>
+    <string name="share_station_text_with_track">¡Escucha %1$s a través de Cadence!\nAhora en directo: %2$s\nTransmisión: %3$s</string>
+    <string name="share_recording_subject">Grabación: %1$s</string>
+    <string name="share_recording_text">Grabación de %1$s: \"%2$s\" a través de Cadence</string>
+    <string name="share_track_subject">Música: %1$s</string>
+    <string name="share_track_text">Escucha \"%1$s\" de %2$s a través de Cadence</string>
+    <string name="share_chooser_title">Compartir mediante…</string>
+    <string name="share_station_chooser_title">Compartir emisora mediante…</string>
+    <string name="share_recording_chooser_title">Compartir grabación mediante…</string>
+
+    <!-- Encabezados de sección en Ajustes -->
+    <string name="settings_subtitle">Gestión completa de audio, grabación y app conforme a Audials Play</string>
+    <string name="settings_section_equalizer">Ecualizador y audio</string>
+    <string name="settings_section_media_streams">Medios y transmisiones</string>
+    <string name="settings_section_playback">Reproducción y Bluetooth</string>
+    <string name="settings_section_recordings">Grabaciones y almacenamiento</string>
+    <string name="settings_section_planning">Planificación y alarma</string>
+    <string name="settings_section_favorites">Favoritas y biblioteca</string>
+    <string name="settings_section_help">Ayuda y manual</string>
+    <string name="settings_section_about">Acerca de y diagnóstico</string>
+
+    <!-- Ajustes del ecualizador -->
+    <string name="settings_eq_toggle_title">Activar ecualizador</string>
+    <string name="settings_eq_toggle_desc">Activa la ecualización de 5 bandas, el refuerzo de graves y el virtualizador.</string>
+    <string name="settings_eq_active_preset">Preajuste activo: %1$s</string>
+    <string name="settings_eq_effects_summary">Refuerzo de graves: %1$s • Espacial: %2$s • Ganancia: %3$s</string>
+    <string name="settings_eq_open_button">Ajustar ecualizador y efectos</string>
+    <string name="settings_eq_status_on">Activado</string>
+    <string name="settings_eq_status_off">Desactivado</string>
+
+    <!-- Ajustes de medios y transmisiones -->
+    <string name="settings_stream_quality_current">Calidad de transmisión: %1$s</string>
+    <string name="settings_stream_artwork_title">Metadatos y carátulas</string>
+    <string name="settings_stream_artwork_desc">Muestra el artista, los títulos y las carátulas en la app y en los widgets.</string>
+    <string name="settings_stream_pause_focus_title">Pausar en interrupciones de audio</string>
+    <string name="settings_stream_pause_focus_desc">Pausa la reproducción durante llamadas telefónicas u otras fuentes de sonido.</string>
+    <string name="settings_open_media_streams_button">Abrir ajustes de medios y transmisiones</string>
+
+    <!-- Ajustes de grabaciones y almacenamiento -->
+    <string name="settings_recordings_stats_title">Biblioteca de grabaciones</string>
+    <string name="settings_recordings_stats_summary">%1$d grabaciones guardadas (%2$s usados)</string>
+    <string name="settings_recordings_location_title">Ubicación de almacenamiento</string>
+    <string name="settings_recordings_location_desc">Guardadas en Music/Opnames (accesible mediante FileProvider).</string>
+    <string name="settings_recordings_mass_status">Grabación masiva: %1$s</string>
+    <string name="settings_recordings_mass_active">%1$d emisoras grabando simultáneamente</string>
+    <string name="settings_recordings_mass_idle">No hay transmisiones de grabación activas</string>
+    <string name="settings_recordings_wishlist_status">Lista de deseos: %1$d artista(s) en seguimiento</string>
+    <string name="settings_recordings_open_manager">Abrir gestión de grabaciones</string>
+    <string name="settings_recordings_open_mass">Configurar grabación masiva</string>
+    <string name="settings_recordings_open_wishlist">Gestionar lista de deseos</string>
+
+    <!-- Ajustes de planificación y alarma -->
+    <string name="settings_planning_stats_title">Acciones programadas</string>
+    <string name="settings_planning_stats_summary">%1$d alarma(s) y programa(s) de grabación activos</string>
+    <string name="settings_planning_next_event">Próxima: %1$s a las %2$s (%3$s)</string>
+    <string name="settings_planning_none_scheduled">No hay alarmas ni programaciones activas.</string>
+    <string name="settings_planning_exact_alarm_title">Permiso de alarma exacta</string>
+    <string name="settings_planning_exact_alarm_ok">Compatible y listo para un despertar fiable.</string>
+    <string name="settings_planning_exact_alarm_missing">Requiere permiso en los ajustes de Android para una hora de despertador exacta.</string>
+    <string name="settings_planning_open_planner">Abrir planificación de alarma y grabación</string>
+    <string name="settings_planning_open_guide">Ver guía de programación (EPG)</string>
+
+    <!-- Ajustes de favoritas y biblioteca -->
+    <string name="settings_favorites_stats_title">Favoritas guardadas</string>
+    <string name="settings_favorites_stats_summary">%1$d emisoras favoritas • %2$d canciones favoritas</string>
+    <string name="settings_custom_stations_stats_summary">%1$d emisoras propias añadidas manualmente</string>
+    <string name="settings_favorites_open_radio">Ver emisoras de radio</string>
+    <string name="settings_favorites_open_music">Abrir biblioteca de música local</string>
+    <string name="settings_favorites_clear_button">Borrar todas las favoritas</string>
+    <string name="settings_favorites_clear_confirm_title">¿Borrar favoritas?</string>
+    <string name="settings_favorites_clear_confirm_desc">¿Seguro que deseas eliminar todas las emisoras de radio y canciones marcadas de tus favoritas? Esta acción no se puede deshacer.</string>
+    <string name="settings_favorites_cleared_done">Todas las favoritas se han borrado correctamente.</string>
+
+    <!-- Temas de ayuda y manual -->
+    <string name="help_search_hint">Buscar en el manual…</string>
+    <string name="help_expand_all">Expandir todo</string>
+    <string name="help_collapse_all">Contraer todo</string>
+
+    <!-- Tema 1: Radio y favoritas -->
+    <string name="help_topic_radio_title">1. Escuchar la radio y favoritas</string>
+    <string name="help_topic_radio_summary">Descubre emisoras, busca por género o país y gestiona tus favoritas.</string>
+    <string name="help_topic_radio_desc">Explora la amplia selección de emisoras de radio de los Países Bajos (NPO, comerciales, regionales), el Reino Unido (BBC), Estados Unidos y emisoras temáticas especiales.\n\n• Usa los filtros de género de la parte superior para encontrar rápidamente emisoras de tu estilo musical favorito (Pop, Rock, Noticias, Jazz, Clásica, etc.).\n• Escribe en la barra de búsqueda para buscar directamente por nombre de emisora o palabra clave (tolerante a mayúsculas y diacríticos).\n• Toca el icono de estrella de una emisora para marcarla directamente como favorita. Las favoritas aparecen de forma clara en tu pantalla de inicio para reproducirlas con un solo toque.</string>
+
+    <!-- Tema 2: Añadir emisoras propias -->
+    <string name="help_topic_custom_stations_title">2. Añadir emisoras propias (URL de transmisión)</string>
+    <string name="help_topic_custom_stations_summary">Añade y prueba manualmente transmisiones de radio por internet (MP3, AAC, HLS/m3u8).</string>
+    <string name="help_topic_custom_stations_desc">¿Te falta una emisora local o internacional favorita? Puedes añadir fácilmente tus propias emisoras:\n\n1. Ve a la pestaña \'Radio\' y toca el botón redondo \'+\' en la esquina inferior derecha.\n2. Introduce el nombre de la emisora, una breve descripción y la URL de transmisión. La app admite transmisiones HTTP/HTTPS en MP3, AAC y HLS (.m3u8).\n3. Toca \'Validar y probar\'. La app comprueba la conexión y el formato de audio.\n4. Guarda la emisora. Tus emisoras propias se marcan con una insignia \'PROPIA\' y se pueden grabar y marcar como favoritas igual que las emisoras fijas.</string>
+
+    <!-- Tema 3: Grabación de radio individual -->
+    <string name="help_topic_recording_title">3. Grabar radio en directo</string>
+    <string name="help_topic_recording_summary">Graba emisiones en directo directamente, reprodúcelas, renómbralas y compártelas.</string>
+    <string name="help_topic_recording_desc">Graba en cualquier momento música o programas en directo de la emisora de radio en reproducción:\n\n• Toca el botón rojo de grabación en el reproductor o en la lista de emisoras para empezar a grabar directamente.\n• La app escribe la pista de audio en la calidad de transmisión original directamente en la carpeta Music/Opnames.\n• Vuelve a tocar el botón para detener la grabación.\n• Ve a la pestaña \'Grabaciones\' para reproducir, renombrar con un título deseado o compartir con amigos mediante Android Share.</string>
+
+    <!-- Tema 4: Grabación masiva -->
+    <string name="help_topic_mass_recording_title">4. Grabación masiva (varias emisoras en paralelo)</string>
+    <string name="help_topic_mass_recording_summary">Graba hasta 4 emisoras simultáneamente en segundo plano con división automática.</string>
+    <string name="help_topic_mass_recording_desc">Una función potente de Audials Play: graba varias emisoras de radio al mismo tiempo:\n\n1. Ve a \'Grabaciones\' y elige la pestaña \'Grabación masiva\'.\n2. Marca las emisoras de radio deseadas (hasta un máximo de 4 transmisiones paralelas).\n3. Toca \'Iniciar grabación masiva\'. La app inicia un servicio en segundo plano y graba todas las transmisiones elegidas a la vez.\n4. La división automática por silencio corta el material grabado en archivos de música independientes según el volumen y los cambios de pista.\n5. Puedes pausar o detener la grabación masiva en cualquier momento.</string>
+
+    <!-- Tema 5: Lista de deseos -->
+    <string name="help_topic_wishlist_title">5. Lista de deseos (por artista)</string>
+    <string name="help_topic_wishlist_summary">Añade artistas; la app grabará automáticamente en cuanto suenen en la radio.</string>
+    <string name="help_topic_wishlist_desc">El cazador musical inteligente de Cadence:\n\n1. Ve a \'Grabaciones\' y abre la pestaña \'Lista de deseos\'.\n2. Introduce el nombre de tu artista favorito o de una canción concreta.\n3. Activa \'Grabación automática\'.\n4. El buscador en segundo plano monitoriza continuamente los metadatos de las emisoras de radio conectadas. En cuanto suena una canción de tu artista, la grabación se inicia automáticamente y la canción se guarda por completo en tu colección de grabaciones.\n5. Las grabaciones ya completadas se marcan claramente con una insignia \'Lista de deseos\'.</string>
+
+    <!-- Tema 6: Guía de programación (EPG) y despertador de radio -->
+    <string name="help_topic_guide_alarm_title">6. Guía de programación y despertador de radio</string>
+    <string name="help_topic_guide_alarm_summary">Consulta los horarios de emisión, programa grabaciones y despierta con radio en directo.</string>
+    <string name="help_topic_guide_alarm_desc">Mantente al día de todos los programas y no te pierdas nunca una emisión:\n\n• Guía de programación (Guía): Consulta la programación diaria de NPO Radio 1 a 5, Radio 538, Radio 10 y más. Toca \'Grabar\' en un programa futuro para programar automáticamente una regla de grabación.\n• Despertador de radio: Configura una alarma en el planificador con tu emisora de radio favorita. A la hora programada, el dispositivo se despierta y abre la pantalla de alarma con grandes botones de posponer y apagar mientras la radio en directo empieza a sonar suavemente.</string>
+
+    <!-- Tema 7: Widgets de pantalla de inicio -->
+    <string name="help_topic_widgets_title">7. Colocar widgets en la pantalla de inicio</string>
+    <string name="help_topic_widgets_summary">Cuatro variantes de widget diferentes para un control rápido en tu pantalla de inicio.</string>
+    <string name="help_topic_widgets_desc">Controla tu radio y música sin abrir la app con nuestros 4 widgets:\n\n• Estándar (4x2): Muestra la carátula/logotipo de la emisora, el nombre de la emisora, el título y botones de anterior/siguiente y reproducir/pausar.\n• Transparente (4x2): Estilo transparente tipo cristal que se integra perfectamente con cualquier fondo de pantalla.\n• Tarjeta (4x3): Vista amplia con metadatos adicionales y acceso al volumen.\n• Compacto (2x1): Barra minimalista y estrecha para un control rápido de pausa y reproducción.\n\nCómo colocarlo: Mantén pulsado un espacio vacío en tu pantalla de inicio de Android, elige \'Widgets\', busca \'Cadence\' y arrastra tu widget favorito a la pantalla.</string>
+
+    <!-- Tema 8: Ecualizador y efectos de audio -->
+    <string name="help_topic_equalizer_title">8. Ecualizador y refuerzo de graves</string>
+    <string name="help_topic_equalizer_summary">Ecualización de 5 bandas, preajustes acústicos, Bass Boost y Virtualizer.</string>
+    <string name="help_topic_equalizer_desc">Ajusta el timbre perfectamente para tus auriculares o altavoces:\n\n• Ecualizador de 5 bandas: Desliza las frecuencias (60 Hz a 14 kHz) entre -15 dB y +15 dB.\n• Preajustes: Elige con un toque entre Plano, Rock, Pop, Jazz, Clásica, Refuerzo de graves o Voz.\n• Refuerzo de graves (Bass Boost): Refuerza los tonos bajos para más impacto (funciona de forma óptima con auriculares).\n• Virtualizer: Añade un efecto estéreo 3D espacial.\n• Volumen (Loudness): Aumenta el rango dinámico para grabaciones suaves.</string>
+
+    <!-- Tema 9: Compartir mediante Android Share -->
+    <string name="help_topic_sharing_title">9. Compartir emisoras y grabaciones</string>
+    <string name="help_topic_sharing_summary">Comparte archivos de música y emisoras de radio directamente mediante el panel de compartir de Android.</string>
+    <string name="help_topic_sharing_desc">Comparte tus momentos musicales favoritos en un abrir y cerrar de ojos:\n\n• Compartir emisoras: Toca el icono de compartir junto a una emisora de radio o en la pantalla de Reproduciendo para compartir el nombre de la emisora, el enlace de transmisión y el texto de la canción actual mediante WhatsApp, Signal, correo electrónico o redes sociales.\n• Compartir grabaciones: Toca el icono de compartir junto a un archivo en la lista de grabaciones. La app utiliza Android FileProvider para enviar de forma segura el archivo de audio real a otras apps sin problemas de permisos de archivos.</string>
+
+    <!-- Tema 10: Optimización de batería y segundo plano -->
+    <string name="help_topic_battery_title">10. Optimización de batería y fiabilidad</string>
+    <string name="help_topic_battery_summary">Garantiza una reproducción ininterrumpida, grabaciones fiables y alarmas puntuales.</string>
+    <string name="help_topic_battery_desc">Las versiones modernas de Android a veces detienen las apps de forma agresiva para ahorrar batería. Sigue estas recomendaciones:\n\n1. Ahorro de batería: Ve a Ajustes de Android > Apps > Cadence > Batería, y selecciona \'Sin restricciones\' (Unrestricted).\n2. Notificaciones: Activa las notificaciones para que los servicios de medios y grabación puedan seguir ejecutándose de forma fiable en primer plano.\n3. Alarmas exactas: Asegúrate de que el permiso \'Configurar alarmas exactas\' esté concedido en el sistema para que los despertadores de radio suenen con precisión de segundos.</string>
+
+    <!-- Tema 11: Privacidad y seguridad -->
+    <string name="help_topic_privacy_title">11. Privacidad, licencias y seguridad</string>
+    <string name="help_topic_privacy_summary">100% local, sin registro, sin pagos, sin seguimiento ni publicidad.</string>
+    <string name="help_topic_privacy_desc">Cadence está diseñada desde el principio con privacidad por diseño:\n\n• Sin cuentas: No se necesita correo electrónico, registro ni contraseña.\n• Sin publicidad: Sin banners, sin enlaces patrocinados y sin ventanas emergentes.\n• Sin seguimiento: Sin Firebase Analytics, telemetría ni SDK de seguimiento.\n• Local: Todas tus favoritas, listas de reproducción, horarios y grabaciones se guardan exclusivamente de forma local en tu propio dispositivo.\n• Arquitectura limpia: Construida con Jetpack Compose, AndroidX Media3 y Material 3.</string>
+
+    <!-- Acerca de y diagnóstico -->
+    <string name="settings_about_audials_status">Funcionalidad 1:1 de Audials Play: Completada por completo (código abierto gratuito, sin suscripciones, cuentas ni publicidad).</string>
+    <string name="settings_about_privacy_title">Privacidad y seguridad</string>
+    <string name="settings_about_privacy_desc">100% local en tu dispositivo. Sin recopilación de datos, sin SDK de seguimiento, sin análisis ni publicidad.</string>
+    <string name="settings_diagnostics_header">Diagnóstico del sistema</string>
+    <string name="settings_diag_android_version">Android: API %1$d (%2$s)</string>
+    <string name="settings_diag_fileprovider">FileProvider: nl.jelle.radiomuziek.fileprovider activo</string>
+    <string name="settings_f13_status">Fase F13: Compartir, Ajustes y Ayuda completados</string>
+
+    <!-- Fase F14: Revisión completa de Material Design 3 (Material You) -->
+    <string name="settings_section_theme_title">Tema y aspecto</string>
+    <string name="settings_section_theme_desc">Elige el aspecto de Cadence: sigue el sistema de Android, elige un tema claro u oscuro fijo, o usa colores dinámicos Material You.</string>
+    <string name="theme_mode_system">Sistema</string>
+    <string name="theme_mode_system_desc">Sigue automáticamente el modo claro u oscuro de tu dispositivo con nuestra paleta M3 morado-violeta.</string>
+    <string name="theme_mode_light">Claro</string>
+    <string name="theme_mode_light_desc">Vista clara fija en el esquema morado-violeta de Material Design 3.</string>
+    <string name="theme_mode_dark">Oscuro</string>
+    <string name="theme_mode_dark_desc">Vista oscura fija, relajante para la vista y eficiente en pantallas OLED.</string>
+    <string name="theme_mode_dynamic">Dinámico</string>
+    <string name="theme_mode_dynamic_desc">Material You: ajusta los colores automáticamente al fondo de tu pantalla de inicio (Android 12+).</string>
+    <string name="theme_mode_dynamic_badge">Material You</string>
+    <string name="theme_mode_dynamic_not_supported">Los colores dinámicos requieren Android 12 o posterior. En este dispositivo se aplica el valor predeterminado del sistema.</string>
+
+    <string name="settings_section_widgets_title">Widgets de pantalla de inicio (Material Design)</string>
+    <string name="settings_section_widgets_desc">Controla tu radio y música directamente desde tu pantalla de inicio con 4 widgets adaptativos.</string>
+    <string name="widget_pin_button">Colocar widget</string>
+    <string name="widget_pin_success">Solicitud de widget enviada a tu pantalla de inicio.</string>
+    <string name="widget_pin_not_supported">Tu launcher no admite la colocación directa. Mantén pulsado un espacio vacío en tu pantalla de inicio para elegir el widget manualmente.</string>
+    <string name="widget_variant_standard_title">Estándar (4x2)</string>
+    <string name="widget_variant_transparent_title">Transparente (4x2)</string>
+    <string name="widget_variant_card_title">Tarjeta (4x3)</string>
+    <string name="widget_variant_small_title">Compacto (2x1)</string>
+    <string name="settings_f14_status">Fase F14: Revisión completa de Material Design 3 completada</string>
+
+    <!-- Fase F6: Módulo de Podcasts -->
+    <string name="nav_podcasts">Podcasts</string>
+    <string name="podcast_search_hint">Buscar podcasts por nombre o tema...</string>
+    <string name="podcast_cat_all">Todos</string>
+    <string name="podcast_cat_news">Noticias y Política</string>
+    <string name="podcast_cat_culture">Sociedad y Cultura</string>
+    <string name="podcast_cat_science">Ciencia y Tecnología</string>
+    <string name="podcast_cat_stories">Historias y Crimen</string>
+    <string name="podcast_cat_music">Música</string>
+    <string name="podcast_cat_sports">Deportes</string>
+    <string name="podcast_cat_comedy">Humor y Comedia</string>
+    <string name="podcast_tab_catalog">Catálogo</string>
+    <string name="podcast_tab_downloads">Descargados</string>
+    <string name="podcast_featured_header">Pódcasts destacados</string>
+    <string name="podcast_downloads_header">Episodios descargados</string>
+    <string name="podcast_downloads_empty">Aún no se ha descargado ningún podcast</string>
+    <string name="podcast_downloads_empty_desc">Descarga episodios para escucharlos en cualquier momento y lugar sin conexión a internet.</string>
+    <string name="podcast_search_empty">No se encontraron podcasts para \'%1$s\'</string>
+    <string name="podcast_search_empty_desc">Comprueba la ortografía o prueba una de las categorías anteriores.</string>
+    <string name="podcast_episodes_count">%1$d episodios</string>
+    <string name="podcast_episodes_header">Episodios (%1$d)</string>
+    <string name="podcast_episodes_header_limited">Episodios (%1$d de %2$d)</string>
+    <string name="podcast_episodes_empty">No se encontraron episodios</string>
+    <string name="podcast_episodes_empty_desc">Este podcast actualmente no tiene episodios disponibles.</string>
+    <string name="podcast_load_more">Cargar más episodios</string>
+    <string name="podcast_load_more_with_count">Cargar más episodios (%1$d de %2$d mostrados)</string>
+    <string name="podcast_refreshing">Actualizando episodios...</string>
+    <string name="podcast_episode_play">Reproducir</string>
+    <string name="podcast_episode_pause">Pausar</string>
+    <string name="podcast_episode_download">Descargar</string>
+    <string name="podcast_episode_downloading">Descargando...</string>
+    <string name="podcast_episode_downloaded">Descargado</string>
+    <string name="podcast_episode_download_error">Error al descargar</string>
+    <string name="podcast_episode_delete">Eliminar</string>
+    <string name="podcast_delete_confirm_title">Eliminar episodio</string>
+    <string name="podcast_delete_confirm_desc">¿Seguro que deseas eliminar el episodio descargado \'%1$s\'? El archivo de audio se borrará de este dispositivo.</string>
+    <string name="podcast_read_more">Leer más</string>
+    <string name="podcast_read_less">Menos</string>
+    <string name="podcast_episodes_loading">Obteniendo episodios...</string>
+    <string name="podcast_episodes_error">No se pudieron cargar los episodios. Comprueba tu conexión a internet.</string>
+    <string name="podcast_retry">Reintentar</string>
+    <string name="podcast_download_channel">Descargas de Podcast</string>
+    <string name="podcast_downloading_from">Descargando de %1$s</string>
+    <string name="podcast_cancel_download">Cancelar</string>
+    <string name="podcast_download_started">Descarga iniciada</string>
+    <string name="podcast_indicator">Podcast</string>
+    <string name="home_tile_podcasts">Podcasts</string>
+    <string name="home_tile_podcasts_desc">Catálogo y descargas</string>
+    <string name="home_tile_podcasts_count_sub">%1$d descargados</string>
+    <string name="settings_f6_status">Fase F6: Catálogo de Podcasts, episodios y servicio de descarga listos</string>
+
+    <!-- Cadenas restantes codificadas (finalización de i18n, nov 2026) -->
+    <string name="home_app_title">Cadence</string>
+    <string name="home_app_subtitle">Todo lo que escuchas, grabas y guardas en un solo lugar.</string>
+    <string name="home_now_playing_label">REPRODUCIENDO AHORA</string>
+    <string name="home_last_played_label">ÚLTIMA REPRODUCCIÓN</string>
+    <string name="home_ytmusic_title">YouTube Music</string>
+    <string name="home_ytmusic_subtitle">Busca y reproduce cualquier canción directamente</string>
+    <string name="home_quick_access_header">Acceso rápido</string>
+    <string name="home_favorites_header">Emisoras favoritas</string>
+    <string name="home_favorites_subtitle">Tus lugares de escucha fijos</string>
+    <string name="home_all_action">Todas</string>
+    <string name="home_recordings_header">Grabaciones</string>
+    <string name="home_recordings_empty">Aún no hay grabaciones guardadas</string>
+    <string name="home_recordings_count">%1$d grabación(es) guardadas</string>
+    <string name="settings_animated_background_title">Fondo animado</string>
+    <string name="settings_animated_background_desc">Animaciones suaves en Reproduciendo</string>
+    <string name="wishlist_simulate_artist">Simular artista</string>
+    <string name="wishlist_simulate_title">Simular título de canción</string>
+    <string name="ytmusic_search_hint">Buscar canciones, artistas o álbumes</string>
+    <string name="ytmusic_retry">Reintentar</string>
+    <string name="ytmusic_play_all">Reproducir todo</string>
+
+    <!-- Fase B: ampliación del índice de música local (álbumes, géneros, añadido recientemente) -->
+    <string name="music_view_list">Lista</string>
+    <string name="music_view_albums">Álbumes</string>
+    <string name="music_recently_added_header">Añadido recientemente</string>
+    <string name="music_genre_filter_all">Todos los géneros</string>
+    <string name="music_album_track_count">%1$d canciones</string>
+    <string name="music_album_year_track_count">%1$d • %2$d canciones</string>
+    <string name="music_album_play_all">Reproducir álbum</string>
+    <string name="music_album_back">Volver a álbumes</string>
+    <string name="music_albums_empty">No se encontraron álbumes.</string>
+
+    <!-- Fase C1: cola de reproducción visible con reordenación mediante arrastre -->
+    <string name="queue_empty">La cola de reproducción está vacía.</string>
+    <string name="queue_remove">Quitar de la cola de reproducción</string>
+    <string name="queue_drag_handle">Arrastra para reordenar</string>
+    <string name="queue_open">Abrir cola de reproducción</string>
+
+    <!-- Fase C3: estilos de Reproduciendo Estudio/Minimalista, capa de pestañas Metrolist -->
+    <string name="nowplaying_tab_player">Reproductor</string>
+    <string name="nowplaying_tab_station">Emisora</string>
+    <string name="nowplaying_tab_details">Detalles</string>
+
+    <!-- Fase C5: fundido entre canciones de música local -->
+    <string name="settings_crossfade_title">Fundido entre canciones</string>
+    <string name="settings_crossfade_desc">Reduce el volumen gradualmente al final de una canción, solo para música local.</string>
+    <string name="settings_crossfade_duration">Duración del fundido: %1$d seg</string>
+
+    <!-- Textos de respaldo codificados restantes de la tarjeta de inicio (Fase D) -->
+    <string name="home_live_radio_fallback">Radio en directo</string>
+    <string name="home_open_player_hint">Toca para abrir el reproductor</string>
+    <string name="home_choose_something_hint">Elige algo para escuchar</string>
+    <string name="home_radio_music_podcasts_hint">Radio, música o podcasts</string>
+
+    <!-- Mosaicos de acceso rápido de inicio: subtexto (Fase D) -->
+    <string name="home_tile_sub_library">Biblioteca</string>
+    <string name="home_tile_sub_discover">Descubrir</string>
+    <string name="home_tile_sub_today">Hoy</string>
+    <string name="home_tile_sub_manage">Gestionar</string>
+    <string name="home_tile_sub_audio">Audio</string>
+
+    <!-- Fase D-vervolg: error de idioma en Ajustes (mezcla NL/EN, hallado en el emulador) -->
+    <string name="settings_nowplaying_style_header">Reproduciendo</string>
+    <string name="nowplaying_style_minimal">Minimalista</string>
+
+    <!-- Fase D-vervolg: rediseño de la página de inicio de YouTube Music (saludo, reanudar, moods) -->
+    <string name="ytmusic_resume_subtitle">Continúa donde lo dejaste</string>
+    <string name="ytmusic_resume_action">Reanudar</string>
+    <string name="ytmusic_moods_header">Estados de ánimo</string>
+    <string name="ytmusic_surprise_me">Sorpréndeme</string>
+    <string name="ytmusic_shuffle_favorites">Mezclar canciones favoritas</string>
+
+    <!-- Selección de idioma en la app (Fase E) -->
+    <string name="settings_section_language_title">Idioma</string>
+    <string name="settings_section_language_desc">Elige el idioma de la aplicación, independientemente del idioma de tu dispositivo.</string>
+    <string name="settings_language_system">Seguir el idioma del sistema</string>
+    <!-- UX-1: stijlkleuren, toegankelijkheid en podcastfavorieten -->
+    <string name="cast_unknown_device">Dispositivo desconocido</string>
+    <string name="recordings_active_badge">Grabación activa</string>
+    <string name="recordings_active_badge_desc">Grabación activa: %1$s</string>
+    <string name="nowplaying_error_desc">Error: %1$s</string>
+    <string name="music_source_local">Local</string>
+    <string name="podcast_tab_favorites">Favoritos</string>
+    <string name="podcast_favorites_empty">Aún no hay podcasts guardados</string>
+    <string name="podcast_favorites_empty_desc">Guarda un podcast con el icono de corazón en su página de detalle para recibir nuevos episodios.</string>
+    <string name="podcast_pinned_header">Fijados</string>
+    <string name="podcast_saved_header">Podcasts guardados</string>
+    <string name="podcast_subscribe">Guardar</string>
+    <string name="podcast_unsubscribe">Quitar de guardados</string>
+    <string name="podcast_pin">Fijar arriba</string>
+    <string name="podcast_unpin">Desfijar</string>
+    <string name="podcast_favorite">Añadir a favoritos</string>
+    <string name="podcast_unfavorite">Quitar de favoritos</string>
+    <string name="podcast_notif_channel_name">Nuevos episodios de podcast</string>
+    <string name="podcast_notif_channel_desc">Notificación cuando un podcast guardado tiene un episodio nuevo</string>
+    <string name="podcast_notif_new_episode">Nuevo episodio: %1$s</string>
+    <string name="nav_more">Más</string>
+    <string name="more_sheet_title">Más opciones</string>
+    <!-- YT Music: UI-teksten in plaats van hardcoded Nederlands -->
+    <string name="ytmusic_error_home">Error desconocido al cargar la página de inicio</string>
+    <string name="ytmusic_error_playlist">Error desconocido al cargar la lista de reproducción</string>
+    <string name="ytmusic_error_search">Error desconocido al buscar</string>
+    <string name="ytmusic_clear_search">Borrar texto</string>
+    <string name="ytmusic_loading_home">Cargando página de inicio…</string>
+    <string name="ytmusic_home_failed">No se pudo cargar la página de inicio.</string>
+    <string name="ytmusic_search_examples">EJEMPLOS DE BÚSQUEDA</string>
+    <string name="ytmusic_search_tracks_hint">Buscar canciones…</string>
+    <string name="ytmusic_no_results">No se encontraron canciones para \'%1$s\'.</string>
+    <string name="ytmusic_results_count">%1$d canciones encontradas</string>
+    <string name="ytmusic_loading_tracks">Cargando canciones…</string>
+    <string name="ytmusic_empty_playlist">No se encontraron canciones en esta lista de reproducción.</string>
+    <string name="ytmusic_tracks_count">%1$d canciones</string>
+    <string name="ytmusic_add_to_queue">Añadir a la cola</string>
+    <!-- Toegankelijkheid: actienamen voor icoonknoppen -->
+    <string name="action_decrease">Reducir</string>
+    <string name="action_increase">Aumentar</string>
+    <string name="action_clear_field">Borrar campo</string>
+    <string name="action_expand_section">Expandir sección</string>
+    <string name="action_collapse_section">Contraer sección</string>
+    <!-- Personalisatie -->
+    <string name="personalization_title">Personalización</string>
+    <string name="personalization_subtitle">Adapta la aplicación por completo a tu gusto. Los cambios se aplican al instante.</string>
+    <string name="personalization_accent">Color de acento</string>
+    <string name="personalization_shape">Forma</string>
+    <string name="personalization_corner_radius">Radio de esquina: %1$d dp</string>
+    <string name="personalization_text">Texto</string>
+    <string name="personalization_font_scale">Tamaño del texto: %1$d%%</string>
+    <string name="personalization_layout">Diseño</string>
+    <string name="personalization_compact">Modo compacto</string>
+    <string name="personalization_compact_desc">Todo un poco más pequeño para que quepa más en pantalla.</string>
+    <string name="personalization_nav_labels">Etiquetas en la barra de navegación</string>
+    <string name="personalization_mini_player">Mostrar mini reproductor</string>
+    <string name="personalization_start_tab">Pestaña inicial</string>
+    <string name="personalization_motion">Movimiento</string>
+    <string name="personalization_animations">Animaciones</string>
+    <string name="personalization_animations_desc">Desactiva para transiciones más tranquilas y menos consumo.</string>
+    <string name="personalization_reset">Volver a los valores predeterminados</string>
+    <string name="personalization_reset_done">Valores predeterminados restaurados</string>
+    <string name="personalization_open">Abrir personalización</string>
+    <string name="personalization_theme_extra">Extras de tema</string>
+    <string name="personalization_amoled">Negro AMOLED</string>
+    <string name="personalization_amoled_desc">Negro real en el tema oscuro; consume menos en pantallas OLED.</string>
+    <string name="personalization_dynamic">Colores dinámicos</string>
+    <string name="personalization_dynamic_desc">Sigue la paleta de colores de tu dispositivo (Android 12 o superior).</string>
+    <string name="personalization_font">Tipografía</string>
+    <string name="personalization_font_system">Sistema</string>
+    <string name="personalization_font_sans">Sans</string>
+    <string name="personalization_font_serif">Serif</string>
+    <string name="personalization_font_mono">Monoespaciada</string>
+    <string name="personalization_remember_tab">Recordar última pestaña</string>
+    <string name="personalization_remember_tab_desc">Continúa donde lo dejaste.</string>
+    <string name="personalization_home">Pantalla de inicio</string>
+    <string name="personalization_home_greeting">Mostrar saludo</string>
+    <string name="personalization_home_name">Tu nombre (opcional)</string>
+    <string name="personalization_home_last_played">Tarjeta \'ahora o última reproducción\'</string>
+    <string name="personalization_home_ytmusic">Tarjeta de YouTube Music</string>
+    <string name="personalization_home_quick_access">Accesos rápidos</string>
+    <string name="personalization_controls">Controles</string>
+    <string name="personalization_haptics">Vibración</string>
+    <string name="personalization_haptics_desc">Una vibración corta al usar la aplicación.</string>
+    <string name="personalization_confirm_delete">Confirmar al eliminar</string>
+    <string name="personalization_confirm_delete_desc">Pedir confirmación antes de borrar algo.</string>
+    <string name="personalization_sleep_timer">Temporizador predeterminado</string>
+    <string name="sleep_timer_default_option">Predeterminado: %1$d minutos</string>
+    <string name="playlists_title">Listas de reproducción</string>
+    <string name="playlists_empty">Aún no hay listas. Crea una o importa un archivo M3U.</string>
+    <string name="playlist_new">Nueva lista</string>
+    <string name="playlist_import_m3u">Importar M3U</string>
+    <string name="playlist_export_m3u">Exportar</string>
+    <string name="playlist_play_all">Reproducir todo</string>
+    <string name="playlist_rename">Renombrar</string>
+    <string name="playlist_delete">Eliminar lista</string>
+    <string name="playlist_delete_confirm">¿Eliminar \"%1$s\"? Las canciones siguen en tu biblioteca.</string>
+    <string name="playlist_name_hint">Nombre de la lista</string>
+    <string name="playlist_create">Crear</string>
+    <string name="playlist_track_count">%1$d canciones</string>
+    <string name="playlist_empty">Esta lista está vacía. Añade canciones desde el menú de una canción o importa un archivo M3U.</string>
+    <string name="playlist_remove_track">Quitar de la lista</string>
+    <string name="playlist_add_to">Añadir a lista</string>
+    <string name="playlist_import_result">%1$d de %2$d canciones encontradas</string>
+    <string name="playlist_import_failed">No se encontraron canciones en el archivo</string>
+    <string name="playlist_export_done">%1$d canciones exportadas</string>
+    <string name="playlist_export_failed">Error al exportar</string>
+    <string name="music_filter_title">Filtrar y ordenar</string>
+    <string name="music_filter_active">%1$d filtros activos</string>
+    <string name="music_clear_filters">Borrar</string>
+    <string name="music_view_label">Vista</string>
+    <string name="music_genre_label">Género</string>
+</resources>

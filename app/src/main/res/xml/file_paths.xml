@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Mappen voor radio- en externe opnames en audiobestanden -->
+    <external-files-path name="external_files_recordings" path="Opnames" />
+    <external-files-path name="external_files_root" path="." />
+    <external-path name="external_storage_root" path="." />
+    <external-path name="external_music" path="Music" />
+    <external-path name="external_recordings" path="Recordings" />
+    <files-path name="internal_recordings" path="Opnames" />
+</paths>

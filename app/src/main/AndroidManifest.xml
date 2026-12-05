@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Netwerkpermissies voor internetradiostreams -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Nodig om Chromecast-/Google-apparaten via mDNS te vinden; zonder deze permissie
+         blijft de apparatenlijst leeg ook als Play Services aanwezig zijn. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- CPU en audiobeheer permissies -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Bluetooth-permissies voor detectie van gekoppelde audio-apparaten -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Opslag- en mediapermissies voor lokale muziek (/sdcard/Music) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- Systeempermissie voor automatisch hervatten na herstart van het toestel -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Permissies voor radioprogramma-opnames en exacte wekkers -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.RadioMuziek">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.RadioMuziek">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Wekscherm Activiteit (Fase F8: radiowekker boven vergrendelscherm) -->
+        <activity
+            android:name=".ui.AlarmRingActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.RadioMuziek"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true" />
+
+        <!-- Android Auto configuratie en automotive-metadata (Fase F10) -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+        <meta-data
+            android:name="com.google.android.gms.car.notification.SmallIcon"
+            android:resource="@drawable/ic_notification" />
+
+        <!-- Media3 Playback & MediaLibrary Foreground Service voor Android Auto en systeem-browsers (Fase F10) -->
+        <service
+            android:name=".service.PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+            </intent-filter>
+        </service>
+
+        <!-- BroadcastReceiver voor Bluetooth verbindingen en debug triggers -->
+        <receiver
+            android:name=".service.BluetoothReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED" />
+                <action android:name="nl.jelle.radiomuziek.DEBUG_BT_CONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- BroadcastReceiver voor hervatten na herstart van het toestel en herstellen van wekkers/planningen -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Google Cast OptionsProvider configuratie -->
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="nl.jelle.radiomuziek.cast.CastOptionsProvider" />
+
+        <!-- Radio-opname Foreground Service -->
+        <service
+            android:name=".recording.RecordingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Massa-opname Foreground Service (Fase F4: N zenders parallel) -->
+        <service
+            android:name=".recording.MassRecordingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Wishlist Auto-opname Foreground Service (Fase F5) -->
+        <service
+            android:name=".recording.WishlistRecordingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Podcast Download Foreground Service (Fase F6) -->
+        <service
+            android:name=".podcast.PodcastDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- BroadcastReceiver voor periodieke nieuwe-afleveringen-check -->
+        <receiver
+            android:name=".podcast.PodcastNewEpisodeChecker"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="nl.jelle.radiomuziek.CHECK_NEW_PODCAST_EPISODES" />
+            </intent-filter>
+        </receiver>
+
+        <!-- BroadcastReceiver voor geplande opname-alarmen en radiowekkers (Fase F8) -->
+        <receiver
+            android:name=".recording.RecordingReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="nl.jelle.radiomuziek.recording.ACTION_RECORDING_ALARM" />
+                <action android:name="nl.jelle.radiomuziek.recording.ACTION_SNOOZE_ALARM" />
+                <action android:name="nl.jelle.radiomuziek.recording.ACTION_STOP_ALARM" />
+            </intent-filter>
+        </receiver>
+
+        <!-- FileProvider voor veilig delen van audiobestanden en opnames (Fase F11) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="nl.jelle.radiomuziek.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Resultaten Provider voor opnamebeheer en mediabestanden (Fase F11) -->
+        <provider
+            android:name=".recording.RecordingResultsProvider"
+            android:authorities="nl.jelle.radiomuziek.results"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Home-screen Widgets: Standaard -->
+        <receiver
+            android:name=".widget.StandardWidgetProvider"
+            android:label="@string/widget_standard_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_standard" />
+        </receiver>
+
+        <!-- Home-screen Widgets: Transparant -->
+        <receiver
+            android:name=".widget.TransparentWidgetProvider"
+            android:label="@string/widget_transparent_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_transparent" />
+        </receiver>
+
+        <!-- Home-screen Widgets: Kaart -->
+        <receiver
+            android:name=".widget.CardWidgetProvider"
+            android:label="@string/widget_card_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_card" />
+        </receiver>
+
+        <!-- Home-screen Widgets: Klein (2x1) -->
+        <receiver
+            android:name=".widget.SmallWidgetProvider"
+            android:label="@string/widget_small_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_small" />
+        </receiver>
+
+        <!-- BroadcastReceiver voor widget knopacties (play/pause, skip) -->
+        <receiver
+            android:name=".widget.WidgetActionReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="nl.jelle.radiomuziek.widget.ACTION_PLAY_PAUSE" />
+                <action android:name="nl.jelle.radiomuziek.widget.ACTION_NEXT" />
+                <action android:name="nl.jelle.radiomuziek.widget.ACTION_PREVIOUS" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

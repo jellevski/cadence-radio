@@ -1,0 +1,23 @@
+# Documentatie, agent-rapporten en plannen
+*.md
+.hermes/
+
+# Ad-hoc Python-probes en catalogus-tooling (geen app-code)
+*.py
+catalog/
+
+# Build- en IDE-rommel
+build/
+.gradle/
+.kotlin/
+.idea/
+*.log
+dump_*.xml
+
+# Graphify-output zelf
+graphify-out/
+
+# Gradle-wrapper (binair, geen broncode)
+gradlew
+gradlew.bat
+gradle/

@@ -1,0 +1,510 @@
+{
+ "NL": [
+  {
+   "name": "NPO Radio 1",
+   "description": "Landelijke nieuws- en sportzender."
+  },
+  {
+   "name": "NPO Radio 2",
+   "description": "Populaire landelijke zender."
+  },
+  {
+   "name": "Arrow Classic Rock",
+   "description": "Rock- en bluesklassiekers."
+  },
+  {
+   "name": "Radio 10",
+   "description": "De grootste hits aller tijden."
+  },
+  {
+   "name": "NPO Radio 5",
+   "description": "Nostalgische muziek en informatie."
+  },
+  {
+   "name": "Concertzender Baroque",
+   "description": "Klassieke barokmuziek."
+  },
+  {
+   "name": "SLAM!",
+   "description": "Dance, house en popmuziek."
+  },
+  {
+   "name": "Qmusic",
+   "description": "Actuele popmuziek en entertainment."
+  },
+  {
+   "name": "NPO Radio 4",
+   "description": "Landelijke klassieke radiozender."
+  },
+  {
+   "name": "NPO 3FM Serious Radio",
+   "description": "Alternatieve pop en rock."
+  },
+  {
+   "name": "Hardcore Radio",
+   "description": "Harde dance en gabbermuziek."
+  },
+  {
+   "name": "Grolloo Radio",
+   "description": "Bluesmuziek uit Drenthe."
+  },
+  {
+   "name": "Radio 10 60's & 70's Hits",
+   "description": "Hits uit jaren 60 en 70."
+  },
+  {
+   "name": "Sky Radio Christmas",
+   "description": "Non-stop kerstmuziek."
+  },
+  {
+   "name": "SLAM! Non Stop",
+   "description": "Dance hits zonder presentatie."
+  },
+  {
+   "name": "Concertzender Oude Muziek",
+   "description": "Historische klassieke muziek."
+  },
+  {
+   "name": "NPO Funx Arab",
+   "description": "Arabische urban muziek."
+  },
+  {
+   "name": "NPO FunX Hip Hop",
+   "description": "Nederlandse en internationale hiphop."
+  },
+  {
+   "name": "Radio 538",
+   "description": "Commerciële hitzender."
+  },
+  {
+   "name": "Radio Rijnmond",
+   "description": "Regionale zender voor Rijnmond."
+  },
+  {
+   "name": "NPO Klassiek",
+   "description": "Landelijke zender voor klassieke muziek."
+  },
+  {
+   "name": "192 Radio (HQ)",
+   "description": "Historische zeezender hits."
+  },
+  {
+   "name": "Concertzender Geen dag zonder Bach",
+   "description": "Non-stop muziek van Bach."
+  },
+  {
+   "name": "Sublime - Live",
+   "description": "Funk, soul en jazzmuziek."
+  },
+  {
+   "name": "NPO FunX Reggae",
+   "description": "Reggae, dancehall en afrobeats."
+  },
+  {
+   "name": "Pinguin Indie",
+   "description": "Onafhankelijke indie muziek."
+  },
+  {
+   "name": "Slam! Mixmarathon",
+   "description": "Non-stop dj-mixen."
+  },
+  {
+   "name": "Pinguin Radio",
+   "description": "Alternatieve rock en pop."
+  },
+  {
+   "name": "Joe 70s & 80s",
+   "description": "Hits uit jaren 70 en 80."
+  },
+  {
+   "name": "NPO Radio 4 - Concerten",
+   "description": "Registraties van klassieke concerten."
+  },
+  {
+   "name": "L1 Radio",
+   "description": "Regionale zender voor Limburg."
+  },
+  {
+   "name": "Radio 538 Ibiza",
+   "description": "Dance en clubmuziek."
+  },
+  {
+   "name": "Radio Veronica",
+   "description": "Pop en rock uit het verleden."
+  },
+  {
+   "name": "NPO 3FM",
+   "description": "Alternatieve en nieuwe popmuziek."
+  },
+  {
+   "name": "Qmusic Het Foute Uur",
+   "description": "Non-stop foute hits."
+  },
+  {
+   "name": "Q-Dance Radio",
+   "description": "Hardstyle en hard dance."
+  },
+  {
+   "name": "Sky Radio 101 FM",
+   "description": "Non-stop popmuziek."
+  },
+  {
+   "name": "Concertzender Gregoriaans",
+   "description": "Gregoriaanse gezangen."
+  },
+  {
+   "name": "Tukker FM",
+   "description": "Regionale piraten- en volksmuziek."
+  },
+  {
+   "name": "Dance Radio Amsterdam",
+   "description": "Amsterdamse dance muziek."
+  },
+  {
+   "name": "Oude Piraten Hits",
+   "description": "Traditionele piratenmuziek."
+  },
+  {
+   "name": "Sky Radio Lovesongs",
+   "description": "Romantische popmuziek."
+  },
+  {
+   "name": "NPO FunX Latin",
+   "description": "Latijns-Amerikaanse urban muziek."
+  },
+  {
+   "name": "NPO FunX NL",
+   "description": "Stedelijke muziek van eigen bodem."
+  },
+  {
+   "name": "KINK CLASSICS",
+   "description": "Alternatieve rockklassiekers."
+  },
+  {
+   "name": "Feel Good Radio 107.6 FM",
+   "description": "Lokale zender met gouwe ouwe."
+  },
+  {
+   "name": "RADIONL",
+   "description": "Nederlandstalige muziek van eigen bodem."
+  },
+  {
+   "name": "RTV Noord Holland (NH Radio)",
+   "description": "Regionale zender voor Noord-Holland."
+  },
+  {
+   "name": "Pinguin Classics",
+   "description": "Klassieke alternatieve rock."
+  },
+  {
+   "name": "Joy Radio",
+   "description": "Regionale hitzender in Noord-Nederland."
+  },
+  {
+   "name": "KX Classics",
+   "description": "Klassiekers gekozen door dj's."
+  },
+  {
+   "name": "Kink 192k mp3",
+   "description": "Alternatieve rockmuziek."
+  },
+  {
+   "name": "Ujala Radio",
+   "description": "Hindoestaanse zender."
+  },
+  {
+   "name": "Concertzender De Muzikant",
+   "description": "Focus op Nederlandse musici."
+  },
+  {
+   "name": "Radio M Utrecht",
+   "description": "Regionale zender voor provincie Utrecht."
+  },
+  {
+   "name": "NPO 3FM Alternative",
+   "description": "Uitsluitend alternatieve muziek."
+  },
+  {
+   "name": "Reformatorische omroep",
+   "description": "Christelijke radiozender."
+  },
+  {
+   "name": "Ice Radio Netherlands",
+   "description": "Nederlandse alternatieve webradio."
+  },
+  {
+   "name": "Pinguin Aardschok",
+   "description": "Hardrock en metal."
+  },
+  {
+   "name": "Concertzender Jazz",
+   "description": "Brede selectie aan jazzmuziek."
+  }
+ ],
+ "GB": [
+  {
+   "name": "BBC World Service",
+   "description": "Wereldwijde nieuwszender van de BBC."
+  },
+  {
+   "name": "Classic FM UK",
+   "description": "Bekende Britse zender voor klassiek."
+  },
+  {
+   "name": "LBC Radio",
+   "description": "Commerciële nieuws- en praatzender."
+  },
+  {
+   "name": "Radio Caroline",
+   "description": "Legendarische Britse zeezender."
+  },
+  {
+   "name": "Capital FM London",
+   "description": "Populaire Britse hitzender uit Londen."
+  },
+  {
+   "name": "Heart London 106.2 [MP3]",
+   "description": "Bekende feelgood popzender uit Londen."
+  },
+  {
+   "name": "Smooth Radio",
+   "description": "Relaxte pop en soul klassiekers."
+  },
+  {
+   "name": "Gold",
+   "description": "Britse zender voor gouden ouwen."
+  },
+  {
+   "name": "Radio X",
+   "description": "Britse zender voor alternatieve rock."
+  },
+  {
+   "name": "BBC Radio 2",
+   "description": "Zeer populaire Britse zender."
+  },
+  {
+   "name": "Jazz London Radio",
+   "description": "Jazzmuziek vanuit de Britse hoofdstad."
+  },
+  {
+   "name": "British Comedy 1",
+   "description": "Britse humor en comedy shows."
+  },
+  {
+   "name": "DanceRadioUK - Dance UK",
+   "description": "Britse zender voor dancemuziek."
+  },
+  {
+   "name": "London Soul Radio",
+   "description": "Soulmuziek uit Londen."
+  },
+  {
+   "name": "Capital Dance",
+   "description": "Britse dance en elektronische hits."
+  },
+  {
+   "name": "Heart 80s",
+   "description": "Non-stop hits uit de jaren 80."
+  },
+  {
+   "name": "Classic FM at the Movies",
+   "description": "Filmmuziek via Classic FM."
+  },
+  {
+   "name": "LBC London News",
+   "description": "Nieuws uit en voor Londen."
+  },
+  {
+   "name": "Smooth Chill",
+   "description": "Relaxte downtempo en chillout muziek."
+  },
+  {
+   "name": "BBC News HD (720P)",
+   "description": "Brits en internationaal nieuws."
+  }
+ ],
+ "US": [
+  {
+   "name": "NPR 24 Hour Program Stream",
+   "description": "Amerikaanse publieke nieuwszender."
+  },
+  {
+   "name": "Radio Paradise Main Mix 128 AAC",
+   "description": "Mix van rock, pop, wereldmuziek."
+  },
+  {
+   "name": "SomaFM Groove Salad (128k MP3)",
+   "description": "Relaxte ambient en downtempo beats."
+  },
+  {
+   "name": "SomaFM Secret Agent (128k MP3)",
+   "description": "Spy jazz en lounge muziek."
+  },
+  {
+   "name": "SomaFM Underground 80s (128k MP3)",
+   "description": "Alternatieve hits uit de jaren 80."
+  },
+  {
+   "name": "SomaFM Space Station Soma (128k AAC)",
+   "description": "Ambient en elektronische ruimtemuziek."
+  },
+  {
+   "name": "WALM - Old Time Radio",
+   "description": "Klassieke Amerikaanse hoorspelen."
+  },
+  {
+   "name": "181.FM - Awesome 80's",
+   "description": "Amerikaanse eighties hitzender."
+  },
+  {
+   "name": "181.FM - Beatles",
+   "description": "Uitsluitend muziek van The Beatles."
+  },
+  {
+   "name": "181.FM - Comedy Club",
+   "description": "Amerikaanse stand-up comedy fragmenten."
+  },
+  {
+   "name": "181.FM - Super 70s",
+   "description": "Amerikaanse zender voor seventies hits."
+  },
+  {
+   "name": "Classic Vinyl HD",
+   "description": "Klassieke rock vanaf vinylplaten."
+  },
+  {
+   "name": "SmoothJazz.com 128k mp3",
+   "description": "Hedendaagse en soepele jazzmuziek."
+  },
+  {
+   "name": "WNYC 93.9 FM",
+   "description": "Publieke zender uit New York."
+  },
+  {
+   "name": "WBUR 90.9 FM Boston [AAC+]",
+   "description": "Publieke omroep uit Boston."
+  },
+  {
+   "name": "KOPB 91.5 Oregon Public Broadcasting - Portland, OR",
+   "description": "Publieke radio uit Oregon."
+  },
+  {
+   "name": "Z100 - New York's #1 Hit Music Station WHTZ",
+   "description": "Populaire hitzender uit New York."
+  },
+  {
+   "name": "102.7 KIIS FM",
+   "description": "Populaire zender uit Los Angeles."
+  },
+  {
+   "name": "WCSP 90.1 \"C-SPAN Radio\" Washington, DC",
+   "description": "Amerikaanse politieke en publieke zaken."
+  },
+  {
+   "name": "WDCB 90.9 \"Jazz & Blues\" Chicago, IL",
+   "description": "Jazz en blues uit Chicago."
+  },
+  {
+   "name": "WBBR 1130 \"Bloomberg Radio\" New York, NY",
+   "description": "Zakelijk nieuws uit New York."
+  },
+  {
+   "name": "Radio Paradise Mellow Mix 320k AAC",
+   "description": "Rustige mix van akoestische muziek."
+  },
+  {
+   "name": "Radio Paradise Rock Mix 320k AAC",
+   "description": "Stevige en alternatieve rockmix."
+  },
+  {
+   "name": "NPR Newscast",
+   "description": "Korte nieuwsbulletins van NPR."
+  },
+  {
+   "name": "St Louis Classic Rock",
+   "description": "Klassieke rock uit Saint Louis."
+  }
+ ],
+ "XMAS": [
+  {
+   "name": "SomaFM Christmas Lounge 256k",
+   "description": "Relaxte en loungy kerstmuziek."
+  },
+  {
+   "name": "SomaFM Christmas Rocks!",
+   "description": "Alternatieve en rockende kerstnummers."
+  },
+  {
+   "name": "181.FM - Christmas Classics",
+   "description": "Klassieke en nostalgische kersthits."
+  },
+  {
+   "name": "181.FM - Christmas Oldies",
+   "description": "Oude en vertrouwde kerstliedjes."
+  },
+  {
+   "name": "181.FM - Christmas Smooth Jazz",
+   "description": "Sfeervolle jazz voor de feestdagen."
+  },
+  {
+   "name": "181.FM - Christmas Soundtracks",
+   "description": "Filmmuziek met een kerstthema."
+  },
+  {
+   "name": "181.FM - Christmas Standards",
+   "description": "De bekendste kerstklassiekers."
+  },
+  {
+   "name": "181.FM - Christmas Swing",
+   "description": "Swingende bigband en jazz kerstmuziek."
+  },
+  {
+   "name": "Classical Christmas FM",
+   "description": "Klassieke muziek voor de kerst."
+  },
+  {
+   "name": "Christmas FM Classical & Carols",
+   "description": "Traditionele kerstliederen en klassiek."
+  },
+  {
+   "name": "Christmas FM",
+   "description": "Gezellige popmuziek voor de feestdagen."
+  },
+  {
+   "name": "1000 Christmashits",
+   "description": "Non-stop de populairste kersthits."
+  },
+  {
+   "name": "80s80s Christmas",
+   "description": "Kersthits uit de jaren tachtig."
+  },
+  {
+   "name": "Smooth Christmas",
+   "description": "Ontspannen en soepele kerstmuziek."
+  },
+  {
+   "name": "WQXR Holiday Channel",
+   "description": "Klassieke kerstmuziek uit New York."
+  },
+  {
+   "name": "Hit Radio FFH - Weihnachtsradio",
+   "description": "Duitse zender vol kerstsfeer."
+  },
+  {
+   "name": "Antenne Bayern - Weihnachtshits",
+   "description": "Beierse zender met populaire kerstmuziek."
+  },
+  {
+   "name": "Your Classical - Holiday",
+   "description": "Prachtige klassieke kerstcomposities."
+  },
+  {
+   "name": "Traditional Christmas",
+   "description": "Traditionele en tijdloze kerstmuziek."
+  },
+  {
+   "name": "Radio Santa Claus",
+   "description": "Vanuit het dorp van de kerstman."
+  }
+ ]
+}

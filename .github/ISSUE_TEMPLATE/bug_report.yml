@@ -1,0 +1,90 @@
+name: Bug Report
+description: Report a bug or crash in Cadence
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please fill in as much detail as possible so we can reproduce and fix it.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Describe what happened...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to trigger the issue.
+      placeholder: |
+        1. Open Cadence
+        2. Go to '...'
+        3. Tap '...'
+        4. Observe error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behaviour
+      description: What you expected to happen and what actually happened.
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Android Version
+      description: "Example: Android 15 (API 35) / GrapheneOS"
+      placeholder: Android 15
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Device manufacturer and model.
+      placeholder: Google Pixel 8
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version
+      description: Shown in Settings > About (for example 7.4.0).
+      placeholder: 7.4.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: clean_install
+    attributes:
+      label: Does this happen on a clean install?
+      description: Whether the issue also occurs after clearing app data or installing fresh.
+      options:
+        - "Yes"
+        - "No"
+        - "Not tested"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logcat
+    attributes:
+      label: Logcat Excerpt
+      description: Relevant logcat output or stack trace (please remove any personal file paths or private URLs).
+      render: text
+    validations:
+      required: false

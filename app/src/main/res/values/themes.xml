@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RadioMuziek" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <!-- Verplicht voor MediaRouteButton (Cast): zonder colorBackground resolveert de
+             mediarouter-themehelper naar #0 (transparant) en crasht de knop met
+             "background can not be translucent". -->
+        <item name="android:colorBackground">@color/background</item>
+    </style>
+
+    <!-- Los thema alleen voor de Cast-knop: de mediarouter-library leest colorBackground en
+         crasht als die ontbreekt of transparant is. -->
+    <!-- Eigen thema voor de Cast-knop: erft van de mediarouter-theme (die de knop nodig heeft)
+         en zet colorBackground expliciet, want de mediarouter-themehelper crasht op een
+         ontbrekende/transparante achtergrond. -->
+    <style name="CastButtonThemeFix" parent="Theme.MediaRouter">
+        <item name="android:colorBackground">@color/background</item>
+    </style>
+</resources>

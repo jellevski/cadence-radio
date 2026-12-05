@@ -1,0 +1,28 @@
+catalogus: 138
+bevestigd deze ronde: 118
+onbevestigd (eerder wel bewezen): 19
+definitief dood, geschrapt: 1
+
+ONBEVESTIGD:
+  Concertzender Baroque :: 1e http=200 bytes=757400 head=b'\x8e\x99\xd0' | 2e http=200 bytes=761600 head=b'\xbf\xe7\xaf'
+  Concertzender De Muzikant :: 1e http=200 bytes=709800 head=b'F\x86\x11' | 2e http=200 bytes=709800 head=b'Xb\xa6'
+  Concertzender Geen dag zonder Bach :: 1e http=200 bytes=757400 head=b'\x9eG\xa6' | 2e http=200 bytes=757400 head=b'\x02%\xe2'
+  Concertzender Gregoriaans :: 1e http=200 bytes=712600 head=b'\xb4ZQ' | 2e http=200 bytes=715400 head=b'}1\xd2'
+  Concertzender Jazz :: 1e http=200 bytes=904400 head=b'\tY\x11' | 2e http=200 bytes=904400 head=b'\xd5\xeb&'
+  Concertzender Oude Muziek :: 1e http=200 bytes=757400 head=b'\x93-F' | 2e http=200 bytes=757400 head=b'm\x92\xc7'
+  Dance Radio Amsterdam :: 1e http=000 bytes=0 head=b'' | 2e http=200 bytes=411600 head=b'\x00\x00\x00'
+  Grolloo Radio :: 1e http=000 bytes=0 head=b'' | 2e http=200 bytes=183400 head=b'UUU'
+  Ice Radio Netherlands :: 1e http=200 bytes=123200 head=b'\xce\x7f\xfe' | 2e http=000 bytes=0 head=b''
+  L1 Radio :: 1e http=200 bytes=634542 head=b'\x1a\xae\xb7' | 2e http=200 bytes=634542 head=b']\x95b'
+  Pinguin Aardschok :: 1e http=200 bytes=804950 head=b'\xc9\x1b\x01' | 2e http=200 bytes=806350 head=b'\xdaX2'
+  Pinguin Classics :: 1e http=200 bytes=806286 head=b'\xb9\xf4\x89' | 2e http=200 bytes=806349 head=b'N|\xa0'
+  Pinguin Indie :: 1e http=200 bytes=806349 head=b'\x8b\x8e"' | 2e http=200 bytes=807749 head=b'{\x11\x8d'
+  Pinguin Radio :: 1e http=200 bytes=999537 head=b'\xaai\xa0' | 2e http=200 bytes=998138 head=b'8\x93\xa1'
+  Radio M Utrecht :: 1e http=200 bytes=540276 head=b'.V\xa8' | 2e http=200 bytes=540276 head=b'\x8e\xae\x8e'
+  Radio Rijnmond :: 1e http=200 bytes=495303 head=b'\x1d\xc4\xe2' | 2e http=200 bytes=495303 head=b'B<\xae'
+  BBC World Service :: 1e http=200 bytes=162390 head=b'S\xb2)' | 2e http=200 bytes=159590 head=b'\xc9\x84\x08'
+  Classic Vinyl HD :: 1e http=200 bytes=471771 head=b'\n!\x04' | 2e http=200 bytes=708356 head=b')f\xd2'
+  WALM - Old Time Radio :: 1e http=200 bytes=436773 head=b'\x07\x95\xdb' | 2e http=200 bytes=439572 head=b'\xfa\xa0\x90'
+
+GESCHRAPT:
+  Joe 70s & 80s :: http=301 html

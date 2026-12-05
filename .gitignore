@@ -1,0 +1,43 @@
+# Build-uitvoer en caches
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+captures/
+
+# IDE / lokaal
+.idea/
+*.iml
+local.properties
+.hermes/
+
+# Geheim / privé
+.env*
+*.keystore
+*.jks
+*.pem
+*.key
+
+# Databases, logs, gegenereerd
+*.db
+*.sqlite*
+*.log
+__pycache__/
+
+# Code-analyse (regenereerbaar)
+graphify-out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ontwikkelrommel
+/*.xml
+dump_*.xml
+*_dump*.xml
+emu_*.xml
+verify_dump*.xml
+*.bak-*
+*.part-*

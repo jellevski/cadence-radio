@@ -1,0 +1,2320 @@
+[
+  {
+    "id": "100-nl",
+    "name": "100% NL",
+    "url": "https://stream.100p.nl/100pctnl.mp3",
+    "description": "Nederlandstalige pop en hits",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "100-nl-liefde",
+    "name": "100% NL Liefde",
+    "url": "https://www.mp3streams.nl/zender/100-nl-liefde/stream/105-aac-96",
+    "description": "Nederlandstalige liefdesliedjes",
+    "group": "NL",
+    "bitrate": 96,
+    "codec": "AAC+",
+    "genres": []
+  },
+  {
+    "id": "100-nl-non-stop",
+    "name": "100% NL Non-Stop",
+    "url": "https://stream.100p.nl/web02_mp3",
+    "description": "Non-stop Nederlandstalige muziek",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "192-radio-hq",
+    "name": "192 Radio (HQ)",
+    "url": "https://server-27.stream-server.nl:8192/stream",
+    "description": "Historische zeezender hits.",
+    "group": "NL",
+    "bitrate": 320,
+    "codec": "MP3",
+    "genres": [
+      "60s",
+      "70s",
+      "oldies"
+    ]
+  },
+  {
+    "id": "arrow-bluesbox-radio",
+    "name": "Arrow Bluesbox Radio",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ARROWBLUESBOX.mp3",
+    "description": "Blues",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "arrow-caz",
+    "name": "Arrow CAZ!",
+    "url": "http://stream.arrowcaz.nl/caz128kmp3",
+    "description": "Classic rock en pop",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "hits",
+      "non-stop"
+    ]
+  },
+  {
+    "id": "arrow-classic-rock",
+    "name": "Arrow Classic Rock",
+    "url": "http://stream.gal.io/arrow",
+    "description": "Rock- en bluesklassiekers.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "classic rock"
+    ]
+  },
+  {
+    "id": "bnr-business-beats",
+    "name": "BNR Business Beats",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/BNR_BUSINESS_BEATS.mp3",
+    "description": "Zakelijk nieuws met muziek",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "beats",
+      "pop"
+    ]
+  },
+  {
+    "id": "bnr-nieuwsradio",
+    "name": "BNR Nieuwsradio",
+    "url": "https://stream.bnr.nl/bnr_mp3_128_20",
+    "description": "Zakelijk nieuws en actualiteit",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "business",
+      "news",
+      "talk"
+    ]
+  },
+  {
+    "id": "concertzender-baroque",
+    "name": "Concertzender Baroque",
+    "url": "http://streams.greenhost.nl:8080/barok",
+    "description": "Klassieke barokmuziek.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classical"
+    ]
+  },
+  {
+    "id": "concertzender-de-muzikant",
+    "name": "Concertzender De Muzikant",
+    "url": "http://streams.greenhost.nl:8080/amateurmuziek",
+    "description": "Focus op Nederlandse musici.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "concertzender-geen-dag-zonder-bach",
+    "name": "Concertzender Geen dag zonder Bach",
+    "url": "http://streams.greenhost.nl:8080/bach",
+    "description": "Non-stop muziek van Bach.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classical"
+    ]
+  },
+  {
+    "id": "concertzender-gregoriaans",
+    "name": "Concertzender Gregoriaans",
+    "url": "http://streams.greenhost.nl:8080/gregoriaans",
+    "description": "Gregoriaanse gezangen.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classical"
+    ]
+  },
+  {
+    "id": "concertzender-jazz",
+    "name": "Concertzender Jazz",
+    "url": "http://streams.greenhost.nl:8080/jazz",
+    "description": "Brede selectie aan jazzmuziek.",
+    "group": "NL",
+    "bitrate": 256,
+    "codec": "MP3",
+    "genres": [
+      "jazz"
+    ]
+  },
+  {
+    "id": "concertzender-oude-muziek",
+    "name": "Concertzender Oude Muziek",
+    "url": "http://streams.greenhost.nl:8080/oudemuziek",
+    "description": "Historische klassieke muziek.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "baroque",
+      "classical",
+      "early music"
+    ]
+  },
+  {
+    "id": "dance-radio-amsterdam",
+    "name": "Dance Radio Amsterdam",
+    "url": "http://stream.danceradio.nl:9920/",
+    "description": "Amsterdamse dance muziek.",
+    "group": "NL",
+    "bitrate": 185,
+    "codec": "MP3",
+    "genres": [
+      "dance",
+      "edm",
+      "funk",
+      "house",
+      "rnb",
+      "soul"
+    ]
+  },
+  {
+    "id": "decibel-eurodance",
+    "name": "Decibel Eurodance",
+    "url": "https://22193.live.streamtheworld.com/DECIBELEURODANCE.mp3",
+    "description": "Eurodance uit de jaren 90",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "eurodance"
+    ]
+  },
+  {
+    "id": "decibel-party",
+    "name": "Decibel Party!",
+    "url": "https://28503.live.streamtheworld.com/DECIBELIBIZA.mp3",
+    "description": "Feestmuziek en partyhits",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "feel-good-radio-107-6-fm",
+    "name": "Feel Good Radio 107.6 FM",
+    "url": "http://live.feelgoodradio.eu:8344/stream",
+    "description": "Lokale zender met gouwe ouwe.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "oldies"
+    ]
+  },
+  {
+    "id": "funx-slow-jamz",
+    "name": "FunX Slow Jamz",
+    "url": "https://icecast.omroep.nl/funx-slowjamz-bb-mp3",
+    "description": "Rustige r&b en soul",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "slow jamz"
+    ]
+  },
+  {
+    "id": "grand-prix-radio",
+    "name": "Grand Prix Radio",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/GRAND_PRIX_RADIO.mp3",
+    "description": "Formule 1 en motorsport",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "autosport",
+      "classics",
+      "danceable hits"
+    ]
+  },
+  {
+    "id": "grand-prix-radio-classics",
+    "name": "Grand Prix Radio Classics",
+    "url": "https://eu-player-redirect.streamtheworld.com/api/livestream-redirect/GPRCLASSICSAAC.aac?lsid=app%3Abrowser-1732200021666izj9zpla1",
+    "description": "Klassieke races en motorsport",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "AAC+",
+    "genres": []
+  },
+  {
+    "id": "grand-prix-radio-dance",
+    "name": "Grand Prix Radio Dance",
+    "url": "https://eu-playerservices.streamtheworld.com/api/livestream-redirect/GPRDANCEAAC.aac?lsid=app%3Abrowser-1711892652042l1lq6akqk",
+    "description": "Dance voor het raceweekend",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "AAC+",
+    "genres": []
+  },
+  {
+    "id": "grolloo-radio",
+    "name": "Grolloo Radio",
+    "url": "https://uk1.streamingpulse.com/ssl/grollooradio",
+    "description": "Bluesmuziek uit Drenthe.",
+    "group": "NL",
+    "bitrate": 320,
+    "codec": "MP3",
+    "genres": [
+      "americana",
+      "blues",
+      "cajun",
+      "country",
+      "nederpop",
+      "soul"
+    ]
+  },
+  {
+    "id": "hardcore-radio",
+    "name": "Hardcore Radio",
+    "url": "http://shoutcast1.hardcoreradio.nl/",
+    "description": "Harde dance en gabbermuziek.",
+    "group": "NL",
+    "bitrate": 256,
+    "codec": "MP3",
+    "genres": [
+      "hardcore",
+      "hardcore techno",
+      "hard techno",
+      "hardstyle",
+      "frenchcore",
+      "terrorcore"
+    ]
+  },
+  {
+    "id": "ice-radio-netherlands",
+    "name": "Ice Radio Netherlands",
+    "url": "https://stream.iceradio.nl/iceradio",
+    "description": "Nederlandse alternatieve webradio.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "00s",
+      "10s",
+      "60s",
+      "70s",
+      "80s",
+      "90s",
+      "alternative",
+      "blues",
+      "classic rock",
+      "grunge",
+      "jazz",
+      "no ads",
+      "no playlist",
+      "non-commercial",
+      "oldies",
+      "pop",
+      "reggae",
+      "rock"
+    ]
+  },
+  {
+    "id": "joy-radio",
+    "name": "Joy Radio",
+    "url": "http://stream.joyradio.nl/joyradio",
+    "description": "Regionale hitzender in Noord-Nederland.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "dance"
+    ]
+  },
+  {
+    "id": "kink-192k-mp3",
+    "name": "Kink 192k mp3",
+    "url": "https://22553.live.streamtheworld.com/KINK_SC",
+    "description": "Alternatieve rockmuziek.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "kink",
+      "no alternative"
+    ]
+  },
+  {
+    "id": "kink-90-s",
+    "name": "Kink 90's",
+    "url": "https://22343.live.streamtheworld.com/KINK_90S_SC",
+    "description": "Alternatieve muziek uit de jaren 90",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "90s",
+      "alternative rock"
+    ]
+  },
+  {
+    "id": "kink-classics",
+    "name": "KINK CLASSICS",
+    "url": "https://25243.live.streamtheworld.com/KINK_DNA_SC",
+    "description": "Alternatieve rockklassiekers.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "alternative classics",
+      "non-stop"
+    ]
+  },
+  {
+    "id": "kink-distortion",
+    "name": "KINK DISTORTION",
+    "url": "https://22723.live.streamtheworld.com/KINK_DISTORTIONAAC_SC",
+    "description": "Hardere alternatieve rock",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "AAC+",
+    "genres": [
+      "rock"
+    ]
+  },
+  {
+    "id": "kink-dna",
+    "name": "KINK DNA",
+    "url": "http://22713.live.streamtheworld.com/KINK_DNAAAC_SC",
+    "description": "Hoekige alternatieve rock",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "AAC+",
+    "genres": [
+      "alternative classics",
+      "non-stop"
+    ]
+  },
+  {
+    "id": "kink80s",
+    "name": "KINK80s",
+    "url": "http://29043.live.streamtheworld.com/KINK_DNA_SC",
+    "description": "Alternatieve muziek uit de jaren 80",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "80's",
+      "alternative",
+      "classics"
+    ]
+  },
+  {
+    "id": "kx-classics",
+    "name": "KX Classics",
+    "url": "https://mcp-1.streampanel.nl:8020/kxclassics_mp3",
+    "description": "Klassiekers gekozen door dj's.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "60s",
+      "70s",
+      "80s",
+      "classic hits"
+    ]
+  },
+  {
+    "id": "l1-radio",
+    "name": "L1 Radio",
+    "url": "https://d34pj260kw1xmk.cloudfront.net/icecast/l1/radio-bb-mp3",
+    "description": "Regionale zender voor Limburg.",
+    "group": "NL",
+    "bitrate": 256,
+    "codec": "MP3",
+    "genres": [
+      "limburg",
+      "lokaal",
+      "nieuws",
+      "regionaal"
+    ]
+  },
+  {
+    "id": "npo-3fm-alternative",
+    "name": "NPO 3FM Alternative",
+    "url": "https://icecast.omroep.nl/3fm-alternative-mp3",
+    "description": "Uitsluitend alternatieve muziek.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "alternative",
+      "indie",
+      "pop",
+      "rock"
+    ]
+  },
+  {
+    "id": "npo-3fm-serious-radio",
+    "name": "NPO 3FM Serious Radio",
+    "url": "https://icecast.omroep.nl/3fm-bb-mp3",
+    "description": "Alternatieve pop en rock.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "pop"
+    ]
+  },
+  {
+    "id": "npo-funx-amsterdam-nl",
+    "name": "NPO FunX Amsterdam NL",
+    "url": "http://icecast.omroep.nl/funx-amsterdam-bb-mp3",
+    "description": "Urban uit Amsterdam",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "npo-funx-arab",
+    "name": "NPO Funx Arab",
+    "url": "https://icecast.omroep.nl/funx-arabfb-bb-mp3",
+    "description": "Arabische urban muziek.",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "arabic"
+    ]
+  },
+  {
+    "id": "npo-funx-dance",
+    "name": "NPO FunX Dance",
+    "url": "http://icecast.omroep.nl/funx-dancefb-bb-mp3",
+    "description": "Dance en elektronische muziek",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "dance"
+    ]
+  },
+  {
+    "id": "npo-funx-hip-hop",
+    "name": "NPO FunX Hip Hop",
+    "url": "https://icecast.omroep.nl/funx-hiphopfb-bb-mp3",
+    "description": "Nederlandse en internationale hiphop.",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "hiphop"
+    ]
+  },
+  {
+    "id": "npo-funx-latin",
+    "name": "NPO FunX Latin",
+    "url": "https://icecast.omroep.nl/funx-latinfb-bb-mp3",
+    "description": "Latijns-Amerikaanse urban muziek.",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "latin"
+    ]
+  },
+  {
+    "id": "npo-funx-nl",
+    "name": "NPO FunX NL",
+    "url": "https://icecast.omroep.nl/funx-bb-mp3",
+    "description": "Stedelijke muziek van eigen bodem.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "urban"
+    ]
+  },
+  {
+    "id": "npo-funx-reggae",
+    "name": "NPO FunX Reggae",
+    "url": "https://icecast.omroep.nl/funx-reggaefb-bb-mp3",
+    "description": "Reggae, dancehall en afrobeats.",
+    "group": "NL",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "reggae"
+    ]
+  },
+  {
+    "id": "npo-radio-1-nos",
+    "name": "NPO Radio 1 (NOS)",
+    "url": "https://icecast.omroep.nl/radio1-bb-mp3",
+    "description": "Nieuws, achtergronden en sport",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "mp3",
+    "genres": [
+      "local news",
+      "news"
+    ]
+  },
+  {
+    "id": "npo-radio-2",
+    "name": "NPO Radio 2",
+    "url": "https://icecast.omroep.nl/radio2-bb-mp3",
+    "description": "Er is maar een NPO Radio 2",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "mp3",
+    "genres": [
+      "evergreens",
+      "talk"
+    ]
+  },
+  {
+    "id": "npo-radio-4",
+    "name": "NPO Radio 4",
+    "url": "https://icecast.omroep.nl/radio4-bb-mp3",
+    "description": "Landelijke klassieke radiozender.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "classical",
+      "klassiek"
+    ]
+  },
+  {
+    "id": "npo-radio-4-concerten",
+    "name": "NPO Radio 4 - Concerten",
+    "url": "https://icecast.omroep.nl/radio4-eigentijds-mp3",
+    "description": "Registraties van klassieke concerten.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "classic",
+      "classical",
+      "opera"
+    ]
+  },
+  {
+    "id": "npo-radio-5",
+    "name": "NPO Radio 5",
+    "url": "https://icecast.omroep.nl/radio5-bb-mp3",
+    "description": "Nostalgische muziek en informatie.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "60's",
+      "70's",
+      "80's",
+      "evergreens"
+    ]
+  },
+  {
+    "id": "npo-sterren-nl",
+    "name": "NPO Sterren NL",
+    "url": "https://www.mp3streams.nl/zender/npo-sterren-nl/stream/82-mp3-192",
+    "description": "Nederlandstalige muziek",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "oude-piraten-hits",
+    "name": "Oude Piraten Hits",
+    "url": "https://server-67.stream-server.nl:8910/stream",
+    "description": "Traditionele piratenmuziek.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "piratenhits"
+    ]
+  },
+  {
+    "id": "pinguin-aardschok",
+    "name": "Pinguin Aardschok",
+    "url": "https://streams.pinguinradio.com/Aardschok192.mp3",
+    "description": "Hardrock en metal.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "alternative metal"
+    ]
+  },
+  {
+    "id": "pinguin-classics",
+    "name": "Pinguin Classics",
+    "url": "https://streams.pinguinradio.com/PinguinClassics192.mp3",
+    "description": "Klassieke alternatieve rock.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "alternative"
+    ]
+  },
+  {
+    "id": "pinguin-indie",
+    "name": "Pinguin Indie",
+    "url": "https://streams.pinguinradio.com/PinguinRadio192.mp3",
+    "description": "Onafhankelijke indie muziek.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "alternative",
+      "alternative / indie",
+      "indie",
+      "indie pop",
+      "indie rock"
+    ]
+  },
+  {
+    "id": "pinguin-radio",
+    "name": "Pinguin Radio",
+    "url": "https://streams.pinguinradio.com/PinguinRadio320.mp3",
+    "description": "Alternatieve rock en pop.",
+    "group": "NL",
+    "bitrate": 320,
+    "codec": "MP3",
+    "genres": [
+      "alternative",
+      "indie"
+    ]
+  },
+  {
+    "id": "q-dance-radio",
+    "name": "Q-Dance Radio",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/Q_DANCE.mp3",
+    "description": "Hardstyle en hard dance.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "hardcore",
+      "hardstyle"
+    ]
+  },
+  {
+    "id": "qmusic",
+    "name": "Qmusic",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/QMUSIC.mp3",
+    "description": "Q klinkt beter met jou",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "mp3",
+    "genres": [
+      "##browserfriendly",
+      "mix",
+      "pop",
+      "top 40"
+    ]
+  },
+  {
+    "id": "qmusic-het-foute-uur",
+    "name": "Qmusic Het Foute Uur",
+    "url": "https://icecast-qmusicnl-cdp.triple-it.nl/Qmusic_nl_fouteuur_96.mp3",
+    "description": "Non-stop foute hits.",
+    "group": "NL",
+    "bitrate": 96,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "qmusic-non-stop",
+    "name": "Qmusic Non-Stop",
+    "url": "https://icecast-qmusicnl-cdp.triple-it.nl/Qmusic_nl_nonstop_96.mp3",
+    "description": "Non-stop hits",
+    "group": "NL",
+    "bitrate": 96,
+    "codec": "MP3",
+    "genres": [
+      "pop"
+    ]
+  },
+  {
+    "id": "qmusic-thema",
+    "name": "QMUSIC THEMA",
+    "url": "https://stream.qmusic.nl/thema/mp3",
+    "description": "Wisselende themakanalen",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "pop music"
+    ]
+  },
+  {
+    "id": "radio-10",
+    "name": "Radio 10",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3",
+    "description": "De grootste hits aller tijden.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "00's",
+      "80's",
+      "90's",
+      "classic hits",
+      "hits"
+    ]
+  },
+  {
+    "id": "radio-10-60-s-70-s-hits",
+    "name": "Radio 10 60's & 70's Hits",
+    "url": "http://22713.live.streamtheworld.com/TLPSTR18_SC",
+    "description": "Hits uit jaren 60 en 70.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "60s",
+      "70s"
+    ]
+  },
+  {
+    "id": "radio-538",
+    "name": "Radio 538",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3",
+    "description": "De beste hits en entertainment",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "mp3",
+    "genres": [
+      "dance"
+    ]
+  },
+  {
+    "id": "radio-538-hitzone",
+    "name": "Radio 538 Hitzone",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR11.mp3",
+    "description": "De grootste hits van nu",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "hits"
+    ]
+  },
+  {
+    "id": "radio-538-ibiza",
+    "name": "Radio 538 Ibiza",
+    "url": "http://29093.live.streamtheworld.com:3690/TLPSTR19_SC",
+    "description": "Dance en clubmuziek.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "dance"
+    ]
+  },
+  {
+    "id": "radio-538-nonstop",
+    "name": "Radio 538 Nonstop",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR09.mp3",
+    "description": "Non-stop hits zonder presentatie",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "hits",
+      "non-stop",
+      "top40"
+    ]
+  },
+  {
+    "id": "radio-538-party",
+    "name": "Radio 538 Party",
+    "url": "http://22533.live.streamtheworld.com/TLPSTR16_SC",
+    "description": "Feestmuziek en partyhits",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "party"
+    ]
+  },
+  {
+    "id": "radio-538-verr-ckte-stunde",
+    "name": "Radio 538 Verr\u00fcckte Stunde",
+    "url": "http://22333.live.streamtheworld.com:3690/TLPSTR21_SC",
+    "description": "Duitstalige partyhits",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "radio-decibel",
+    "name": "Radio Decibel",
+    "url": "https://28033.live.streamtheworld.com/RADIODECIBEL.mp3",
+    "description": "Dance en eurodance",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "eurodance"
+    ]
+  },
+  {
+    "id": "radio-m-utrecht",
+    "name": "Radio M Utrecht",
+    "url": "https://d18rwjdhpr8dcw.cloudfront.net/icecast/rtvutrecht/radiomutrecht-bb-mp3",
+    "description": "Regionale zender voor provincie Utrecht.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "local news",
+      "smooth"
+    ]
+  },
+  {
+    "id": "radio-rijnmond",
+    "name": "Radio Rijnmond",
+    "url": "https://d2e9xgjjdd9cr5.cloudfront.net/icecast/rijnmond/radio-mp3",
+    "description": "Regionale zender voor Rijnmond.",
+    "group": "NL",
+    "bitrate": 160,
+    "codec": "MP3",
+    "genres": [
+      "80s",
+      "90s",
+      "interviews",
+      "music",
+      "news",
+      "regional news",
+      "traffic news"
+    ]
+  },
+  {
+    "id": "radio-veronica",
+    "name": "Radio Veronica",
+    "url": "https://19993.live.streamtheworld.com/VERONICA_SC",
+    "description": "Pop en rock uit het verleden.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "pop"
+    ]
+  },
+  {
+    "id": "radio-veronica-live",
+    "name": "Radio Veronica Live",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/VERONICA.mp3",
+    "description": "Live rock en hits",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "oldies",
+      "pirate radio"
+    ]
+  },
+  {
+    "id": "radionl",
+    "name": "RADIONL",
+    "url": "https://stream.radionl.fm/radionl",
+    "description": "Nederlandstalige muziek van eigen bodem.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "gezellig",
+      "hollands",
+      "hollandse muziek",
+      "nederlandstalig",
+      "nederlandstalige muziek"
+    ]
+  },
+  {
+    "id": "reformatorische-omroep",
+    "name": "Reformatorische omroep",
+    "url": "http://ro1.reformatorischeomroep.nl:8003/live",
+    "description": "Christelijke radiozender.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "classical"
+    ]
+  },
+  {
+    "id": "rtv-noord-holland-nh-radio",
+    "name": "RTV Noord Holland (NH Radio)",
+    "url": "https://ice.cr6.streamzilla.xlcdn.com:8000/sz=nhnieuws=NHRadio_mp3",
+    "description": "Regionale zender voor Noord-Holland.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "sky-radio",
+    "name": "Sky Radio",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SKYRADIO.mp3",
+    "description": "Feel good muziek, non-stop",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "mp3",
+    "genres": [
+      "adult",
+      "music",
+      "variety"
+    ]
+  },
+  {
+    "id": "sky-radio-90-s-hits",
+    "name": "Sky Radio 90's Hits",
+    "url": "http://22343.live.streamtheworld.com:80/SRGSTR05.mp3",
+    "description": "Hits uit de jaren 90",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "90s"
+    ]
+  },
+  {
+    "id": "sky-radio-christmas",
+    "name": "Sky Radio Christmas",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR08.mp3",
+    "description": "Non-stop kerstmuziek.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "sky-radio-hits",
+    "name": "Sky Radio Hits",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR01.mp3?dist=skyradio_web&ttag=talpa_consent:0&gdpr=1&gdpr_consent=BO2svb6O2svb6ADABANLDTAAAAAxKAAA",
+    "description": "Non-stop hits van nu",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "hits"
+    ]
+  },
+  {
+    "id": "sky-radio-lounge",
+    "name": "Sky Radio Lounge",
+    "url": "http://22613.live.streamtheworld.com/SRGSTR07AAC_SC",
+    "description": "Lounge en chillout",
+    "group": "NL",
+    "bitrate": 64,
+    "codec": "AAC+",
+    "genres": [
+      "lounge music"
+    ]
+  },
+  {
+    "id": "sky-radio-lovesongs",
+    "name": "Sky Radio Lovesongs",
+    "url": "https://22613.live.streamtheworld.com/SRGSTR03AAC_SC",
+    "description": "Romantische popmuziek.",
+    "group": "NL",
+    "bitrate": 64,
+    "codec": "AAC+",
+    "genres": [
+      "love songs"
+    ]
+  },
+  {
+    "id": "sky-radio-nice-easy",
+    "name": "Sky Radio Nice & Easy",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR07.mp3",
+    "description": "Rustige feel good muziek",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "hits",
+      "non-stop",
+      "relax"
+    ]
+  },
+  {
+    "id": "sky-radio-smooth-hits",
+    "name": "Sky Radio Smooth Hits",
+    "url": "http://22533.live.streamtheworld.com/SRGSTR15AAC_SC",
+    "description": "Smooth popklassiekers",
+    "group": "NL",
+    "bitrate": 64,
+    "codec": "AAC+",
+    "genres": [
+      "smooth"
+    ]
+  },
+  {
+    "id": "slam",
+    "name": "SLAM!",
+    "url": "https://stream.slam.nl/slam",
+    "description": "Dance, house en popmuziek.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "dance",
+      "electro",
+      "house",
+      "pop"
+    ]
+  },
+  {
+    "id": "slam-mixmarathon",
+    "name": "Slam! Mixmarathon",
+    "url": "https://stream.radiocorp.nl/web13_mp3",
+    "description": "Non-stop dj-mixen.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": []
+  },
+  {
+    "id": "slam-non-stop",
+    "name": "SLAM! Non Stop",
+    "url": "https://stream.radiocorp.nl/web10_mp3",
+    "description": "Dance hits zonder presentatie.",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "dance",
+      "electro",
+      "house",
+      "pop"
+    ]
+  },
+  {
+    "id": "sublime-live",
+    "name": "Sublime - Live",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SUBLIME.mp3?",
+    "description": "Funk, soul en jazzmuziek.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "jazz"
+    ]
+  },
+  {
+    "id": "sublime-jazz",
+    "name": "Sublime Jazz",
+    "url": "https://stream.sublime.nl/web21_mp3",
+    "description": "Jazz en soul",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classic jazz",
+      "jazz",
+      "smooth jazz"
+    ]
+  },
+  {
+    "id": "sublime-soul-classics",
+    "name": "Sublime Soul Classics",
+    "url": "https://stream.sublime.nl/web22_mp3",
+    "description": "Klassieke soul",
+    "group": "NL",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classics",
+      "soul",
+      "sublime"
+    ]
+  },
+  {
+    "id": "sublime-sunday-chill",
+    "name": "Sublime Sunday Chill",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WEB23_AAC.aac",
+    "description": "Rustige soul en jazz",
+    "group": "NL",
+    "bitrate": 96,
+    "codec": "AAC+",
+    "genres": [
+      "chill"
+    ]
+  },
+  {
+    "id": "tukker-fm",
+    "name": "Tukker FM",
+    "url": "https://stream.tukkerfm.nl/tukkerfm",
+    "description": "Regionale piraten- en volksmuziek.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "folk",
+      "oldies",
+      "piratenhits"
+    ]
+  },
+  {
+    "id": "ujala-radio",
+    "name": "Ujala Radio",
+    "url": "https://stream2.ujala.nl/stream/2/listen.mp3",
+    "description": "Hindoestaanse zender.",
+    "group": "NL",
+    "bitrate": 192,
+    "codec": "MP3",
+    "genres": [
+      "amsterdam-zuidoost",
+      "bollywood"
+    ]
+  },
+  {
+    "id": "bbc-news",
+    "name": "BBC News",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_53367543/live/ww/bbc_sounds_news/bbc_sounds_news.isml/bbc_sounds_news-audio%3d128000.norewind.m3u8",
+    "description": "Non-stop BBC-nieuws",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "news"
+    ]
+  },
+  {
+    "id": "bbc-radio-1",
+    "name": "BBC Radio 1",
+    "url": "http://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_radio_one.m3u8",
+    "description": "Populaire pop- en hitszender",
+    "group": "GB",
+    "bitrate": 0,
+    "codec": "HLS/AAC",
+    "genres": [
+      "entertainment",
+      "europe",
+      "music",
+      "pop",
+      "pop rock",
+      "rock"
+    ]
+  },
+  {
+    "id": "bbc-radio-1-dance",
+    "name": "BBC Radio 1 Dance",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_62063831/live/ww/bbc_radio_one_dance/bbc_radio_one_dance.isml/bbc_radio_one_dance-audio%3d128000.norewind.m3u8",
+    "description": "Dance en elektronische muziek",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "dance",
+      "pop"
+    ]
+  },
+  {
+    "id": "bbc-radio-1xtra",
+    "name": "BBC Radio 1Xtra",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio%3d128000.norewind.m3u8",
+    "description": "Urban, hiphop en grime",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "black music",
+      "pop"
+    ]
+  },
+  {
+    "id": "bbc-radio-2",
+    "name": "BBC Radio 2",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d128000.norewind.m3u8",
+    "description": "Grootste Britse popzender",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "adult contemporary"
+    ]
+  },
+  {
+    "id": "bbc-radio-3",
+    "name": "BBC Radio 3",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio=320000.norewind.m3u8",
+    "description": "Klassieke muziek en cultuur",
+    "group": "GB",
+    "bitrate": 320,
+    "codec": "HLS/AAC",
+    "genres": [
+      "arts",
+      "classical",
+      "culture",
+      "drama",
+      "jazz",
+      "opera",
+      "world music"
+    ]
+  },
+  {
+    "id": "bbc-radio-3-unwind",
+    "name": "BBC Radio 3 Unwind",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_30624046/live/ww/bbc_radio_three_unwind/bbc_radio_three_unwind.isml/bbc_radio_three_unwind-audio%3d128000.norewind.m3u8",
+    "description": "Rustige klassieke muziek",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "classical",
+      "relax",
+      "unwind"
+    ]
+  },
+  {
+    "id": "bbc-radio-4",
+    "name": "BBC Radio 4",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio=320000.norewind.m3u8",
+    "description": "Nieuws, drama en documentaires",
+    "group": "GB",
+    "bitrate": 320,
+    "codec": "HLS/AAC",
+    "genres": [
+      "comedy",
+      "drama",
+      "news",
+      "talk"
+    ]
+  },
+  {
+    "id": "bbc-radio-4-extra",
+    "name": "BBC Radio 4 Extra",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_26173715/live/ww/bbc_radio_four_extra/bbc_radio_four_extra.isml/bbc_radio_four_extra-audio%3d128000.norewind.m3u8",
+    "description": "Archief: hoorspelen en comedy",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "comedy",
+      "drama",
+      "entertainment"
+    ]
+  },
+  {
+    "id": "bbc-radio-5-live",
+    "name": "BBC Radio 5 Live",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_89021708/live/ww/bbc_radio_five_live/bbc_radio_five_live.isml/bbc_radio_five_live-audio%3d128000.norewind.m3u8",
+    "description": "Nieuws en live sport",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "HLS/AAC",
+    "genres": [
+      "news",
+      "sports",
+      "talk"
+    ]
+  },
+  {
+    "id": "bbc-radio-6-music",
+    "name": "BBC Radio 6 Music",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d320000.norewind.m3u8",
+    "description": "Alternatief en muziekgeschiedenis",
+    "group": "GB",
+    "bitrate": 320,
+    "codec": "HLS/AAC",
+    "genres": [
+      "alternative",
+      "blues",
+      "dance",
+      "eclectic",
+      "electronic",
+      "experimental",
+      "funk",
+      "grime",
+      "hip hop",
+      "house",
+      "indie",
+      "jazz",
+      "metal",
+      "pop",
+      "punk",
+      "r&b",
+      "reggae",
+      "rock",
+      "ska",
+      "soul",
+      "techno",
+      "world"
+    ]
+  },
+  {
+    "id": "bbc-world-service",
+    "name": "BBC World Service",
+    "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+    "description": "Wereldwijde nieuwszender van de BBC.",
+    "group": "GB",
+    "bitrate": 56,
+    "codec": "MP3",
+    "genres": [
+      "bbc"
+    ]
+  },
+  {
+    "id": "british-comedy-1",
+    "name": "British Comedy 1",
+    "url": "http://streaming04.liveboxstream.uk:8077/stream",
+    "description": "Britse humor en comedy shows.",
+    "group": "GB",
+    "bitrate": 48,
+    "codec": "MP3",
+    "genres": [
+      "comedy",
+      "old time radio",
+      "otr",
+      "radio shows"
+    ]
+  },
+  {
+    "id": "capital-dance",
+    "name": "Capital Dance",
+    "url": "https://icecast.thisisdax.com/CapitalDanceMP3",
+    "description": "Britse dance en elektronische hits.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "dance",
+      "dance music",
+      "edm",
+      "electronic dance music"
+    ]
+  },
+  {
+    "id": "capital-fm-london",
+    "name": "Capital FM London",
+    "url": "https://media-ice.musicradio.com/CapitalMP3",
+    "description": "Populaire Britse hitzender uit Londen.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "pop"
+    ]
+  },
+  {
+    "id": "classic-fm-at-the-movies",
+    "name": "Classic FM at the Movies",
+    "url": "https://media-sov.musicradio.com/ClassicFM-M-Movies",
+    "description": "Filmmuziek via Classic FM.",
+    "group": "GB",
+    "bitrate": 48,
+    "codec": "AAC",
+    "genres": [
+      "classical",
+      "film score",
+      "movies"
+    ]
+  },
+  {
+    "id": "classic-fm-uk",
+    "name": "Classic FM UK",
+    "url": "https://ice-the.musicradio.com/ClassicFMMP3",
+    "description": "Bekende Britse zender voor klassiek.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classical"
+    ]
+  },
+  {
+    "id": "danceradiouk-dance-uk",
+    "name": "DanceRadioUK - Dance UK",
+    "url": "http://uk2.internet-radio.com:8024/stream",
+    "description": "Britse zender voor dancemuziek.",
+    "group": "GB",
+    "bitrate": 32,
+    "codec": "AAC+",
+    "genres": [
+      "dance",
+      "house",
+      "trance"
+    ]
+  },
+  {
+    "id": "gold",
+    "name": "Gold",
+    "url": "https://media-ssl.musicradio.com/GoldMP3",
+    "description": "Britse zender voor gouden ouwen.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "classic hits",
+      "national",
+      "oldies",
+      "public radio",
+      "variety"
+    ]
+  },
+  {
+    "id": "heart-80s",
+    "name": "Heart 80s",
+    "url": "https://media-ssl.musicradio.com/Heart80sMP3",
+    "description": "Non-stop hits uit de jaren 80.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "80s",
+      "national",
+      "pop",
+      "public radio",
+      "variety"
+    ]
+  },
+  {
+    "id": "heart-london-106-2-mp3",
+    "name": "Heart London 106.2 [MP3]",
+    "url": "https://ice-sov.musicradio.com/HeartLondonMP3",
+    "description": "Bekende feelgood popzender uit Londen.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "commercial",
+      "hot adult contemporary",
+      "london"
+    ]
+  },
+  {
+    "id": "jazz-london-radio",
+    "name": "Jazz London Radio",
+    "url": "https://radio.canstream.co.uk:8075/live.mp3",
+    "description": "Jazzmuziek vanuit de Britse hoofdstad.",
+    "group": "GB",
+    "bitrate": 256,
+    "codec": "MP3",
+    "genres": [
+      "jazz"
+    ]
+  },
+  {
+    "id": "lbc-london-news",
+    "name": "LBC London News",
+    "url": "https://media-ice.musicradio.com/LBC1152",
+    "description": "Nieuws uit en voor Londen.",
+    "group": "GB",
+    "bitrate": 48,
+    "codec": "AAC",
+    "genres": [
+      "news"
+    ]
+  },
+  {
+    "id": "lbc-radio",
+    "name": "LBC Radio",
+    "url": "https://media-sov.musicradio.com/LBC973MP3Low",
+    "description": "Commerci\u00eble nieuws- en praatzender.",
+    "group": "GB",
+    "bitrate": 48,
+    "codec": "MP3",
+    "genres": [
+      "political talk"
+    ]
+  },
+  {
+    "id": "london-soul-radio",
+    "name": "London Soul Radio",
+    "url": "https://londonsoulradio.out.airtime.pro:8000/londonsoulradio_a",
+    "description": "Soulmuziek uit Londen.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "boogie woogie",
+      "disco",
+      "funk",
+      "gospel",
+      "groove",
+      "jazz",
+      "rare groove",
+      "rnb",
+      "slow jams",
+      "slow jamz",
+      "smooth jazz",
+      "soul",
+      "soulful house"
+    ]
+  },
+  {
+    "id": "radio-caroline",
+    "name": "Radio Caroline",
+    "url": "http://78.129.202.200:8040/;",
+    "description": "Legendarische Britse zeezender.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "country",
+      "pop",
+      "rock"
+    ]
+  },
+  {
+    "id": "radio-x",
+    "name": "Radio X",
+    "url": "https://media-the.musicradio.com/RadioXUK",
+    "description": "Britse zender voor alternatieve rock.",
+    "group": "GB",
+    "bitrate": 48,
+    "codec": "AAC",
+    "genres": [
+      "indie",
+      "pop"
+    ]
+  },
+  {
+    "id": "smooth-chill",
+    "name": "Smooth Chill",
+    "url": "https://media-ssl.musicradio.com/ChillMP3",
+    "description": "Relaxte downtempo en chillout muziek.",
+    "group": "GB",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "chillout",
+      "national",
+      "public radio",
+      "smooth",
+      "variety"
+    ]
+  },
+  {
+    "id": "smooth-radio",
+    "name": "Smooth Radio",
+    "url": "https://media-the.musicradio.com/SmoothEastMids",
+    "description": "Relaxte pop en soul klassiekers.",
+    "group": "GB",
+    "bitrate": 48,
+    "codec": "AAC",
+    "genres": [
+      "easy listening",
+      "smooth",
+      "soft music"
+    ]
+  },
+  {
+    "id": "102-7-kiis-fm",
+    "name": "102.7 KIIS FM",
+    "url": "https://stream.revma.ihrhls.com/zc185",
+    "description": "Populaire zender uit Los Angeles.",
+    "group": "US",
+    "bitrate": 0,
+    "codec": "AAC",
+    "genres": [
+      "pop",
+      "top 40"
+    ]
+  },
+  {
+    "id": "181-fm-awesome-80-s",
+    "name": "181.FM - Awesome 80's",
+    "url": "http://listen.181fm.com/181-awesome80s_128k.mp3",
+    "description": "Amerikaanse eighties hitzender.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "80s",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-beatles",
+    "name": "181.FM - Beatles",
+    "url": "http://listen.181fm.com/181-beatles_128k.mp3",
+    "description": "Uitsluitend muziek van The Beatles.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "beat",
+      "oldies",
+      "pop",
+      "rock",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-comedy-club",
+    "name": "181.FM - Comedy Club",
+    "url": "https://listen.181fm.com/181-comedy_128k.mp3",
+    "description": "Amerikaanse stand-up comedy fragmenten.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "comedy",
+      "talk",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-super-70s",
+    "name": "181.FM - Super 70s",
+    "url": "http://listen.181fm.com/181-70s_128k.mp3",
+    "description": "Amerikaanse zender voor seventies hits.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "70s",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "classic-vinyl-hd",
+    "name": "Classic Vinyl HD",
+    "url": "https://icecast.walmradio.com:8443/classic",
+    "description": "Klassieke rock vanaf vinylplaten.",
+    "group": "US",
+    "bitrate": 320,
+    "codec": "MP3",
+    "genres": [
+      "1930",
+      "1940",
+      "1950",
+      "1960",
+      "beautiful music",
+      "big band",
+      "classic hits",
+      "crooners",
+      "easy",
+      "easy listening",
+      "hd",
+      "jazz",
+      "light orchestral",
+      "lounge",
+      "oldies",
+      "orchestral",
+      "otr",
+      "relaxation",
+      "strings",
+      "swing",
+      "unwind",
+      "walm"
+    ]
+  },
+  {
+    "id": "kopb-91-5-oregon-public-broadcasting-portland-or",
+    "name": "KOPB 91.5 Oregon Public Broadcasting - Portland, OR",
+    "url": "http://stream1.opb.org/radio.mp3",
+    "description": "Publieke radio uit Oregon.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "apm",
+      "culture",
+      "news",
+      "npr",
+      "opb",
+      "politics",
+      "portland",
+      "pri",
+      "public",
+      "talk"
+    ]
+  },
+  {
+    "id": "npr-24-hour-program-stream",
+    "name": "NPR 24 Hour Program Stream",
+    "url": "https://npr-ice.streamguys1.com/live.mp3",
+    "description": "Amerikaanse publieke nieuwszender.",
+    "group": "US",
+    "bitrate": 96,
+    "codec": "MP3",
+    "genres": [
+      "news",
+      "news talk",
+      "political",
+      "political talk",
+      "politics",
+      "talk",
+      "talk radio",
+      "world news"
+    ]
+  },
+  {
+    "id": "npr-newscast",
+    "name": "NPR Newscast",
+    "url": "https://pd.npr.org/anon.npr-mp3/npr/news/newscast.mp3",
+    "description": "Korte nieuwsbulletins van NPR.",
+    "group": "US",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "news",
+      "world news"
+    ]
+  },
+  {
+    "id": "radio-paradise-main-mix-128-aac",
+    "name": "Radio Paradise Main Mix 128 AAC",
+    "url": "https://stream.radioparadise.com/aac-128",
+    "description": "Mix van rock, pop, wereldmuziek.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "AAC",
+    "genres": [
+      "california",
+      "eclectic",
+      "free",
+      "internet",
+      "non-commercial",
+      "paradise",
+      "radio"
+    ]
+  },
+  {
+    "id": "radio-paradise-mellow-mix-320k-aac",
+    "name": "Radio Paradise Mellow Mix 320k AAC",
+    "url": "https://stream.radioparadise.com/mellow-320",
+    "description": "Rustige mix van akoestische muziek.",
+    "group": "US",
+    "bitrate": 320,
+    "codec": "AAC",
+    "genres": [
+      "california",
+      "alternative",
+      "eclectic",
+      "mellow",
+      "free",
+      "internet",
+      "non-commercial"
+    ]
+  },
+  {
+    "id": "radio-paradise-rock-mix-320k-aac",
+    "name": "Radio Paradise Rock Mix 320k AAC",
+    "url": "https://stream.radioparadise.com/rock-320",
+    "description": "Stevige en alternatieve rockmix.",
+    "group": "US",
+    "bitrate": 320,
+    "codec": "AAC",
+    "genres": [
+      "california",
+      "alternative",
+      "eclectic",
+      "rock",
+      "free",
+      "internet",
+      "non-commercial"
+    ]
+  },
+  {
+    "id": "smoothjazz-com-128k-mp3",
+    "name": "SmoothJazz.com 128k mp3",
+    "url": "https://smoothjazz.cdnstream1.com/2585_128.mp3",
+    "description": "Hedendaagse en soepele jazzmuziek.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "monterey",
+      "smooth jazz"
+    ]
+  },
+  {
+    "id": "somafm-groove-salad-128k-mp3",
+    "name": "SomaFM Groove Salad (128k MP3)",
+    "url": "https://ice2.somafm.com/groovesalad-128-mp3",
+    "description": "Relaxte ambient en downtempo beats.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "ambient",
+      "chillout",
+      "downtempo",
+      "groove",
+      "lounge",
+      "sleep"
+    ]
+  },
+  {
+    "id": "somafm-secret-agent-128k-mp3",
+    "name": "SomaFM Secret Agent (128k MP3)",
+    "url": "https://ice6.somafm.com/secretagent-128-mp3",
+    "description": "Spy jazz en lounge muziek.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "ambient",
+      "downtempo",
+      "jazz",
+      "lounge",
+      "samba",
+      "sixties"
+    ]
+  },
+  {
+    "id": "somafm-space-station-soma-128k-aac",
+    "name": "SomaFM Space Station Soma (128k AAC)",
+    "url": "https://ice5.somafm.com/spacestation-128-aac",
+    "description": "Ambient en elektronische ruimtemuziek.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "AAC",
+    "genres": [
+      "ambient",
+      "electronica",
+      "mid-tempo"
+    ]
+  },
+  {
+    "id": "somafm-underground-80s-128k-mp3",
+    "name": "SomaFM Underground 80s (128k MP3)",
+    "url": "https://ice2.somafm.com/u80s-128-mp3",
+    "description": "Alternatieve hits uit de jaren 80.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "80s",
+      "new wave",
+      "uk synthpop"
+    ]
+  },
+  {
+    "id": "st-louis-classic-rock",
+    "name": "St Louis Classic Rock",
+    "url": "http://74.208.89.18:8000/SLCR_highdef.mp3;",
+    "description": "Klassieke rock uit Saint Louis.",
+    "group": "US",
+    "bitrate": 256,
+    "codec": "MP3",
+    "genres": [
+      "60s",
+      "70er",
+      "classic rock",
+      "rock"
+    ]
+  },
+  {
+    "id": "walm-old-time-radio",
+    "name": "WALM - Old Time Radio",
+    "url": "https://icecast.walmradio.com:8443/otr",
+    "description": "Klassieke Amerikaanse hoorspelen.",
+    "group": "US",
+    "bitrate": 64,
+    "codec": "MP3",
+    "genres": [
+      "78",
+      "78-rpm",
+      "78rpm",
+      "classic",
+      "comedy",
+      "drama",
+      "easy listening",
+      "musical",
+      "mystery",
+      "old time radio",
+      "otr",
+      "sci-fi",
+      "v-disc",
+      "vintage",
+      "walm"
+    ]
+  },
+  {
+    "id": "wbbr-1130-bloomberg-radio-new-york-ny",
+    "name": "WBBR 1130 \"Bloomberg Radio\" New York, NY",
+    "url": "http://29308.live.streamtheworld.com/WBBRAMAAC_SC",
+    "description": "Zakelijk nieuws uit New York.",
+    "group": "US",
+    "bitrate": 32,
+    "codec": "AAC+",
+    "genres": [
+      "business news",
+      "economic news"
+    ]
+  },
+  {
+    "id": "wbur-90-9-fm-boston-aac",
+    "name": "WBUR 90.9 FM Boston [AAC+]",
+    "url": "http://wbur-sc.streamguys.com/wbur.aac",
+    "description": "Publieke omroep uit Boston.",
+    "group": "US",
+    "bitrate": 63,
+    "codec": "AAC",
+    "genres": [
+      "news",
+      "npr",
+      "public",
+      "talk"
+    ]
+  },
+  {
+    "id": "wcsp-90-1-c-span-radio-washington-dc",
+    "name": "WCSP 90.1 \"C-SPAN Radio\" Washington, DC",
+    "url": "http://26183.live.streamtheworld.com:3690/CSPANRADIO_SC",
+    "description": "Amerikaanse politieke en publieke zaken.",
+    "group": "US",
+    "bitrate": 40,
+    "codec": "MP3",
+    "genres": [
+      "current affairs",
+      "national news",
+      "news",
+      "politics"
+    ]
+  },
+  {
+    "id": "wdcb-90-9-jazz-blues-chicago-il",
+    "name": "WDCB 90.9 \"Jazz & Blues\" Chicago, IL",
+    "url": "http://wdcb-ice.streamguys.org/wdcb128",
+    "description": "Jazz en blues uit Chicago.",
+    "group": "US",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "blues",
+      "chicago",
+      "jazz"
+    ]
+  },
+  {
+    "id": "wnyc-93-9-fm",
+    "name": "WNYC 93.9 FM",
+    "url": "https://fm939.wnyc.org/wnycfm.aac",
+    "description": "Publieke zender uit New York.",
+    "group": "US",
+    "bitrate": 32,
+    "codec": "AAC+",
+    "genres": [
+      "news"
+    ]
+  },
+  {
+    "id": "z100-new-york-s-1-hit-music-station-whtz",
+    "name": "Z100 - New York's #1 Hit Music Station WHTZ",
+    "url": "https://stream.revma.ihrhls.com/zc1469",
+    "description": "Populaire hitzender uit New York.",
+    "group": "US",
+    "bitrate": 0,
+    "codec": "AAC",
+    "genres": [
+      "iheart",
+      "liberal",
+      "pop"
+    ]
+  },
+  {
+    "id": "1000-christmashits",
+    "name": "1000 Christmashits",
+    "url": "https://1000christmashits.stream.laut.fm/1000christmashits",
+    "description": "Non-stop de populairste kersthits.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "181-fm-christmas-classics",
+    "name": "181.FM - Christmas Classics",
+    "url": "https://listen.181fm.com/181-xtraditional_128k.mp3",
+    "description": "Klassieke en nostalgische kersthits.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-christmas-oldies",
+    "name": "181.FM - Christmas Oldies",
+    "url": "https://listen.181fm.com/181-xoldies_128k.mp3",
+    "description": "Oude en vertrouwde kerstliedjes.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "classic hits",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-christmas-smooth-jazz",
+    "name": "181.FM - Christmas Smooth Jazz",
+    "url": "https://listen.181fm.com/181-xsmooth_128k.mp3",
+    "description": "Sfeervolle jazz voor de feestdagen.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "smooth jazz",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-christmas-soundtracks",
+    "name": "181.FM - Christmas Soundtracks",
+    "url": "https://listen.181fm.com/181-xsoundtrax_128k.mp3",
+    "description": "Filmmuziek met een kerstthema.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "soundtracks",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-christmas-standards",
+    "name": "181.FM - Christmas Standards",
+    "url": "https://listen.181fm.com/181-xstandards_128k.mp3",
+    "description": "De bekendste kerstklassiekers.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "adult standards",
+      "christmas music",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "181-fm-christmas-swing",
+    "name": "181.FM - Christmas Swing",
+    "url": "https://listen.181fm.com/181-xswing_128k.mp3",
+    "description": "Swingende bigband en jazz kerstmuziek.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "jazz",
+      "swing",
+      "waynesboro"
+    ]
+  },
+  {
+    "id": "80s80s-christmas",
+    "name": "80s80s Christmas",
+    "url": "http://streams.80s80s.de/christmas/mp3-192/streams.80s80s.de/",
+    "description": "Kersthits uit de jaren tachtig.",
+    "group": "XMAS",
+    "bitrate": 0,
+    "codec": "MP3",
+    "genres": [
+      "80s",
+      "christmas music"
+    ]
+  },
+  {
+    "id": "antenne-bayern-weihnachtshits",
+    "name": "Antenne Bayern - Weihnachtshits",
+    "url": "https://mp3channels.webradio.antenne.de/weihnachts-hits",
+    "description": "Beierse zender met populaire kerstmuziek.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "christmas-fm",
+    "name": "Christmas FM",
+    "url": "https://christmasfm.cdnstream1.com/2547_128.mp3?listenerId=esAdblock0724411&aw_0_1st.playerid=esPlayer&aw_0_1st.skey=1671316064&aw_0_req.gdpr=false",
+    "description": "Gezellige popmuziek voor de feestdagen.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "christmas-fm-classical-carols",
+    "name": "Christmas FM Classical & Carols",
+    "url": "https://christmasfm.cdnstream1.com/2549_64.aac",
+    "description": "Traditionele kerstliederen en klassiek.",
+    "group": "XMAS",
+    "bitrate": 64,
+    "codec": "AAC",
+    "genres": [
+      "carols",
+      "christmas",
+      "classical"
+    ]
+  },
+  {
+    "id": "classical-christmas-fm",
+    "name": "Classical Christmas FM",
+    "url": "https://christmasfm.cdnstream1.com/2550_128.mp3?aw_0_1st.playerid=esPlayer&aw_0_1st.skey=1605423292",
+    "description": "Klassieke muziek voor de kerst.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "hit-radio-ffh-weihnachtsradio",
+    "name": "Hit Radio FFH - Weihnachtsradio",
+    "url": "http://mp3.ffh.de/ffhchannels/hqspezial1.mp3",
+    "description": "Duitse zender vol kerstsfeer.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "radio-santa-claus",
+    "name": "Radio Santa Claus",
+    "url": "https://streaming.radiostreamlive.com/radiosantaclaus_devices",
+    "description": "Vanuit het dorp van de kerstman.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "helsinki",
+      "rsl"
+    ]
+  },
+  {
+    "id": "sky-radio-christmas-2",
+    "name": "Sky Radio Christmas",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR08.mp3",
+    "description": "Non-stop kerstmuziek.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "smooth-christmas",
+    "name": "Smooth Christmas",
+    "url": "https://media-ice.musicradio.com/SmoothXmasMP3",
+    "description": "Ontspannen en soepele kerstmuziek.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music"
+    ]
+  },
+  {
+    "id": "somafm-christmas-lounge-256k",
+    "name": "SomaFM Christmas Lounge 256k",
+    "url": "https://ice5.somafm.com/christmas-256-mp3",
+    "description": "Relaxte en loungy kerstmuziek.",
+    "group": "XMAS",
+    "bitrate": 256,
+    "codec": "MP3",
+    "genres": [
+      "chillout",
+      "christmas"
+    ]
+  },
+  {
+    "id": "somafm-christmas-rocks",
+    "name": "SomaFM Christmas Rocks!",
+    "url": "https://ice5.somafm.com/xmasrocks-128-mp3",
+    "description": "Alternatieve en rockende kerstnummers.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "alternative",
+      "christmas",
+      "indie",
+      "rock"
+    ]
+  },
+  {
+    "id": "traditional-christmas",
+    "name": "Traditional Christmas",
+    "url": "https://icecast.unitedradio.it/um033.mp3",
+    "description": "Traditionele en tijdloze kerstmuziek.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "mediaset"
+    ]
+  },
+  {
+    "id": "wqxr-holiday-channel",
+    "name": "WQXR Holiday Channel",
+    "url": "https://stream.wqxr.org/qxr-special",
+    "description": "Klassieke kerstmuziek uit New York.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas",
+      "christmas music",
+      "holiday",
+      "holiday music"
+    ]
+  },
+  {
+    "id": "your-classical-holiday",
+    "name": "Your Classical - Holiday",
+    "url": "https://holiday.stream.publicradio.org/holiday_yc.mp3?cb=8282040137",
+    "description": "Prachtige klassieke kerstcomposities.",
+    "group": "XMAS",
+    "bitrate": 128,
+    "codec": "MP3",
+    "genres": [
+      "christmas music",
+      "classical",
+      "holiday",
+      "seasonal"
+    ]
+  }
+]

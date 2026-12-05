@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Cadence</string>
+
+    <!-- Navigation -->
+    <string name="nav_radio">Radio</string>
+    <string name="nav_music">Music</string>
+    <string name="nav_now_playing">Now Playing</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Resume -->
+    <string name="last_played_prefix">Last played: %1$s</string>
+    <string name="last_played_empty">No recent item played yet</string>
+    <string name="play_last_played">Resume</string>
+
+    <!-- Radio -->
+    <string name="radio_title">Radio Stations</string>
+    <string name="radio_live_indicator">Live stream</string>
+    <string name="radio_buffering">Buffering...</string>
+    <string name="radio_retry_status">Reconnecting... Attempt %1$d of %2$d</string>
+    <string name="radio_error_failed">Connection to the stream failed after 5 attempts. Check your internet connection.</string>
+    <string name="radio_search_hint">Search station...</string>
+    <string name="radio_empty_search">No radio stations found</string>
+    <string name="radio_station_count">%1$d stations</string>
+    <string name="radio_group_nl">Netherlands</string>
+    <string name="radio_group_gb">United Kingdom</string>
+    <string name="radio_group_us">United States</string>
+    <string name="radio_group_xmas">Christmas</string>
+    <string name="radio_station_npo1">NPO Radio 1 (NOS)</string>
+    <string name="radio_station_npo2">NPO Radio 2</string>
+    <string name="radio_station_538">Radio 538</string>
+    <string name="radio_station_sky">Sky Radio</string>
+    <string name="radio_station_qmusic">Qmusic</string>
+
+    <!-- Music -->
+    <string name="music_title">Local Music</string>
+    <string name="music_search_hint">Search title, artist or album...</string>
+    <string name="music_empty">No music files found in /sdcard/Music.</string>
+    <string name="music_sort_by">Sort by</string>
+    <string name="music_sort_title">Title</string>
+    <string name="music_sort_artist">Artist</string>
+    <string name="music_sort_album">Album</string>
+    <string name="unknown_artist">Unknown artist</string>
+    <string name="unknown_album">Unknown album</string>
+    <string name="unknown_title">Unknown track</string>
+    <string name="music_queue">Queue</string>
+
+    <!-- Now Playing -->
+    <string name="now_playing_title">Now Playing</string>
+    <string name="now_playing_empty">No active item selected</string>
+    <string name="now_playing_select_prompt">Choose a radio station or track to play.</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_previous">Previous track</string>
+    <string name="action_next">Next track</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="action_repeat">Repeat</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="sleep_timer_off">Sleep timer off</string>
+    <string name="sleep_timer_15">15 minutes</string>
+    <string name="sleep_timer_30">30 minutes</string>
+    <string name="sleep_timer_60">60 minutes</string>
+    <string name="sleep_timer_active">Sleep timer active: %1$d min left</string>
+    <string name="sleep_timer_dialog_title">Set sleep timer</string>
+    <string name="sleep_timer_dialog_cancel">Turn off</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="clear">Clear</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_playback_header">Playback and connection</string>
+    <string name="settings_bt_resume_title">Automatically resume with Bluetooth</string>
+    <string name="settings_bt_resume_desc">Automatically resumes playback as soon as a paired Bluetooth device connects and nothing is playing.</string>
+    <string name="settings_boot_resume_title">Resume after device restart</string>
+    <string name="settings_boot_resume_desc">Automatically resumes the last played item once the device has fully started up.</string>
+    <string name="settings_volume_title">Default volume</string>
+    <string name="settings_volume_desc">Audio volume is left entirely to the system buttons and is not adjusted by the app.</string>
+    <string name="settings_clear_resume_title">Clear last played item</string>
+    <string name="settings_clear_resume_desc">Removes the saved item from memory.</string>
+    <string name="settings_clear_resume_button">Clear item</string>
+    <string name="settings_clear_resume_done">Last played item has been cleared successfully.</string>
+    <string name="settings_about_header">Information</string>
+    <string name="settings_app_version">App version: %1$s (build %2$d)</string>
+    <string name="settings_cast_status">Casting: %1$s</string>
+    <string name="settings_about_desc">Cadence for AOSP and GrapheneOS without dependencies on external cloud services.</string>
+
+    <!-- Permissions -->
+    <string name="permission_audio_title">Access to audio files</string>
+    <string name="permission_audio_desc">Permission for audio files is required to read and play your music collection from the /sdcard/Music folder.</string>
+    <string name="permission_notification_title">Allow notifications</string>
+    <string name="permission_notification_desc">Notifications are required to show the media player on the lock screen and in the notification panel.</string>
+    <string name="permission_bluetooth_title">Allow Bluetooth connections</string>
+    <string name="permission_bluetooth_desc">Permission for nearby Bluetooth devices is needed to recognize paired devices upon connection.</string>
+    <string name="permission_grant_button">Grant permission</string>
+
+    <!-- Cast / Google Nest -->
+    <string name="cast_button_description">Connect to Cast device</string>
+    <string name="cast_connected_to">Playing on: %1$s</string>
+    <string name="cast_action">Play on device</string>
+    <string name="cast_dialog_title">Play on</string>
+    <string name="cast_dialog_hint">Choose a Chromecast or Google speaker on the same network.</string>
+    <string name="cast_stop">Stop casting (back to this device)</string>
+    <string name="cast_no_devices">No devices found. Make sure the device is on and on the same network.</string>
+    <string name="cast_close">Close</string>
+
+    <!-- Recordings Navigation and Main Sections -->
+    <string name="nav_recordings">Recordings</string>
+    <string name="recordings_title">Recordings</string>
+    <string name="recordings_tab_planned">Planned recordings</string>
+    <string name="recordings_tab_mass">Mass recording</string>
+    <string name="recordings_tab_recorded">Recorded</string>
+    <string name="recordings_empty_planned">No planned recordings set.</string>
+    <string name="recordings_empty_recorded">No recordings available yet in Music/Opnames.</string>
+    <string name="recordings_exact_alarm_warning">Exact alarms are not allowed by the system. The recording start time may vary.</string>
+    <string name="recordings_grant_exact_alarm">Open settings</string>
+    <string name="recordings_delete_rule_title">Delete recording rule</string>
+    <string name="recordings_delete_rule_message">Are you sure you want to delete this recording rule?</string>
+    <string name="recordings_delete_active_recording_message">A recording is currently in progress for this rule. Are you sure you want to delete the rule and stop the ongoing recording?</string>
+    <string name="recordings_delete_confirm">Delete</string>
+    <string name="recordings_delete_cancel">Cancel</string>
+    <string name="recordings_stop_recording">Stop recording</string>
+    <string name="recordings_share">Share</string>
+    <string name="recordings_play">Play</string>
+    <string name="recordings_duration">Duration: %1$s</string>
+    <string name="recordings_size">Size: %1$s</string>
+    <string name="recordings_status_recording">Recording...</string>
+    <string name="recordings_notification_channel">Radio recordings</string>
+    <string name="recordings_notification_title">Recording: %1$s</string>
+    <string name="recordings_notification_text">%1$s</string>
+    <string name="recordings_notification_stop">Stop</string>
+
+    <!-- Phase F4: Mass recording strings -->
+    <string name="mass_recording_title">Mass recording</string>
+    <string name="mass_recording_subtitle">Record multiple radio stations simultaneously to separate audio files.</string>
+    <string name="mass_recording_start">Start mass recording</string>
+    <string name="mass_recording_start_count">Start mass recording (%1$d)</string>
+    <string name="mass_recording_stop_all">Stop all recordings</string>
+    <string name="mass_recording_stop_all_count">Stop all (%1$d active)</string>
+    <string name="mass_recording_active_count">%1$d stations active</string>
+    <string name="mass_recording_selected_count">%1$d selected</string>
+    <string name="mass_recording_select_all">Select all</string>
+    <string name="mass_recording_deselect_all">Deselect all</string>
+    <string name="mass_recording_status_idle">Ready</string>
+    <string name="mass_recording_status_connecting">Connecting...</string>
+    <string name="mass_recording_status_recording">Recording...</string>
+    <string name="mass_recording_status_stopped">Completed</string>
+    <string name="mass_recording_status_error">Error</string>
+    <string name="mass_recording_stop_station">Stop</string>
+    <string name="mass_recording_start_station">Record</string>
+    <string name="mass_recording_duration">Duration: %1$s</string>
+    <string name="mass_recording_bytes">Recorded: %1$s</string>
+    <string name="mass_recording_filter_all">All</string>
+    <string name="mass_recording_search_hint">Search station for mass recording...</string>
+    <string name="mass_recording_empty_selection">Select one or more radio stations to record simultaneously.</string>
+    <string name="mass_recording_active_section">Active recordings (%1$d)</string>
+    <string name="mass_recording_stations_section">Radio stations (%1$d)</string>
+    <string name="mass_recording_notification_channel">Mass recordings</string>
+    <string name="mass_recording_notification_title">Mass recording active</string>
+    <string name="mass_recording_notification_text">%1$d radio stations recording simultaneously</string>
+    <string name="mass_recording_notification_stop_all">Stop all</string>
+    <string name="mass_recording_starting">Starting recordings...</string>
+    <string name="mass_recording_total_bytes">Total: %1$s</string>
+    <string name="mass_recording_total_duration">Duration: %1$s</string>
+    <string name="mass_recording_active_banner">Mass recording active: %1$d stations (%2$s)</string>
+    <string name="mass_recording_view_tab">View</string>
+    <string name="mass_recording_no_stations_found">No radio stations found for \"%1$s\".</string>
+
+    <!-- Recording Bottom Sheet (EPG and Timer) -->
+    <string name="recording_sheet_title">Schedule recording: %1$s</string>
+    <string name="recording_tab_programme">Record programme</string>
+    <string name="recording_tab_timer">Timer</string>
+    <string name="recording_epg_empty">No programme schedule available - use Timer</string>
+    <string name="recording_epg_loading">Fetching programme schedule...</string>
+    <string name="recording_timer_start_time">Start time</string>
+    <string name="recording_timer_duration">Duration</string>
+    <string name="recording_timer_repeat">Repeat</string>
+    <string name="recording_repeat_once">Once</string>
+    <string name="recording_repeat_daily">Daily</string>
+    <string name="recording_repeat_weekly">Weekly</string>
+    <string name="recording_mode_programme">Programme</string>
+    <string name="recording_mode_timer">Timer</string>
+    <string name="recording_save_button">Save rule</string>
+    <string name="recording_saved_toast">Recording scheduled successfully</string>
+    <string name="recording_duration_15m">15 minutes</string>
+    <string name="recording_duration_30m">30 minutes</string>
+    <string name="recording_duration_45m">45 minutes</string>
+    <string name="recording_duration_60m">1 hour</string>
+    <string name="recording_duration_120m">2 hours</string>
+    <string name="recording_action_record">Record</string>
+
+    <!-- Programme Guide -->
+    <string name="nav_guide">Guide</string>
+    <string name="guide_title">Programme Guide</string>
+    <string name="guide_loading">Fetching programme schedule...</string>
+    <string name="guide_empty">No broadcasts found for this day.</string>
+    <string name="guide_error">Could not retrieve programme schedule.</string>
+    <string name="guide_retry">Retry</string>
+    <string name="guide_today">Today</string>
+    <string name="guide_tomorrow">Tomorrow</string>
+    <string name="guide_day_after">Day after tomorrow</string>
+    <string name="guide_now">Now</string>
+    <string name="guide_record">Record</string>
+    <string name="guide_listen">Listen</string>
+    <string name="guide_recorded">Recording scheduled</string>
+    <string name="guide_hint">Only NPO stations and Radio 538/Radio 10 publish a programme schedule; use the timer for other stations.</string>
+
+    <!-- Equalizer -->
+    <string name="equalizer_title">Equalizer</string>
+    <string name="settings_equalizer_desc">Audio effects, bass boost and equalizer presets</string>
+    <string name="equalizer_switch_title">Equalizer enabled</string>
+    <string name="equalizer_presets_header">Presets</string>
+    <string name="equalizer_bands_header">Frequency bands</string>
+    <string name="equalizer_effects_header">Audio effects</string>
+    <string name="equalizer_bass_boost">Bass boost</string>
+    <string name="equalizer_virtualizer">Virtual spatial sound</string>
+    <string name="equalizer_loudness">Loudness boost</string>
+    <string name="equalizer_reset">Restore default values</string>
+    <string name="equalizer_cast_warning">Equalizer is disabled during Casting. CastPlayer streams directly to the external device and has no local audio session.</string>
+    <string name="equalizer_not_supported">Equalizer is not supported by this device\'s audio hardware.</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_classical">Classical</string>
+    <string name="eq_preset_bass">Bass</string>
+    <string name="eq_preset_vocal">Vocal</string>
+    <string name="eq_preset_custom">Custom</string>
+
+    <!-- Favorites / Wishlist -->
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="radio_filter_favorites">Favorites (%1$d)</string>
+    <string name="music_filter_favorites">Favorites (%1$d)</string>
+    <string name="radio_empty_favorites">No favorite radio stations yet. Tap the star icon on a station to add it.</string>
+    <string name="music_empty_favorites">No favorite tracks yet. Tap the star icon on a track to add it.</string>
+
+    <!-- Phase 2: Add and edit station -->
+    <string name="station_add_title">Add station</string>
+    <string name="station_edit_title">Edit station</string>
+    <string name="station_name_label">Station name</string>
+    <string name="station_name_hint">e.g. Local Broadcaster</string>
+    <string name="station_url_label">Stream URL</string>
+    <string name="station_url_hint">https://... or http://...</string>
+    <string name="station_genre_label">Genre / tags (optional)</string>
+    <string name="station_genre_hint">e.g. pop, rock, news (comma-separated)</string>
+    <string name="station_country_label">Country / Category</string>
+    <string name="station_save">Save</string>
+    <string name="station_cancel">Cancel</string>
+    <string name="station_validating">Checking stream...</string>
+    <string name="station_custom_badge">Custom station</string>
+    <string name="station_action_edit">Edit station</string>
+    <string name="station_action_delete">Delete station</string>
+    <string name="station_delete_confirm_title">Delete station</string>
+    <string name="station_delete_confirm_message">Are you sure you want to delete \"%1$s\"?</string>
+    <string name="station_delete_confirm_action">Delete</string>
+    <string name="station_filter_custom">Custom stations (%1$d)</string>
+    <string name="station_empty_custom">No custom stations added yet. Tap the button in the bottom right to add a new station.</string>
+
+    <!-- Phase 2: Validation errors during stream check -->
+    <string name="station_add_error_name_empty">Enter a station name.</string>
+    <string name="station_add_error_url_empty">Enter a stream URL.</string>
+    <string name="station_add_error_invalid_protocol">The stream URL must start with http:// or https://.</string>
+    <string name="station_add_error_invalid_url">Invalid web address: %1$s</string>
+    <string name="station_add_error_redirect_failed">Stream redirect failed.</string>
+    <string name="station_add_error_too_many_redirects">Too many redirects (redirect loop).</string>
+    <string name="station_add_error_http_status">Stream is unreachable (HTTP status %1$s).</string>
+    <string name="station_add_error_html_received">The provided URL returns a web page (HTML) instead of an audio stream.</string>
+    <string name="station_add_error_insufficient_bytes">No valid audio stream found (less than 50 KB of audio bytes or dead stream).</string>
+    <string name="station_add_error_unknown_host">Server \"%1$s\" could not be found. Check the URL.</string>
+    <string name="station_add_error_timeout">Timeout while connecting to the stream. The server is not responding in time.</string>
+    <string name="station_add_error_connection_failed">Connection to the stream failed: %1$s</string>
+
+    <!-- Phase 2: Search & Genres -->
+    <string name="search_empty_title">Nothing found</string>
+    <string name="search_empty_radio_query">No radio stations found for \"%1$s\".</string>
+    <string name="search_empty_music_query">No tracks found for \"%1$s\".</string>
+    <string name="search_clear">Clear search</string>
+    <string name="genre_filter_all">All genres</string>
+
+    <string name="genre_chip_title">Genres</string>
+    <string name="genre_empty_filter">No stations with the selected genres.</string>
+
+    <!-- Editing metadata (ID3) of local music (Phase 7) -->
+    <string name="edit_tags_title">Edit tracks</string>
+    <string name="edit_tags_menu_action">Edit track</string>
+    <string name="edit_tags_save">Save</string>
+    <string name="edit_tags_saving">Saving...</string>
+    <string name="edit_tags_cancel">Cancel</string>
+    <string name="edit_tags_success">Metadata successfully updated in MediaStore.</string>
+    <string name="edit_tags_field_title">Title</string>
+    <string name="edit_tags_field_artist">Artist</string>
+    <string name="edit_tags_field_album">Album</string>
+    <string name="edit_tags_field_genre">Genre</string>
+    <string name="edit_tags_field_year">Year</string>
+    <string name="edit_tags_info_duration">Duration: %1$s</string>
+    <string name="edit_tags_info_id">ID: %1$d</string>
+    <string name="edit_tags_info_path">File: %1$s</string>
+    <string name="edit_tags_permission_denied">Permission to edit the audio file was not granted. Nothing was saved.</string>
+    <string name="edit_tags_error_generic">Error saving metadata: %1$s</string>
+    <string name="edit_tags_not_found">Could not load metadata for this track from MediaStore.</string>
+    <string name="edit_tags_info_footer">Metadata is saved via Android MediaStore. On Android 11 and newer, the operating system requests permission via a system dialog.</string>
+    <string name="edit_tags_year_invalid">Enter a valid year (e.g. 2024).</string>
+    <string name="edit_tags_loading">Fetching metadata...</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_standard_name">Cadence - Standard</string>
+    <string name="widget_standard_desc">Standard media control with album art, title, artist and playback buttons.</string>
+    <string name="widget_transparent_name">Cadence - Transparent</string>
+    <string name="widget_transparent_desc">Transparent media control with album art, title, artist and playback buttons.</string>
+    <string name="widget_card_name">Cadence - Card</string>
+    <string name="widget_card_desc">Card-shaped media control with rounded corners.</string>
+    <string name="widget_small_name">Cadence - Small (2x1)</string>
+    <string name="widget_small_desc">Compact 2x1 widget with play button and title/station line.</string>
+
+    <!-- Phase F3: Media and streams settings -->
+    <string name="settings_media_streams_title">Media and streams</string>
+    <string name="settings_media_streams_desc">Preferred bitrate for radio streams and media settings</string>
+    <string name="media_streams_title">Media and streams</string>
+    <string name="media_streams_bitrate_header">Radio streams and bitrate</string>
+    <string name="media_streams_bitrate_desc">Choose your preferred bitrate for radio streams. The app picks the best-fitting stream variant from the station, or leaves the choice to the station.</string>
+    <string name="bitrate_pref_auto_title">Leave choice to the station (default)</string>
+    <string name="bitrate_pref_auto_desc">Plays the default radio stream as recommended by the radio station.</string>
+    <string name="bitrate_pref_low_title">Low bitrate (data saver)</string>
+    <string name="bitrate_pref_low_desc">≤ 96 kbps • Less data usage; ideal for on the go and mobile networks.</string>
+    <string name="bitrate_pref_medium_title">Medium bitrate (balanced)</string>
+    <string name="bitrate_pref_medium_desc">~128 kbps • Good balance between sound quality and data usage.</string>
+    <string name="bitrate_pref_high_title">High bitrate (best quality)</string>
+    <string name="bitrate_pref_high_desc">≥ 192 kbps • Highest audio quality for wifi and high-end speakers.</string>
+    <string name="media_streams_preferences_header">Media preferences</string>
+    <string name="pref_show_metadata_title">Show metadata and album art</string>
+    <string name="pref_show_metadata_desc">Shows title, artist and album art in the app, notification and widgets.</string>
+    <string name="pref_pause_interruption_title">Pause on interruptions</string>
+    <string name="pref_pause_interruption_desc">Automatically pauses playback when other apps or notifications play sound (audio focus).</string>
+
+    <!-- Phase F5: Wishlist auto-recording -->
+    <string name="recordings_tab_wishlist">Wishlist</string>
+    <string name="wishlist_title">Wishlist &amp; Auto-record</string>
+    <string name="wishlist_description">Set up your favorite artists and tracks. As soon as a radio station plays a matching track, the app will record it automatically for you.</string>
+    <string name="wishlist_auto_record_switch">Wishlist auto-recording enabled</string>
+    <string name="wishlist_auto_record_switch_desc">Automatically record desired tracks while listening to the radio</string>
+    <string name="wishlist_tab_items">Desired tracks (%1$d)</string>
+    <string name="wishlist_tab_recorded">Recorded items (%1$d)</string>
+    <string name="wishlist_add_item">Add track or artist</string>
+    <string name="wishlist_add_dialog_title">Add to Wishlist</string>
+    <string name="wishlist_add_artist_label">Artist</string>
+    <string name="wishlist_add_artist_hint">e.g. Queen, Coldplay, Dua Lipa</string>
+    <string name="wishlist_add_title_label">Track / Title (optional)</string>
+    <string name="wishlist_add_title_hint">e.g. Bohemian Rhapsody, Fix You</string>
+    <string name="wishlist_add_confirm">Add</string>
+    <string name="wishlist_add_cancel">Cancel</string>
+    <string name="wishlist_add_error_empty">Enter at least an artist or title (minimum 2 characters).</string>
+    <string name="wishlist_item_enabled">Active</string>
+    <string name="wishlist_item_disabled">Paused</string>
+    <string name="wishlist_match_count_zero">Not recorded yet</string>
+    <string name="wishlist_match_count_singular">Recorded %1$d time</string>
+    <string name="wishlist_match_count_plural">Recorded %1$d times</string>
+    <string name="wishlist_empty_items_title">No wishlist items</string>
+    <string name="wishlist_empty_items_desc">Add artists or tracks you want to record automatically as soon as they play on the radio.</string>
+    <string name="wishlist_empty_recorded_title">No tracks recorded yet</string>
+    <string name="wishlist_empty_recorded_desc">As soon as a desired track is recognized on the radio, the recorded file will appear here.</string>
+    <string name="wishlist_delete_item_title">Delete wishlist item</string>
+    <string name="wishlist_delete_item_message">Are you sure you want to remove \"%1$s\" from the wishlist?</string>
+    <string name="wishlist_delete_file_title">Delete recording</string>
+    <string name="wishlist_delete_file_message">Are you sure you want to delete the recording of \"%1$s\"?</string>
+    <string name="wishlist_active_recording_header">Currently recording (Wishlist)</string>
+    <string name="wishlist_active_recording_title">Recording: %1$s</string>
+    <string name="wishlist_active_recording_station">Station: %1$s</string>
+    <string name="wishlist_active_recording_stop">Finish recording</string>
+    <string name="wishlist_active_recording_duration">Duration: %1$s</string>
+    <string name="wishlist_active_recording_bytes">Recorded: %1$s</string>
+    <string name="wishlist_notification_channel">Wishlist auto-recording</string>
+    <string name="wishlist_notification_title">Wishlist auto-recording active</string>
+    <string name="wishlist_notification_text">%1$s - %2$s (%3$s)</string>
+    <string name="wishlist_notification_starting">Starting auto-recording...</string>
+    <string name="wishlist_notification_stop">Stop</string>
+    <string name="wishlist_added_from_now_playing">Added to wishlist: %1$s</string>
+    <string name="wishlist_now_playing_add">Add to wishlist</string>
+    <string name="wishlist_badge">Wishlist</string>
+    <string name="wishlist_simulate_button">Test recognition</string>
+    <string name="wishlist_simulate_dialog_title">Simulate radio metadata</string>
+    <string name="wishlist_simulate_dialog_desc">Test automatic recognition and recording by entering a track title for the current station.</string>
+    <string name="wishlist_simulate_dialog_confirm">Start simulation</string>
+    <string name="wishlist_simulate_error_no_radio">Start a radio station first to test recognition.</string>
+    <string name="wishlist_filter_search_hint">Search wishlist or recordings...</string>
+
+    <!-- Phase F8: Planner and Radio Alarm -->
+    <string name="recordings_tab_planner">Planning &amp; Alarms</string>
+    <string name="schedule_action_type_label">Action type</string>
+    <string name="schedule_action_alarm">Alarm</string>
+    <string name="schedule_action_recording">Recording</string>
+    <string name="schedule_action_both">Alarm &amp; Recording</string>
+    <string name="schedule_action_alarm_desc">Starts chosen radio station with alarm screen</string>
+    <string name="schedule_action_recording_desc">Records the broadcast in the background</string>
+    <string name="schedule_action_both_desc">Starts the alarm and records the broadcast</string>
+
+    <string name="schedule_repeat_weekdays">Weekdays (Mon - Fri)</string>
+    <string name="schedule_repeat_weekends">Weekend (Sat - Sun)</string>
+    <string name="schedule_repeat_custom_days">Custom days</string>
+    <string name="schedule_days_header">Days of the week</string>
+    <string name="day_mon_short">Mo</string>
+    <string name="day_tue_short">Tu</string>
+    <string name="day_wed_short">We</string>
+    <string name="day_thu_short">Th</string>
+    <string name="day_fri_short">Fr</string>
+    <string name="day_sat_short">Sa</string>
+    <string name="day_sun_short">Su</string>
+
+    <string name="schedule_dialog_title_new">New schedule or alarm</string>
+    <string name="schedule_dialog_title_edit">Edit schedule</string>
+    <string name="schedule_station_label">Radio station</string>
+    <string name="schedule_station_select">Choose a station...</string>
+    <string name="schedule_time_label">Time</string>
+    <string name="schedule_date_label">Start date</string>
+    <string name="schedule_date_today">Today</string>
+    <string name="schedule_date_tomorrow">Tomorrow</string>
+    <string name="schedule_date_day_after_tomorrow">Day after tomorrow</string>
+    <string name="schedule_date_pick">Choose date...</string>
+    <string name="schedule_date_custom_chip">Chosen: %1$s</string>
+    <string name="schedule_default_alarm_title">Alarm %1$s</string>
+    <string name="schedule_next_execution_details">Next: %1$s • %2$d min</string>
+    <string name="recording_start_now">Now</string>
+    <string name="recording_start_5m">+5 min</string>
+    <string name="recording_start_15m">+15 min</string>
+    <string name="schedule_duration_label">Duration</string>
+    <string name="schedule_duration_mins">%1$d min</string>
+    <string name="schedule_title_label">Description (optional)</string>
+    <string name="schedule_title_hint">e.g. Morning alarm, Evening news</string>
+    <string name="schedule_save_button">Save</string>
+    <string name="schedule_cancel_button">Cancel</string>
+    <string name="schedule_toast_saved">Schedule saved</string>
+    <string name="schedule_toast_deleted">Schedule deleted</string>
+    <string name="schedule_add_button">New alarm / schedule</string>
+    <string name="schedule_filter_all">All (%1$d)</string>
+    <string name="schedule_filter_alarms">Alarms (%1$d)</string>
+    <string name="schedule_filter_recordings">Recordings (%1$d)</string>
+    <string name="schedule_switch_enabled">Active</string>
+    <string name="schedule_switch_disabled">Disabled</string>
+    <string name="schedule_next_execution">Next: %1$s</string>
+    <string name="schedule_expired">Expired</string>
+    <string name="schedule_test_alarm">Test alarm</string>
+    <string name="schedule_empty_title">No schedule or alarm yet</string>
+    <string name="schedule_empty_desc">Set an alarm to wake up to your favorite radio station, or schedule a broadcast to record.</string>
+
+    <!-- Alarm Screen / AlarmRingActivity -->
+    <string name="alarm_ring_title">Radio Alarm</string>
+    <string name="alarm_notification_title">Radio Alarm: %1$s</string>
+    <string name="alarm_notification_desc">Alarm is going off. Tap to open or turn off.</string>
+    <string name="alarm_action_snooze">Snooze (5 min)</string>
+    <string name="alarm_action_snooze_10">Snooze (10 min)</string>
+    <string name="alarm_action_stop">Turn off alarm</string>
+    <string name="alarm_action_open_app">Keep listening</string>
+    <string name="alarm_status_playing">Radio is playing live</string>
+    <string name="alarm_status_connecting">Connecting to radio...</string>
+    <string name="alarm_status_fallback">Fallback alarm signal active</string>
+    <string name="alarm_snoozed_toast">Alarm snoozed for %1$d minutes</string>
+    <string name="alarm_stopped_toast">Alarm stopped</string>
+    <string name="alarm_channel_name">Radio Alarm</string>
+    <string name="alarm_channel_desc">Notifications and full-screen alarm screen for the radio alarm</string>
+
+    <!-- Android Auto and System Media Browser (Phase F10) -->
+    <string name="auto_media_root">Cadence</string>
+    <string name="auto_tab_favorites">Favorites</string>
+    <string name="auto_tab_radio">Radio</string>
+    <string name="auto_tab_music">Music</string>
+    <string name="auto_tab_recordings">Recordings</string>
+    <string name="auto_tab_recent">Recent</string>
+    <string name="auto_tab_podcasts">Podcasts</string>
+    <string name="auto_podcast_downloaded">%1$d offline</string>
+    <string name="auto_group_custom">Custom stations</string>
+    <string name="auto_favorites_fallback">Popular stations</string>
+    <string name="auto_live_radio">Live radio</string>
+    <string name="settings_android_auto_status">Android Auto: MediaLibraryService ready</string>
+
+    <!-- Phase F11: Full Recording Management and Notifications -->
+    <string name="recordings_search_hint">Search recordings (title, station, artist)...</string>
+    <string name="recordings_search_clear">Clear search</string>
+    <string name="recordings_filter_all">All (%1$d)</string>
+    <string name="recordings_filter_radio">Radio (%1$d)</string>
+    <string name="recordings_filter_wishlist">Wishlist (%1$d)</string>
+    <string name="recordings_filter_external">External (%1$d)</string>
+    <string name="recordings_sort_label">Sort</string>
+    <string name="recordings_sort_date_desc">Newest first</string>
+    <string name="recordings_sort_date_asc">Oldest first</string>
+    <string name="recordings_sort_title_asc">Title (A - Z)</string>
+    <string name="recordings_sort_title_desc">Title (Z - A)</string>
+    <string name="recordings_sort_size_desc">Size (largest)</string>
+    <string name="recordings_sort_duration_desc">Duration (longest)</string>
+    <string name="recordings_rename">Rename</string>
+    <string name="recordings_rename_title">Rename recording</string>
+    <string name="recordings_rename_label">New name</string>
+    <string name="recordings_rename_confirm">Save</string>
+    <string name="recordings_rename_cancel">Cancel</string>
+    <string name="recordings_rename_success">Recording successfully renamed to %1$s</string>
+    <string name="recordings_rename_error">Renaming failed. Check the file name.</string>
+    <string name="recordings_delete_title">Delete recording</string>
+    <string name="recordings_delete_message">Are you sure you want to delete \'%1$s\'? The audio file will be permanently erased.</string>
+    <string name="recordings_delete_success">Recording deleted</string>
+    <string name="recordings_badge_external">External</string>
+    <string name="recordings_badge_radio">Radio</string>
+    <string name="recordings_badge_wishlist">Wishlist</string>
+    <string name="recordings_total_count">%1$d recordings found</string>
+    <string name="recordings_total_count_single">1 recording found</string>
+    <string name="recordings_empty_search">No recordings found for \'%1$s\'</string>
+    <string name="recordings_empty_filter">No recordings found in this category.</string>
+    <string name="recordings_rescan">Rescan recordings</string>
+    <string name="recordings_source_external_title">External recording</string>
+    <string name="notification_action_stop">Stop</string>
+    <string name="notification_action_rewind">Rewind 10s</string>
+    <string name="notification_action_forward">Forward 30s</string>
+    <string name="notification_action_prev_station">Previous station</string>
+    <string name="notification_action_next_station">Next station</string>
+    <string name="notification_subtext_radio">Live radio</string>
+    <string name="notification_subtext_track">Playing music</string>
+    <string name="notification_subtext_recording">Playing recording</string>
+    <string name="settings_recording_management_status">Recording management: ResultsProvider and DB active</string>
+
+    <!-- Phase F12: Personalized Home Screen ('Home') -->
+    <string name="nav_home">Home</string>
+    <string name="home_title">Home</string>
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_greeting_night">Good night</string>
+    <string name="home_subtitle">Your personal radio and music overview</string>
+    <string name="home_tile_favorites">Favorites</string>
+    <string name="home_tile_favorites_desc">Quick access to favorites</string>
+    <string name="home_tile_favorites_count_sub">%1$d favorites marked</string>
+    <string name="home_tile_recent">Recently played</string>
+    <string name="home_tile_recent_desc">Resume last played</string>
+    <string name="home_tile_recordings">Recordings</string>
+    <string name="home_tile_recordings_desc">View your recordings</string>
+    <string name="home_tile_recordings_count_sub">%1$d recordings available</string>
+    <string name="home_tile_stations">Stations</string>
+    <string name="home_tile_stations_desc">All radio stations</string>
+    <string name="home_tile_stations_count_sub">%1$d radio stations</string>
+    <string name="home_badge_new">%1$d new</string>
+    <string name="home_badge_new_single">1 new</string>
+    <string name="home_badge_count">%1$d</string>
+    <string name="home_badge_playing_now">Active now</string>
+    <string name="home_badge_idle">Ready</string>
+    <string name="home_badge_resume">Resume</string>
+    <string name="home_now_playing_banner">Now playing • Live</string>
+    <string name="home_now_playing_open">Go to player</string>
+    <string name="home_welcome_prompt">Choose a radio station or recording to listen to directly.</string>
+    <string name="home_section_favorites">Favorite stations</string>
+    <string name="home_section_popular">Recommended radio stations</string>
+    <string name="home_section_recordings">Recent recordings</string>
+    <string name="home_section_shortcuts">Shortcuts</string>
+    <string name="home_view_all_stations">All stations</string>
+    <string name="home_view_all_recordings">All recordings</string>
+    <string name="home_no_favorites_hint">Tap a station to play it or mark it as a favorite with a star.</string>
+    <string name="home_no_recordings_hint">No recordings made yet. Schedule a recording via the guide or start a recording directly.</string>
+    <string name="home_shortcut_guide">Guide</string>
+    <string name="home_shortcut_music">Music</string>
+    <string name="home_shortcut_mass">Mass recording</string>
+    <string name="home_shortcut_equalizer">Equalizer</string>
+    <string name="home_badge_new_recording_tag">NEW</string>
+    <string name="settings_home_status">Home screen: Personalized Home tiles and badges active</string>
+
+    <!-- ========================================== -->
+    <!-- PHASE F13: SHARING, SETTINGS AND HELP       -->
+    <!-- ========================================== -->
+
+    <!-- Share actions (Android Share Intent) -->
+    <string name="share_action">Share</string>
+    <string name="podcast_notif_new_episodes">%1$d new episodes</string>
+    <string name="podcast_notif_downloads_started">%1$d downloaded</string>
+    <string name="podcast_inbox_tab">Inbox</string>
+    <string name="podcast_inbox_title">New episodes</string>
+    <string name="podcast_inbox_empty">No unplayed episodes</string>
+    <string name="podcast_inbox_empty_desc">New episodes from your saved podcasts appear here as soon as they are available.</string>
+    <string name="podcast_continue_listening">Continue listening</string>
+    <string name="podcast_continue_empty">Nothing to resume</string>
+    <string name="podcast_resume_at">Resume from %1$s</string>
+    <string name="podcast_progress_remaining">%1$s left</string>
+    <string name="podcast_progress_listened">Listened</string>
+    <string name="podcast_mark_unplayed">Mark as unplayed</string>
+    <string name="podcast_mark_played">Mark as played</string>
+    <string name="podcast_play_from_start">Play from start</string>
+    <string name="podcast_episode_resume">Resume</string>
+    <string name="podcast_header_new_badge">New</string>
+    <string name="podcast_settings_title">Podcast settings</string>
+    <string name="podcast_settings_autodownload">Automatic downloads</string>
+    <string name="podcast_settings_autodownload_desc">Download new episodes automatically in the background.</string>
+    <string name="podcast_settings_count">Episodes per podcast</string>
+    <string name="podcast_settings_wifi_only">Download over Wi-Fi only</string>
+    <string name="podcast_settings_wifi_only_desc">Prevents mobile data usage.</string>
+    <string name="podcast_settings_notifications">New episode notifications</string>
+    <string name="podcast_settings_notifications_desc">Get a notification when a saved podcast publishes a new episode.</string>
+    <string name="podcast_settings_interval">Check interval</string>
+    <string name="podcast_settings_interval_desc">How often feeds are checked for new episodes.</string>
+    <string name="podcast_settings_interval_manual">Manual only</string>
+    <string name="podcast_settings_interval_hours">Every %1$d hours</string>
+    <string name="podcast_settings_check_now">Check now</string>
+    <string name="podcast_settings_check_running">Checking...</string>
+    <string name="podcast_settings_storage">Storage</string>
+    <string name="podcast_settings_total_size">%1$s used by %2$d episodes</string>
+    <string name="podcast_per_podcast_autodownload">Automatic downloads</string>
+    <string name="podcast_per_podcast_autodownload_desc">Download new episodes for this podcast only.</string>
+    <string name="podcast_per_podcast_notifications">Notifications</string>
+    <string name="podcast_per_podcast_count">Count: %1$d</string>
+    <string name="podcast_filter_all">All</string>
+    <string name="podcast_filter_unplayed">Unplayed</string>
+    <string name="podcast_filter_downloaded">Downloaded</string>
+    <string name="podcast_filter_in_progress">In progress</string>
+    <string name="podcast_sort_newest">Newest first</string>
+    <string name="podcast_sort_oldest">Oldest first</string>
+    <string name="more_options">More options</string>
+    <string name="share_station_action">Share station</string>
+    <string name="share_recording_action">Share recording</string>
+    <string name="share_track_action">Share track</string>
+    <string name="share_station_subject">Radio station: %1$s</string>
+    <string name="share_station_text">Listen to %1$s via Cadence!\nStream: %2$s</string>
+    <string name="share_station_text_with_desc">Listen to %1$s (%2$s) via Cadence!\nStream: %3$s</string>
+    <string name="share_station_text_with_track">Listen to %1$s via Cadence!\nNow live: %2$s\nStream: %3$s</string>
+    <string name="share_recording_subject">Recording: %1$s</string>
+    <string name="share_recording_text">Recording of %1$s: \"%2$s\" via Cadence</string>
+    <string name="share_track_subject">Music: %1$s</string>
+    <string name="share_track_text">Listen to \"%1$s\" by %2$s via Cadence</string>
+    <string name="share_chooser_title">Share via…</string>
+    <string name="share_station_chooser_title">Share radio station via…</string>
+    <string name="share_recording_chooser_title">Share recording via…</string>
+
+    <!-- Section headers in Settings -->
+    <string name="settings_subtitle">Full audio, recording and app management conforming to Audials Play</string>
+    <string name="settings_section_equalizer">Equalizer and audio</string>
+    <string name="settings_section_media_streams">Media and streams</string>
+    <string name="settings_section_playback">Playback and Bluetooth</string>
+    <string name="settings_section_recordings">Recordings and storage</string>
+    <string name="settings_section_planning">Planning and alarm</string>
+    <string name="settings_section_favorites">Favorites and library</string>
+    <string name="settings_section_help">Help and manual</string>
+    <string name="settings_section_about">About and diagnostics</string>
+
+    <!-- Equalizer settings -->
+    <string name="settings_eq_toggle_title">Enable equalizer</string>
+    <string name="settings_eq_toggle_desc">Activate 5-band tone control, bass boost and virtualizer.</string>
+    <string name="settings_eq_active_preset">Active preset: %1$s</string>
+    <string name="settings_eq_effects_summary">Bass boost: %1$s • Spatial: %2$s • Gain: %3$s</string>
+    <string name="settings_eq_open_button">Adjust equalizer and effects</string>
+    <string name="settings_eq_status_on">Enabled</string>
+    <string name="settings_eq_status_off">Disabled</string>
+
+    <!-- Media & Streams settings -->
+    <string name="settings_stream_quality_current">Stream quality: %1$s</string>
+    <string name="settings_stream_artwork_title">Metadata and album art</string>
+    <string name="settings_stream_artwork_desc">Shows artist, titles and artwork in the app and on widgets.</string>
+    <string name="settings_stream_pause_focus_title">Pause on audio interruptions</string>
+    <string name="settings_stream_pause_focus_desc">Pauses playback during phone calls or other sound sources.</string>
+    <string name="settings_open_media_streams_button">Open media and streaming settings</string>
+
+    <!-- Recordings & Storage settings -->
+    <string name="settings_recordings_stats_title">Recording library</string>
+    <string name="settings_recordings_stats_summary">%1$d recordings stored (%2$s used)</string>
+    <string name="settings_recordings_location_title">Storage location</string>
+    <string name="settings_recordings_location_desc">Stored in Music/Opnames (accessible via FileProvider).</string>
+    <string name="settings_recordings_mass_status">Mass recording: %1$s</string>
+    <string name="settings_recordings_mass_active">%1$d stations recording simultaneously</string>
+    <string name="settings_recordings_mass_idle">No active recording streams</string>
+    <string name="settings_recordings_wishlist_status">Wishlist: %1$d artist(s) being monitored</string>
+    <string name="settings_recordings_open_manager">Open recording management</string>
+    <string name="settings_recordings_open_mass">Set up mass recording</string>
+    <string name="settings_recordings_open_wishlist">Manage wishlist</string>
+
+    <!-- Planning & Alarm settings -->
+    <string name="settings_planning_stats_title">Scheduled actions</string>
+    <string name="settings_planning_stats_summary">%1$d active alarm(s) and recording schedule(s)</string>
+    <string name="settings_planning_next_event">Next: %1$s at %2$s (%3$s)</string>
+    <string name="settings_planning_none_scheduled">No active alarms or schedules planned.</string>
+    <string name="settings_planning_exact_alarm_title">Exact alarm permission</string>
+    <string name="settings_planning_exact_alarm_ok">Supported and ready for reliable wake-up.</string>
+    <string name="settings_planning_exact_alarm_missing">Requires permission in Android Settings for exact wake time.</string>
+    <string name="settings_planning_open_planner">Open alarm and recording planning</string>
+    <string name="settings_planning_open_guide">View programme guide (EPG)</string>
+
+    <!-- Favorites & Library settings -->
+    <string name="settings_favorites_stats_title">Saved favorites</string>
+    <string name="settings_favorites_stats_summary">%1$d favorite stations • %2$d favorite music tracks</string>
+    <string name="settings_custom_stations_stats_summary">%1$d manually added custom stations</string>
+    <string name="settings_favorites_open_radio">View radio stations</string>
+    <string name="settings_favorites_open_music">Open local music library</string>
+    <string name="settings_favorites_clear_button">Clear all favorites</string>
+    <string name="settings_favorites_clear_confirm_title">Clear favorites?</string>
+    <string name="settings_favorites_clear_confirm_desc">Are you sure you want to remove all marked radio stations and tracks from your favorites? This cannot be undone.</string>
+    <string name="settings_favorites_cleared_done">All favorites have been cleared successfully.</string>
+
+    <!-- Help & Manual topics -->
+    <string name="help_search_hint">Search the manual…</string>
+    <string name="help_expand_all">Expand all</string>
+    <string name="help_collapse_all">Collapse all</string>
+
+    <!-- Topic 1: Radio & Favorites -->
+    <string name="help_topic_radio_title">1. Listening to radio and favorites</string>
+    <string name="help_topic_radio_summary">Discover stations, search by genre or country and manage favorites.</string>
+    <string name="help_topic_radio_desc">Browse the wide range of radio stations from the Netherlands (NPO, commercial, regional), the United Kingdom (BBC), the United States and special theme stations.\n\n• Use the genre filters at the top to quickly find stations of your favorite music style (Pop, Rock, News, Jazz, Classical, etc.).\n• Type in the search bar to search directly by station name or keyword (case- and diacritic-tolerant).\n• Tap the star icon on a station to mark it as a favorite right away. Favorites appear neatly on your home screen for one-tap playback.</string>
+
+    <!-- Topic 2: Adding custom stations -->
+    <string name="help_topic_custom_stations_title">2. Adding custom stations (stream URL)</string>
+    <string name="help_topic_custom_stations_summary">Manually add and test internet radio streams (MP3, AAC, HLS/m3u8).</string>
+    <string name="help_topic_custom_stations_desc">Missing a favorite local or international station? You can easily add your own stations:\n\n1. Go to the \'Radio\' tab and tap the round \'+\' button in the bottom right.\n2. Enter the station name, a short description and the stream URL. The app supports HTTP/HTTPS streams in MP3, AAC and HLS (.m3u8).\n3. Tap \'Validate and test\'. The app checks the connection and audio format.\n4. Save the station. Your custom stations are marked with a \'CUSTOM\' badge and can be recorded and set as a favorite just like fixed stations.</string>
+
+    <!-- Topic 3: Single radio recording -->
+    <string name="help_topic_recording_title">3. Recording live radio</string>
+    <string name="help_topic_recording_summary">Record live broadcasts directly, play, rename and share.</string>
+    <string name="help_topic_recording_desc">Record live music or programmes from the currently playing radio station at any time:\n\n• Tap the red record button in the player or in the station list to start recording directly.\n• The app writes the audio track in the original stream quality directly to the Music/Opnames folder.\n• Tap the button again to stop the recording.\n• Go to the \'Recordings\' tab to play recordings, rename them to a desired title, or share them with friends via Android Share.</string>
+
+    <!-- Topic 4: Mass recording -->
+    <string name="help_topic_mass_recording_title">4. Mass recording (multiple stations in parallel)</string>
+    <string name="help_topic_mass_recording_summary">Record up to 4 stations simultaneously in the background with automatic splitting.</string>
+    <string name="help_topic_mass_recording_desc">A powerful Audials Play feature: record multiple radio stations at the same time:\n\n1. Go to \'Recordings\' and choose the \'Mass recording\' tab.\n2. Check the desired radio stations (up to a maximum of 4 parallel streams).\n3. Tap \'Start mass recording\'. The app starts a background service and records all chosen streams at once.\n4. Automatic silence splitting cuts the recorded material automatically into separate music files based on volume and track changes.\n5. You can pause or stop the mass recording at any time.</string>
+
+    <!-- Topic 5: Wishlist (artist) -->
+    <string name="help_topic_wishlist_title">5. Wishlist (by artist)</string>
+    <string name="help_topic_wishlist_summary">Add artists; the app will automatically record as soon as they play on the radio.</string>
+    <string name="help_topic_wishlist_desc">The smart music hunter of Cadence:\n\n1. Go to \'Recordings\' and open the \'Wishlist\' tab.\n2. Enter the name of your favorite artist or a specific song.\n3. Enable \'Automatic recording\'.\n4. The background scanner continuously monitors the metadata of connected radio stations. As soon as a track by your artist plays, the recording starts automatically and the track is saved in full in your recordings collection.\n5. Already completed recordings are neatly marked with a \'Wishlist\' badge.</string>
+
+    <!-- Topic 6: Programme Guide (EPG) & Radio Alarm -->
+    <string name="help_topic_guide_alarm_title">6. Programme guide and radio alarm</string>
+    <string name="help_topic_guide_alarm_summary">View broadcast schedules, schedule recordings and wake up to live radio.</string>
+    <string name="help_topic_guide_alarm_desc">Stay up to date with all programmes and never miss a broadcast again:\n\n• Programme Guide (Guide): View the daily programming of NPO Radio 1 through 5, Radio 538, Radio 10 and more. Tap \'Record\' on a future programme to automatically schedule a recording rule.\n• Radio Alarm: Set an alarm in the planner with your favorite radio station. At the set wake time, the device wakes up and opens the alarm screen with large Snooze and Turn Off buttons while the live radio gently starts playing.</string>
+
+    <!-- Topic 7: Home Screen Widgets -->
+    <string name="help_topic_widgets_title">7. Placing home screen widgets</string>
+    <string name="help_topic_widgets_summary">Four different widget variants for quick control on your home screen.</string>
+    <string name="help_topic_widgets_desc">Control your radio and music without opening the app with our 4 widgets:\n\n• Standard (4x2): Shows album art/station logo, station name, title and previous/next and play/pause buttons.\n• Transparent (4x2): Glassy transparent style that blends perfectly with any wallpaper.\n• Card (4x3): Spacious view with extra metadata and volume access.\n• Compact (2x1): Narrow minimalist bar for quick pause and play control.\n\nHow to place: Long-press an empty spot on your Android home screen, choose \'Widgets\', search for \'Cadence\' and drag your favorite widget to the screen.</string>
+
+    <!-- Topic 8: Equalizer & Audio Effects -->
+    <string name="help_topic_equalizer_title">8. Equalizer and bass boost</string>
+    <string name="help_topic_equalizer_summary">5-band tone control, acoustic presets, Bass Boost and Virtualizer.</string>
+    <string name="help_topic_equalizer_desc">Fine-tune the tonal balance perfectly for your headphones or speakers:\n\n• 5-band Equalizer: Slide the frequencies (60 Hz through 14 kHz) between -15 dB and +15 dB.\n• Presets: Choose with one tap from Flat, Rock, Pop, Jazz, Classical, Bass Boost or Vocal.\n• Bass Boost: Boost the low tones for extra punch (works optimally with headphones).\n• Virtualizer: Add a spatial 3D stereo effect.\n• Loudness: Increase the dynamic range for quiet recordings.</string>
+
+    <!-- Topic 9: Sharing via Android Share -->
+    <string name="help_topic_sharing_title">9. Sharing stations and recordings</string>
+    <string name="help_topic_sharing_summary">Share music files and radio stations directly via the Android Sharesheet.</string>
+    <string name="help_topic_sharing_desc">Share your favorite music moments in no time:\n\n• Sharing stations: Tap the share icon on a radio station or in the Now Playing screen to share the station name, stream link and current track text via WhatsApp, Signal, email or social media.\n• Sharing recordings: Tap the share icon next to a file in the recordings list. The app uses Android FileProvider to securely send the actual audio file to other apps without file permission issues.</string>
+
+    <!-- Topic 10: Battery Optimization & Background -->
+    <string name="help_topic_battery_title">10. Battery optimization and reliability</string>
+    <string name="help_topic_battery_summary">Ensure uninterrupted playback, reliable recordings and timely alarms.</string>
+    <string name="help_topic_battery_desc">Modern Android versions sometimes aggressively stop apps to save battery. Follow these recommendations:\n\n1. Battery saving: Go to Android Settings > Apps > Cadence > Battery, and select \'Unrestricted\'.\n2. Notifications: Enable notifications so the Media and Recording services can keep running reliably in the foreground.\n3. Exact alarms: Make sure the \'Set exact alarms\' permission is allowed in the system so radio alarms go off accurate to the second.</string>
+
+    <!-- Topic 11: Privacy & Security -->
+    <string name="help_topic_privacy_title">11. Privacy, licenses and security</string>
+    <string name="help_topic_privacy_summary">100% local, no registration, no payments, no tracking or ads.</string>
+    <string name="help_topic_privacy_desc">Cadence is designed with privacy by design:\n\n• No accounts: No email address, registration or password needed.\n• No ads: No banners, no sponsored links and no pop-ups.\n• No tracking: No Firebase Analytics, telemetry or tracking SDKs.\n• Local: All your favorites, playlists, schedules and recordings are stored exclusively locally on your own device.\n• Clean architecture: Built with Jetpack Compose, AndroidX Media3 and Material 3.</string>
+
+    <!-- About & Diagnostics -->
+    <string name="settings_about_audials_status">Audials Play 1:1 functionality: Fully completed (free open source, without subscriptions, accounts or ads).</string>
+    <string name="settings_about_privacy_title">Privacy and security</string>
+    <string name="settings_about_privacy_desc">100% local on your device. No data collection, no tracking SDKs, no analytics and no ads.</string>
+    <string name="settings_diagnostics_header">System diagnostics</string>
+    <string name="settings_diag_android_version">Android: API %1$d (%2$s)</string>
+    <string name="settings_diag_fileprovider">FileProvider: nl.jelle.radiomuziek.fileprovider active</string>
+    <string name="settings_f13_status">Phase F13: Sharing, Settings and Help completed</string>
+
+    <!-- Phase F14: Full Material Design 3 (Material You) Revision -->
+    <string name="settings_section_theme_title">Theme and appearance</string>
+    <string name="settings_section_theme_desc">Choose how Cadence looks: follow the Android system, choose a fixed light or dark theme, or use dynamic Material You colors.</string>
+    <string name="theme_mode_system">System</string>
+    <string name="theme_mode_system_desc">Automatically follows your device\'s dark or light mode with our purple-violet M3 palette.</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_light_desc">Fixed light view in the purple-violet Material Design 3 scheme.</string>
+    <string name="theme_mode_dark">Dark</string>
+    <string name="theme_mode_dark_desc">Fixed dark view, soothing for the eyes and energy-efficient on OLED screens.</string>
+    <string name="theme_mode_dynamic">Dynamic</string>
+    <string name="theme_mode_dynamic_desc">Material You: automatically matches colors to your home screen wallpaper (Android 12+).</string>
+    <string name="theme_mode_dynamic_badge">Material You</string>
+    <string name="theme_mode_dynamic_not_supported">Dynamic colors require Android 12 or newer. On this device the system default is applied.</string>
+
+    <string name="settings_section_widgets_title">Home screen widgets (Material Design)</string>
+    <string name="settings_section_widgets_desc">Control your radio and music directly from your home screen with 4 adaptive widgets.</string>
+    <string name="widget_pin_button">Place widget</string>
+    <string name="widget_pin_success">Widget request sent to your home screen.</string>
+    <string name="widget_pin_not_supported">Your launcher does not support direct placement. Long-press an empty spot on your home screen to choose the widget manually.</string>
+    <string name="widget_variant_standard_title">Standard (4x2)</string>
+    <string name="widget_variant_transparent_title">Transparent (4x2)</string>
+    <string name="widget_variant_card_title">Card (4x3)</string>
+    <string name="widget_variant_small_title">Compact (2x1)</string>
+    <string name="settings_f14_status">Phase F14: Full Material Design 3 revision completed</string>
+
+    <!-- Phase F6: Podcasts Module -->
+    <string name="nav_podcasts">Podcasts</string>
+    <string name="podcast_search_hint">Search podcasts by name or topic...</string>
+    <string name="podcast_cat_all">All</string>
+    <string name="podcast_cat_news">News &amp; Politics</string>
+    <string name="podcast_cat_culture">Society &amp; Culture</string>
+    <string name="podcast_cat_science">Science &amp; Tech</string>
+    <string name="podcast_cat_stories">Stories &amp; Crime</string>
+    <string name="podcast_cat_music">Music</string>
+    <string name="podcast_cat_sports">Sports</string>
+    <string name="podcast_cat_comedy">Comedy</string>
+    <string name="podcast_tab_catalog">Catalog</string>
+    <string name="podcast_tab_downloads">Downloaded</string>
+    <string name="podcast_featured_header">Featured podcasts</string>
+    <string name="podcast_downloads_header">Downloaded episodes</string>
+    <string name="podcast_downloads_empty">No podcasts downloaded yet</string>
+    <string name="podcast_downloads_empty_desc">Download episodes to listen to them anywhere, anytime without an internet connection.</string>
+    <string name="podcast_search_empty">No podcasts found for \'%1$s\'</string>
+    <string name="podcast_search_empty_desc">Check the spelling or try one of the categories above.</string>
+    <string name="podcast_episodes_count">%1$d episodes</string>
+    <string name="podcast_episodes_header">Episodes (%1$d)</string>
+    <string name="podcast_episodes_header_limited">Episodes (%1$d of %2$d)</string>
+    <string name="podcast_episodes_empty">No episodes found</string>
+    <string name="podcast_episodes_empty_desc">This podcast currently has no available episodes.</string>
+    <string name="podcast_load_more">Load more episodes</string>
+    <string name="podcast_load_more_with_count">Load more episodes (%1$d of %2$d shown)</string>
+    <string name="podcast_refreshing">Updating episodes...</string>
+    <string name="podcast_episode_play">Play</string>
+    <string name="podcast_episode_pause">Pause</string>
+    <string name="podcast_episode_download">Download</string>
+    <string name="podcast_episode_downloading">Downloading...</string>
+    <string name="podcast_episode_downloaded">Downloaded</string>
+    <string name="podcast_episode_download_error">Download failed</string>
+    <string name="podcast_episode_delete">Delete</string>
+    <string name="podcast_delete_confirm_title">Delete episode</string>
+    <string name="podcast_delete_confirm_desc">Are you sure you want to delete the downloaded episode \'%1$s\'? The audio file will be erased from this device.</string>
+    <string name="podcast_read_more">Read more</string>
+    <string name="podcast_read_less">Less</string>
+    <string name="podcast_episodes_loading">Fetching episodes...</string>
+    <string name="podcast_episodes_error">Could not load episodes. Check your internet connection.</string>
+    <string name="podcast_retry">Retry</string>
+    <string name="podcast_download_channel">Podcast Downloads</string>
+    <string name="podcast_downloading_from">Downloading from %1$s</string>
+    <string name="podcast_cancel_download">Cancel</string>
+    <string name="podcast_download_started">Download started</string>
+    <string name="podcast_indicator">Podcast</string>
+    <string name="home_tile_podcasts">Podcasts</string>
+    <string name="home_tile_podcasts_desc">Catalog &amp; downloads</string>
+    <string name="home_tile_podcasts_count_sub">%1$d downloaded</string>
+    <string name="settings_f6_status">Phase F6: Podcasts catalog, episodes and download service ready</string>
+
+    <!-- Remaining hardcoded strings (i18n completion, Nov 2026) -->
+    <string name="home_app_title">Cadence</string>
+    <string name="home_app_subtitle">Everything you listen to, record and save in one place.</string>
+    <string name="home_now_playing_label">NOW PLAYING</string>
+    <string name="home_last_played_label">LAST PLAYED</string>
+    <string name="home_ytmusic_title">YouTube Music</string>
+    <string name="home_ytmusic_subtitle">Search and play any track directly</string>
+    <string name="home_quick_access_header">Quick access</string>
+    <string name="home_favorites_header">Favorite stations</string>
+    <string name="home_favorites_subtitle">Your fixed listening spots</string>
+    <string name="home_all_action">All</string>
+    <string name="home_recordings_header">Recordings</string>
+    <string name="home_recordings_empty">No recordings saved yet</string>
+    <string name="home_recordings_count">%1$d recording(s) saved</string>
+    <string name="settings_animated_background_title">Animated background</string>
+    <string name="settings_animated_background_desc">Soft animations on Now Playing</string>
+    <string name="wishlist_simulate_artist">Simulate artist</string>
+    <string name="wishlist_simulate_title">Simulate track title</string>
+    <string name="ytmusic_search_hint">Search tracks, artists or albums</string>
+    <string name="ytmusic_retry">Retry</string>
+    <string name="ytmusic_play_all">Play all</string>
+
+    <!-- Phase B: Local music index expansion (albums, genres, recently added) -->
+    <string name="music_view_list">List</string>
+    <string name="music_view_albums">Albums</string>
+    <string name="music_recently_added_header">Recently added</string>
+    <string name="music_genre_filter_all">All genres</string>
+    <string name="music_album_track_count">%1$d tracks</string>
+    <string name="music_album_year_track_count">%1$d • %2$d tracks</string>
+    <string name="music_album_play_all">Play album</string>
+    <string name="music_album_back">Back to albums</string>
+    <string name="music_albums_empty">No albums found.</string>
+
+    <!-- Phase C1: Visible queue with drag-to-reorder -->
+    <string name="queue_empty">The queue is empty.</string>
+    <string name="queue_remove">Remove from queue</string>
+    <string name="queue_drag_handle">Drag to reorder</string>
+    <string name="queue_open">Open queue</string>
+
+    <!-- Phase C3: Now Playing styles Studio/Minimal, Metrolist tab layer -->
+    <string name="nowplaying_tab_player">Player</string>
+    <string name="nowplaying_tab_station">Station</string>
+    <string name="nowplaying_tab_details">Details</string>
+
+    <!-- Phase C5: fade between local music tracks -->
+    <string name="settings_crossfade_title">Fade between tracks</string>
+    <string name="settings_crossfade_desc">Fades out the volume at the end of a track, local music only.</string>
+    <string name="settings_crossfade_duration">Fade duration: %1$d sec</string>
+
+    <!-- Remaining hardcoded fallback texts on Home card (Phase D) -->
+    <string name="home_live_radio_fallback">Live radio</string>
+    <string name="home_open_player_hint">Tap to open the player</string>
+    <string name="home_choose_something_hint">Choose something to listen to</string>
+    <string name="home_radio_music_podcasts_hint">Radio, music or podcasts</string>
+
+    <!-- Home quick-access tiles: subtext (Phase D) -->
+    <string name="home_tile_sub_library">Library</string>
+    <string name="home_tile_sub_discover">Discover</string>
+    <string name="home_tile_sub_today">Today</string>
+    <string name="home_tile_sub_manage">Manage</string>
+    <string name="home_tile_sub_audio">Audio</string>
+
+    <!-- Fase D-vervolg: Settings language bug (mixed NL/EN, found on emulator) -->
+    <string name="settings_nowplaying_style_header">Now Playing</string>
+    <string name="nowplaying_style_minimal">Minimal</string>
+
+    <!-- Fase D-vervolg: YouTube Music home redesign (greeting, resume, moods) -->
+    <string name="ytmusic_resume_subtitle">Continue where you left off</string>
+    <string name="ytmusic_resume_action">Resume</string>
+    <string name="ytmusic_moods_header">Moods</string>
+    <string name="ytmusic_surprise_me">Surprise me</string>
+    <string name="ytmusic_shuffle_favorites">Shuffle favorite tracks</string>
+
+    <!-- In-app language selection (Phase E) -->
+    <string name="settings_section_language_title">Language</string>
+    <string name="settings_section_language_desc">Choose the app language, independent of your device language.</string>
+    <string name="settings_language_system">Follow system language</string>
+    <!-- UX-1: stijlkleuren, toegankelijkheid en podcastfavorieten -->
+    <string name="cast_unknown_device">Unknown device</string>
+    <string name="recordings_active_badge">Recording active</string>
+    <string name="recordings_active_badge_desc">Recording active: %1$s</string>
+    <string name="nowplaying_error_desc">Error: %1$s</string>
+    <string name="music_source_local">Local</string>
+    <string name="podcast_tab_favorites">Favorites</string>
+    <string name="podcast_favorites_empty">No saved podcasts yet</string>
+    <string name="podcast_favorites_empty_desc">Save a podcast with the heart icon on its detail page to receive new episodes.</string>
+    <string name="podcast_pinned_header">Pinned</string>
+    <string name="podcast_saved_header">Saved podcasts</string>
+    <string name="podcast_subscribe">Save</string>
+    <string name="podcast_unsubscribe">Remove from saved</string>
+    <string name="podcast_pin">Pin to top</string>
+    <string name="podcast_unpin">Unpin</string>
+    <string name="podcast_favorite">Add to favorites</string>
+    <string name="podcast_unfavorite">Remove from favorites</string>
+    <string name="podcast_notif_channel_name">New podcast episodes</string>
+    <string name="podcast_notif_channel_desc">Notification when a saved podcast has a new episode</string>
+    <string name="podcast_notif_new_episode">New episode: %1$s</string>
+    <string name="nav_more">More</string>
+    <string name="more_sheet_title">More</string>
+    <!-- YT Music: UI-teksten in plaats van hardcoded Nederlands -->
+    <string name="ytmusic_error_home">Unknown error while loading the home page</string>
+    <string name="ytmusic_error_playlist">Unknown error while loading the playlist</string>
+    <string name="ytmusic_error_search">Unknown error while searching</string>
+    <string name="ytmusic_clear_search">Clear text</string>
+    <string name="ytmusic_loading_home">Loading home page…</string>
+    <string name="ytmusic_home_failed">Could not load the home page.</string>
+    <string name="ytmusic_search_examples">SEARCH EXAMPLES</string>
+    <string name="ytmusic_search_tracks_hint">Search tracks…</string>
+    <string name="ytmusic_no_results">No tracks found for \'%1$s\'.</string>
+    <string name="ytmusic_results_count">%1$d tracks found</string>
+    <string name="ytmusic_loading_tracks">Loading tracks…</string>
+    <string name="ytmusic_empty_playlist">No tracks found in this playlist.</string>
+    <string name="ytmusic_tracks_count">%1$d tracks</string>
+    <string name="ytmusic_add_to_queue">Add to queue</string>
+    <!-- Toegankelijkheid: actienamen voor icoonknoppen -->
+    <string name="action_decrease">Decrease</string>
+    <string name="action_increase">Increase</string>
+    <string name="action_clear_field">Clear field</string>
+    <string name="action_expand_section">Expand section</string>
+    <string name="action_collapse_section">Collapse section</string>
+    <!-- Personalisatie -->
+    <string name="personalization_title">Personalization</string>
+    <string name="personalization_subtitle">Tune the app completely to your own taste. Changes apply immediately.</string>
+    <string name="personalization_accent">Accent colour</string>
+    <string name="personalization_shape">Shape</string>
+    <string name="personalization_corner_radius">Corner radius: %1$d dp</string>
+    <string name="personalization_text">Text</string>
+    <string name="personalization_font_scale">Text size: %1$d%%</string>
+    <string name="personalization_layout">Layout</string>
+    <string name="personalization_compact">Compact mode</string>
+    <string name="personalization_compact_desc">Everything slightly smaller, so more fits on screen.</string>
+    <string name="personalization_nav_labels">Labels in the navigation bar</string>
+    <string name="personalization_mini_player">Show mini player</string>
+    <string name="personalization_start_tab">Start tab</string>
+    <string name="personalization_motion">Motion</string>
+    <string name="personalization_animations">Animations</string>
+    <string name="personalization_animations_desc">Turn off for calmer screen transitions and lower battery use.</string>
+    <string name="personalization_reset">Reset to defaults</string>
+    <string name="personalization_reset_done">Defaults restored</string>
+    <string name="personalization_open">Open personalization</string>
+    <string name="personalization_theme_extra">Theme extras</string>
+    <string name="personalization_amoled">AMOLED black</string>
+    <string name="personalization_amoled_desc">True black in the dark theme; uses less power on OLED screens.</string>
+    <string name="personalization_dynamic">Dynamic colours</string>
+    <string name="personalization_dynamic_desc">Follow your device\'s colour palette (Android 12 or newer).</string>
+    <string name="personalization_font">Font</string>
+    <string name="personalization_font_system">System</string>
+    <string name="personalization_font_sans">Sans</string>
+    <string name="personalization_font_serif">Serif</string>
+    <string name="personalization_font_mono">Monospace</string>
+    <string name="personalization_remember_tab">Remember last tab</string>
+    <string name="personalization_remember_tab_desc">Start where you left off.</string>
+    <string name="personalization_home">Home screen</string>
+    <string name="personalization_home_greeting">Show greeting</string>
+    <string name="personalization_home_name">Your name (optional)</string>
+    <string name="personalization_home_last_played">Card \'now or last played\'</string>
+    <string name="personalization_home_ytmusic">YouTube Music card</string>
+    <string name="personalization_home_quick_access">Quick access tiles</string>
+    <string name="personalization_controls">Controls</string>
+    <string name="personalization_haptics">Haptic feedback</string>
+    <string name="personalization_haptics_desc">A short vibration when you operate the app.</string>
+    <string name="personalization_confirm_delete">Confirm before deleting</string>
+    <string name="personalization_confirm_delete_desc">Ask for confirmation before something is removed.</string>
+    <string name="personalization_sleep_timer">Default sleep timer</string>
+    <string name="sleep_timer_default_option">Default: %1$d minutes</string>
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_empty">No playlists yet. Create one or import an M3U file.</string>
+    <string name="playlist_new">New playlist</string>
+    <string name="playlist_import_m3u">Import M3U</string>
+    <string name="playlist_export_m3u">Export</string>
+    <string name="playlist_play_all">Play all</string>
+    <string name="playlist_rename">Rename</string>
+    <string name="playlist_delete">Delete playlist</string>
+    <string name="playlist_delete_confirm">Delete \"%1$s\"? The tracks stay in your library.</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="playlist_create">Create</string>
+    <string name="playlist_track_count">%1$d tracks</string>
+    <string name="playlist_empty">This playlist is empty. Add tracks from the menu on a track, or import an M3U file.</string>
+    <string name="playlist_remove_track">Remove from playlist</string>
+    <string name="playlist_add_to">Add to playlist</string>
+    <string name="playlist_import_result">%1$d of %2$d tracks matched</string>
+    <string name="playlist_import_failed">No tracks from the file were found</string>
+    <string name="playlist_export_done">%1$d tracks exported</string>
+    <string name="playlist_export_failed">Export failed</string>
+    <string name="music_filter_title">Filter and sort</string>
+    <string name="music_filter_active">%1$d filters active</string>
+    <string name="music_clear_filters">Clear</string>
+    <string name="music_view_label">View</string>
+    <string name="music_genre_label">Genre</string>
+</resources>

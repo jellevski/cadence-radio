@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discussions and Questions
+    url: https://github.com/jellevski/cadence-radio/discussions
+    about: Ask questions, share ideas, or discuss general topics with the community.
+  - name: Project README and Documentation
+    url: https://github.com/jellevski/cadence-radio#readme
+    about: Read installation instructions, supported features, and build documentation.

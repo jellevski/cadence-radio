@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alleen voor deze radiohosts staat cleartext HTTP toe; de rest van de
+     app blijft HTTPS-only (targetSdk 35 blokkeert HTTP standaard). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">22333.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">22343.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">22533.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">22613.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">22713.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">26183.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">29043.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">29093.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">29308.live.streamtheworld.com</domain>
+        <domain includeSubdomains="true">74.208.89.18</domain>
+        <domain includeSubdomains="true">78.129.202.200</domain>
+        <domain includeSubdomains="true">a.files.bbci.co.uk</domain>
+        <domain includeSubdomains="true">as-hls-ww-live.akamaized.net</domain>
+        <domain includeSubdomains="true">icecast.omroep.nl</domain>
+        <domain includeSubdomains="true">listen.181fm.com</domain>
+        <domain includeSubdomains="true">live.feelgoodradio.eu</domain>
+        <domain includeSubdomains="true">mp3.ffh.de</domain>
+        <domain includeSubdomains="true">playerservices.streamtheworld.com</domain>
+        <domain includeSubdomains="true">ro1.reformatorischeomroep.nl</domain>
+        <domain includeSubdomains="true">shoutcast1.hardcoreradio.nl</domain>
+        <domain includeSubdomains="true">stream.arrowcaz.nl</domain>
+        <domain includeSubdomains="true">stream.danceradio.nl</domain>
+        <domain includeSubdomains="true">stream.gal.io</domain>
+        <domain includeSubdomains="true">stream.joyradio.nl</domain>
+        <domain includeSubdomains="true">stream1.opb.org</domain>
+        <domain includeSubdomains="true">streaming04.liveboxstream.uk</domain>
+        <domain includeSubdomains="true">streams.80s80s.de</domain>
+        <domain includeSubdomains="true">streams.greenhost.nl</domain>
+        <domain includeSubdomains="true">uk2.internet-radio.com</domain>
+        <domain includeSubdomains="true">wbur-sc.streamguys.com</domain>
+        <domain includeSubdomains="true">wdcb-ice.streamguys.org</domain>
+    </domain-config>
+</network-security-config>

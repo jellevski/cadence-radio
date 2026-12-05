@@ -1,0 +1,1239 @@
+{
+ "contents": {
+  "tabbedSearchResultsRenderer": {
+   "tabs": [
+    {
+     "tabRenderer": {
+      "title": "YT Music",
+      "selected": true,
+      "content": {
+       "sectionListRenderer": {
+        "contents": [
+         {
+          "itemSectionRenderer": {
+           "contents": [
+            {
+             "messageRenderer": {
+              "trackingParams": "CPACEJY7GAAiEwiaz-zH_oWYAxU350IFHb-CM_M=",
+              "button": {
+               "buttonRenderer": {
+                "style": "STYLE_TEXT",
+                "isDisabled": false,
+                "text": {
+                 "simpleText": "About these results"
+                },
+                "icon": {
+                 "iconType": "INFO_OUTLINE"
+                },
+                "navigationEndpoint": {
+                 "clickTrackingParams": "CPECEPBbIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                 "urlEndpoint": {
+                  "url": "https://www.youtube.com/howyoutubeworks/product-features/search/",
+                  "target": "TARGET_NEW_WINDOW"
+                 }
+                },
+                "trackingParams": "CPECEPBbIhMIms_sx_6FmAMVN-dCBR2_gjPz",
+                "iconPosition": "BUTTON_ICON_POSITION_TYPE_RIGHT_OF_TEXT"
+               }
+              },
+              "style": {
+               "value": "RENDER_STYLE_PANEL"
+              }
+             }
+            }
+           ],
+           "trackingParams": "CO8CELsvGAAiEwiaz-zH_oWYAxU350IFHb-CM_M="
+          }
+         },
+         {
+          "musicShelfRenderer": {
+           "title": {
+            "runs": [
+             {
+              "text": "Songs"
+             }
+            ]
+           },
+           "contents": [
+            {
+             "musicResponsiveListItemRenderer": {
+              "trackingParams": "CN0CEOFnGAAiEwiaz-zH_oWYAxU350IFHb-CM_M=",
+              "thumbnail": {
+               "musicThumbnailRenderer": {
+                "thumbnail": {
+                 "thumbnails": [
+                  {
+                   "url": "https://yt3.googleusercontent.com/I7N7aaBK0qhf1WPucGBsYR3sOTZLeai5YNe9y2pRCMTsu3XQ8ELNRXkynrb_Mi3w8iebfxmsc05uWrjntg=w60-h60-l90-rj",
+                   "width": 60,
+                   "height": 60
+                  },
+                  {
+                   "url": "https://yt3.googleusercontent.com/I7N7aaBK0qhf1WPucGBsYR3sOTZLeai5YNe9y2pRCMTsu3XQ8ELNRXkynrb_Mi3w8iebfxmsc05uWrjntg=w120-h120-l90-rj",
+                   "width": 120,
+                   "height": 120
+                  }
+                 ]
+                },
+                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
+                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT",
+                "trackingParams": "CO4CEIS_AiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+               }
+              },
+              "overlay": {
+               "musicItemThumbnailOverlayRenderer": {
+                "background": {
+                 "verticalGradient": {
+                  "gradientLayerColors": [
+                   "3422552064",
+                   "3422552064"
+                  ]
+                 }
+                },
+                "content": {
+                 "musicPlayButtonRenderer": {
+                  "playNavigationEndpoint": {
+                   "clickTrackingParams": "CO0CEMjeAiITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+                   "watchEndpoint": {
+                    "videoId": "ALsvdSA9tOU",
+                    "watchEndpointMusicSupportedConfigs": {
+                     "watchEndpointMusicConfig": {
+                      "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                     }
+                    }
+                   }
+                  },
+                  "trackingParams": "CO0CEMjeAiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+                  "playIcon": {
+                   "iconType": "PLAY_ARROW"
+                  },
+                  "pauseIcon": {
+                   "iconType": "PAUSE"
+                  },
+                  "iconColor": 4294967295,
+                  "backgroundColor": 0,
+                  "activeBackgroundColor": 0,
+                  "loadingIndicatorColor": 14745645,
+                  "playingIcon": {
+                   "iconType": "VOLUME_UP"
+                  },
+                  "iconLoadingColor": 0,
+                  "activeScaleFactor": 1,
+                  "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+                  "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF",
+                  "accessibilityPlayData": {
+                   "accessibilityData": {
+                    "label": "Play Viva La Vida - Coldplay"
+                   }
+                  },
+                  "accessibilityPauseData": {
+                   "accessibilityData": {
+                    "label": "Pause Viva La Vida - Coldplay"
+                   }
+                  }
+                 }
+                },
+                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
+                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+               }
+              },
+              "flexColumns": [
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "Viva La Vida",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CN0CEOFnGAAiEwiaz-zH_oWYAxU350IFHb-CM_OaAQMQ9CTKAQS4EOvO",
+                     "watchEndpoint": {
+                      "videoId": "ALsvdSA9tOU",
+                      "watchEndpointMusicSupportedConfigs": {
+                       "watchEndpointMusicConfig": {
+                        "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                       }
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               },
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "Coldplay",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CN0CEOFnGAAiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO",
+                     "browseEndpoint": {
+                      "browseId": "UCIaFw5VBEK8qaW6nRpx_qnw",
+                      "browseEndpointContextSupportedConfigs": {
+                       "browseEndpointContextMusicConfig": {
+                        "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "text": " • "
+                   },
+                   {
+                    "text": "Viva La Vida",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CN0CEOFnGAAiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO",
+                     "browseEndpoint": {
+                      "browseId": "MPREb_eWjia3Zrd7e",
+                      "browseEndpointContextSupportedConfigs": {
+                       "browseEndpointContextMusicConfig": {
+                        "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "text": " • "
+                   },
+                   {
+                    "text": "4:03"
+                   }
+                  ],
+                  "accessibility": {
+                   "accessibilityData": {
+                    "label": "Coldplay • Viva La Vida • 4 minutes, 3 seconds"
+                   }
+                  }
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               },
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "2B plays"
+                   }
+                  ],
+                  "accessibility": {
+                   "accessibilityData": {
+                    "label": "2 billion plays"
+                   }
+                  }
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               }
+              ],
+              "menu": {
+               "menuRenderer": {
+                "items": [
+                 {
+                  "menuNavigationItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Start mix"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "MIX"
+                   },
+                   "navigationEndpoint": {
+                    "clickTrackingParams": "COwCEJvzBRgAIhMIms_sx_6FmAMVN-dCBR2_gjPzmgEDEPQkygEEuBDrzg==",
+                    "watchEndpoint": {
+                     "videoId": "ALsvdSA9tOU",
+                     "playlistId": "RDAMVMALsvdSA9tOU",
+                     "params": "wAEB",
+                     "loggingContext": {
+                      "vssLoggingContext": {
+                       "serializedContextData": "GhFSREFNVk1BTHN2ZFNBOXRPVQ%3D%3D"
+                      }
+                     },
+                     "watchEndpointMusicSupportedConfigs": {
+                      "watchEndpointMusicConfig": {
+                       "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                      }
+                     }
+                    }
+                   },
+                   "trackingParams": "COwCEJvzBRgAIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 },
+                 {
+                  "menuServiceItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Play next"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "QUEUE_PLAY_NEXT"
+                   },
+                   "serviceEndpoint": {
+                    "clickTrackingParams": "COoCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                    "queueAddEndpoint": {
+                     "queueTarget": {
+                      "videoId": "ALsvdSA9tOU",
+                      "onEmptyQueue": {
+                       "clickTrackingParams": "COoCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "watchEndpoint": {
+                        "videoId": "ALsvdSA9tOU"
+                       }
+                      }
+                     },
+                     "queueInsertPosition": "INSERT_AFTER_CURRENT_VIDEO",
+                     "commands": [
+                      {
+                       "clickTrackingParams": "COoCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "addToToastAction": {
+                        "item": {
+                         "notificationTextRenderer": {
+                          "successResponseText": {
+                           "runs": [
+                            {
+                             "text": "Song will play next"
+                            }
+                           ]
+                          },
+                          "trackingParams": "COsCEMrHAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "trackingParams": "COoCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 },
+                 {
+                  "menuServiceItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Add to queue"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "ADD_TO_REMOTE_QUEUE"
+                   },
+                   "serviceEndpoint": {
+                    "clickTrackingParams": "COgCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                    "queueAddEndpoint": {
+                     "queueTarget": {
+                      "videoId": "ALsvdSA9tOU",
+                      "onEmptyQueue": {
+                       "clickTrackingParams": "COgCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "watchEndpoint": {
+                        "videoId": "ALsvdSA9tOU"
+                       }
+                      }
+                     },
+                     "queueInsertPosition": "INSERT_AT_END",
+                     "commands": [
+                      {
+                       "clickTrackingParams": "COgCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "addToToastAction": {
+                        "item": {
+                         "notificationTextRenderer": {
+                          "successResponseText": {
+                           "runs": [
+                            {
+                             "text": "Song added to queue"
+                            }
+                           ]
+                          },
+                          "trackingParams": "COkCEMrHAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "trackingParams": "COgCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 }
+                ],
+                "trackingParams": "CN4CEKc7IhMIms_sx_6FmAMVN-dCBR2_gjPz",
+                "accessibility": {
+                 "accessibilityData": {
+                  "label": "Action menu"
+                 }
+                }
+               }
+              },
+              "playlistItemData": {
+               "videoId": "ALsvdSA9tOU"
+              },
+              "flexColumnDisplayStyle": "MUSIC_RESPONSIVE_LIST_ITEM_FLEX_COLUMN_DISPLAY_STYLE_TWO_LINE_STACK",
+              "itemHeight": "MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"
+             }
+            },
+            {
+             "musicResponsiveListItemRenderer": {
+              "trackingParams": "CMsCEOFnGAEiEwiaz-zH_oWYAxU350IFHb-CM_M=",
+              "thumbnail": {
+               "musicThumbnailRenderer": {
+                "thumbnail": {
+                 "thumbnails": [
+                  {
+                   "url": "https://yt3.googleusercontent.com/CuZn-okQCSr9pdQbq6GrLDLQRguNQ5AsebdRw6VyV4qE20vIod0RZryEt_s5oOftdDma7GcSzfBmXvzk=w60-h60-l90-rj",
+                   "width": 60,
+                   "height": 60
+                  },
+                  {
+                   "url": "https://yt3.googleusercontent.com/CuZn-okQCSr9pdQbq6GrLDLQRguNQ5AsebdRw6VyV4qE20vIod0RZryEt_s5oOftdDma7GcSzfBmXvzk=w120-h120-l90-rj",
+                   "width": 120,
+                   "height": 120
+                  }
+                 ]
+                },
+                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
+                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT",
+                "trackingParams": "CNwCEIS_AiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+               }
+              },
+              "overlay": {
+               "musicItemThumbnailOverlayRenderer": {
+                "background": {
+                 "verticalGradient": {
+                  "gradientLayerColors": [
+                   "3422552064",
+                   "3422552064"
+                  ]
+                 }
+                },
+                "content": {
+                 "musicPlayButtonRenderer": {
+                  "playNavigationEndpoint": {
+                   "clickTrackingParams": "CNsCEMjeAiITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+                   "watchEndpoint": {
+                    "videoId": "BXtXsDC0GDI",
+                    "watchEndpointMusicSupportedConfigs": {
+                     "watchEndpointMusicConfig": {
+                      "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                     }
+                    }
+                   }
+                  },
+                  "trackingParams": "CNsCEMjeAiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+                  "playIcon": {
+                   "iconType": "PLAY_ARROW"
+                  },
+                  "pauseIcon": {
+                   "iconType": "PAUSE"
+                  },
+                  "iconColor": 4294967295,
+                  "backgroundColor": 0,
+                  "activeBackgroundColor": 0,
+                  "loadingIndicatorColor": 14745645,
+                  "playingIcon": {
+                   "iconType": "VOLUME_UP"
+                  },
+                  "iconLoadingColor": 0,
+                  "activeScaleFactor": 1,
+                  "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+                  "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF",
+                  "accessibilityPlayData": {
+                   "accessibilityData": {
+                    "label": "Play Viva La Vida (Cover) - Walkman Hits"
+                   }
+                  },
+                  "accessibilityPauseData": {
+                   "accessibilityData": {
+                    "label": "Pause Viva La Vida (Cover) - Walkman Hits"
+                   }
+                  }
+                 }
+                },
+                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
+                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+               }
+              },
+              "flexColumns": [
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "Viva La Vida (Cover)",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CMsCEOFnGAEiEwiaz-zH_oWYAxU350IFHb-CM_OaAQMQ9CTKAQS4EOvO",
+                     "watchEndpoint": {
+                      "videoId": "BXtXsDC0GDI",
+                      "watchEndpointMusicSupportedConfigs": {
+                       "watchEndpointMusicConfig": {
+                        "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                       }
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               },
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "Walkman Hits",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CMsCEOFnGAEiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO",
+                     "browseEndpoint": {
+                      "browseId": "UC6W8HKR_uLTeQDRjix-UplA",
+                      "browseEndpointContextSupportedConfigs": {
+                       "browseEndpointContextMusicConfig": {
+                        "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "text": " • "
+                   },
+                   {
+                    "text": "Viva La Vida (Cover)",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CMsCEOFnGAEiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO",
+                     "browseEndpoint": {
+                      "browseId": "MPREb_RkuOzT4UY3y",
+                      "browseEndpointContextSupportedConfigs": {
+                       "browseEndpointContextMusicConfig": {
+                        "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "text": " • "
+                   },
+                   {
+                    "text": "4:14"
+                   }
+                  ],
+                  "accessibility": {
+                   "accessibilityData": {
+                    "label": "Walkman Hits • Viva La Vida (Cover) • 4 minutes, 14 seconds"
+                   }
+                  }
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               },
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "171K plays"
+                   }
+                  ],
+                  "accessibility": {
+                   "accessibilityData": {
+                    "label": "171 thousand plays"
+                   }
+                  }
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               }
+              ],
+              "menu": {
+               "menuRenderer": {
+                "items": [
+                 {
+                  "menuNavigationItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Start mix"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "MIX"
+                   },
+                   "navigationEndpoint": {
+                    "clickTrackingParams": "CNoCEJvzBRgAIhMIms_sx_6FmAMVN-dCBR2_gjPzmgEDEPQkygEEuBDrzg==",
+                    "watchEndpoint": {
+                     "videoId": "BXtXsDC0GDI",
+                     "playlistId": "RDAMVMBXtXsDC0GDI",
+                     "params": "wAEB",
+                     "loggingContext": {
+                      "vssLoggingContext": {
+                       "serializedContextData": "GhFSREFNVk1CWHRYc0RDMEdESQ%3D%3D"
+                      }
+                     },
+                     "watchEndpointMusicSupportedConfigs": {
+                      "watchEndpointMusicConfig": {
+                       "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                      }
+                     }
+                    }
+                   },
+                   "trackingParams": "CNoCEJvzBRgAIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 },
+                 {
+                  "menuServiceItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Play next"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "QUEUE_PLAY_NEXT"
+                   },
+                   "serviceEndpoint": {
+                    "clickTrackingParams": "CNgCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                    "queueAddEndpoint": {
+                     "queueTarget": {
+                      "videoId": "BXtXsDC0GDI",
+                      "onEmptyQueue": {
+                       "clickTrackingParams": "CNgCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "watchEndpoint": {
+                        "videoId": "BXtXsDC0GDI",
+                        "playerParams": "0gcJCbMBfxgHrFLt"
+                       }
+                      }
+                     },
+                     "queueInsertPosition": "INSERT_AFTER_CURRENT_VIDEO",
+                     "commands": [
+                      {
+                       "clickTrackingParams": "CNgCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "addToToastAction": {
+                        "item": {
+                         "notificationTextRenderer": {
+                          "successResponseText": {
+                           "runs": [
+                            {
+                             "text": "Song will play next"
+                            }
+                           ]
+                          },
+                          "trackingParams": "CNkCEMrHAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "trackingParams": "CNgCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 },
+                 {
+                  "menuServiceItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Add to queue"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "ADD_TO_REMOTE_QUEUE"
+                   },
+                   "serviceEndpoint": {
+                    "clickTrackingParams": "CNYCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                    "queueAddEndpoint": {
+                     "queueTarget": {
+                      "videoId": "BXtXsDC0GDI",
+                      "onEmptyQueue": {
+                       "clickTrackingParams": "CNYCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "watchEndpoint": {
+                        "videoId": "BXtXsDC0GDI"
+                       }
+                      }
+                     },
+                     "queueInsertPosition": "INSERT_AT_END",
+                     "commands": [
+                      {
+                       "clickTrackingParams": "CNYCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "addToToastAction": {
+                        "item": {
+                         "notificationTextRenderer": {
+                          "successResponseText": {
+                           "runs": [
+                            {
+                             "text": "Song added to queue"
+                            }
+                           ]
+                          },
+                          "trackingParams": "CNcCEMrHAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "trackingParams": "CNYCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 }
+                ],
+                "trackingParams": "CMwCEKc7IhMIms_sx_6FmAMVN-dCBR2_gjPz",
+                "accessibility": {
+                 "accessibilityData": {
+                  "label": "Action menu"
+                 }
+                }
+               }
+              },
+              "playlistItemData": {
+               "videoId": "BXtXsDC0GDI"
+              },
+              "flexColumnDisplayStyle": "MUSIC_RESPONSIVE_LIST_ITEM_FLEX_COLUMN_DISPLAY_STYLE_TWO_LINE_STACK",
+              "itemHeight": "MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"
+             }
+            },
+            {
+             "musicResponsiveListItemRenderer": {
+              "trackingParams": "CLoCEOFnGAIiEwiaz-zH_oWYAxU350IFHb-CM_M=",
+              "thumbnail": {
+               "musicThumbnailRenderer": {
+                "thumbnail": {
+                 "thumbnails": [
+                  {
+                   "url": "https://yt3.googleusercontent.com/LMRn_q3ve_UTdwtK-KRUBqOKs-BNm17sUjrhES--3xhPswte92rc1E6sv3pJqtY0rOowsYH34W8ZOas=w60-h60-l90-rj",
+                   "width": 60,
+                   "height": 60
+                  },
+                  {
+                   "url": "https://yt3.googleusercontent.com/LMRn_q3ve_UTdwtK-KRUBqOKs-BNm17sUjrhES--3xhPswte92rc1E6sv3pJqtY0rOowsYH34W8ZOas=w120-h120-l90-rj",
+                   "width": 120,
+                   "height": 120
+                  }
+                 ]
+                },
+                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
+                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT",
+                "trackingParams": "CMoCEIS_AiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+               }
+              },
+              "overlay": {
+               "musicItemThumbnailOverlayRenderer": {
+                "background": {
+                 "verticalGradient": {
+                  "gradientLayerColors": [
+                   "3422552064",
+                   "3422552064"
+                  ]
+                 }
+                },
+                "content": {
+                 "musicPlayButtonRenderer": {
+                  "playNavigationEndpoint": {
+                   "clickTrackingParams": "CMkCEMjeAiITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+                   "watchEndpoint": {
+                    "videoId": "_EDKDwdzZhY",
+                    "watchEndpointMusicSupportedConfigs": {
+                     "watchEndpointMusicConfig": {
+                      "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                     }
+                    }
+                   }
+                  },
+                  "trackingParams": "CMkCEMjeAiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+                  "playIcon": {
+                   "iconType": "PLAY_ARROW"
+                  },
+                  "pauseIcon": {
+                   "iconType": "PAUSE"
+                  },
+                  "iconColor": 4294967295,
+                  "backgroundColor": 0,
+                  "activeBackgroundColor": 0,
+                  "loadingIndicatorColor": 14745645,
+                  "playingIcon": {
+                   "iconType": "VOLUME_UP"
+                  },
+                  "iconLoadingColor": 0,
+                  "activeScaleFactor": 1,
+                  "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+                  "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF",
+                  "accessibilityPlayData": {
+                   "accessibilityData": {
+                    "label": "Play Viva La Vida (Jeté 2) - Nate Fifield"
+                   }
+                  },
+                  "accessibilityPauseData": {
+                   "accessibilityData": {
+                    "label": "Pause Viva La Vida (Jeté 2) - Nate Fifield"
+                   }
+                  }
+                 }
+                },
+                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
+                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+               }
+              },
+              "flexColumns": [
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "Viva La Vida (Jeté 2)",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CLoCEOFnGAIiEwiaz-zH_oWYAxU350IFHb-CM_OaAQMQ9CTKAQS4EOvO",
+                     "watchEndpoint": {
+                      "videoId": "_EDKDwdzZhY",
+                      "playerParams": "0gcJCTUC0OBS9m0t",
+                      "watchEndpointMusicSupportedConfigs": {
+                       "watchEndpointMusicConfig": {
+                        "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                       }
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               },
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "Nate Fifield",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CLoCEOFnGAIiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO",
+                     "browseEndpoint": {
+                      "browseId": "UCCdGRg-zXiCDYZFOhtZnRYg",
+                      "browseEndpointContextSupportedConfigs": {
+                       "browseEndpointContextMusicConfig": {
+                        "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "text": " • "
+                   },
+                   {
+                    "text": "Pop Hits for Ballet Class, Vol. 2",
+                    "navigationEndpoint": {
+                     "clickTrackingParams": "CLoCEOFnGAIiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO",
+                     "browseEndpoint": {
+                      "browseId": "MPREb_Jky4h34tGgt",
+                      "browseEndpointContextSupportedConfigs": {
+                       "browseEndpointContextMusicConfig": {
+                        "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "text": " • "
+                   },
+                   {
+                    "text": "1:08"
+                   }
+                  ],
+                  "accessibility": {
+                   "accessibilityData": {
+                    "label": "Nate Fifield • Pop Hits for Ballet Class, Vol. 2 • 1 minute, 8 seconds"
+                   }
+                  }
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               },
+               {
+                "musicResponsiveListItemFlexColumnRenderer": {
+                 "text": {
+                  "runs": [
+                   {
+                    "text": "459K plays"
+                   }
+                  ],
+                  "accessibility": {
+                   "accessibilityData": {
+                    "label": "459 thousand plays"
+                   }
+                  }
+                 },
+                 "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                }
+               }
+              ],
+              "menu": {
+               "menuRenderer": {
+                "items": [
+                 {
+                  "menuNavigationItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Start mix"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "MIX"
+                   },
+                   "navigationEndpoint": {
+                    "clickTrackingParams": "CMgCEJvzBRgAIhMIms_sx_6FmAMVN-dCBR2_gjPzmgEDEPQkygEEuBDrzg==",
+                    "watchEndpoint": {
+                     "videoId": "_EDKDwdzZhY",
+                     "playlistId": "RDAMVM_EDKDwdzZhY",
+                     "params": "wAEB",
+                     "loggingContext": {
+                      "vssLoggingContext": {
+                       "serializedContextData": "GhFSREFNVk1fRURLRHdkelpoWQ%3D%3D"
+                      }
+                     },
+                     "watchEndpointMusicSupportedConfigs": {
+                      "watchEndpointMusicConfig": {
+                       "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                      }
+                     }
+                    }
+                   },
+                   "trackingParams": "CMgCEJvzBRgAIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 },
+                 {
+                  "menuServiceItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Play next"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "QUEUE_PLAY_NEXT"
+                   },
+                   "serviceEndpoint": {
+                    "clickTrackingParams": "CMYCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                    "queueAddEndpoint": {
+                     "queueTarget": {
+                      "videoId": "_EDKDwdzZhY",
+                      "onEmptyQueue": {
+                       "clickTrackingParams": "CMYCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "watchEndpoint": {
+                        "videoId": "_EDKDwdzZhY"
+                       }
+                      }
+                     },
+                     "queueInsertPosition": "INSERT_AFTER_CURRENT_VIDEO",
+                     "commands": [
+                      {
+                       "clickTrackingParams": "CMYCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "addToToastAction": {
+                        "item": {
+                         "notificationTextRenderer": {
+                          "successResponseText": {
+                           "runs": [
+                            {
+                             "text": "Song will play next"
+                            }
+                           ]
+                          },
+                          "trackingParams": "CMcCEMrHAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "trackingParams": "CMYCEL7uBRgBIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 },
+                 {
+                  "menuServiceItemRenderer": {
+                   "text": {
+                    "runs": [
+                     {
+                      "text": "Add to queue"
+                     }
+                    ]
+                   },
+                   "icon": {
+                    "iconType": "ADD_TO_REMOTE_QUEUE"
+                   },
+                   "serviceEndpoint": {
+                    "clickTrackingParams": "CMQCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                    "queueAddEndpoint": {
+                     "queueTarget": {
+                      "videoId": "_EDKDwdzZhY",
+                      "onEmptyQueue": {
+                       "clickTrackingParams": "CMQCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "watchEndpoint": {
+                        "videoId": "_EDKDwdzZhY"
+                       }
+                      }
+                     },
+                     "queueInsertPosition": "INSERT_AT_END",
+                     "commands": [
+                      {
+                       "clickTrackingParams": "CMQCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg==",
+                       "addToToastAction": {
+                        "item": {
+                         "notificationTextRenderer": {
+                          "successResponseText": {
+                           "runs": [
+                            {
+                             "text": "Song added to queue"
+                            }
+                           ]
+                          },
+                          "trackingParams": "CMUCEMrHAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w=="
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "trackingParams": "CMQCEPvvBRgCIhMIms_sx_6FmAMVN-dCBR2_gjPz"
+                  }
+                 }
+                ],
+                "trackingParams": "CLsCEKc7IhMIms_sx_6FmAMVN-dCBR2_gjPz",
+                "accessibility": {
+                 "accessibilityData": {
+                  "label": "Action menu"
+                 }
+                }
+               }
+              },
+              "playlistItemData": {
+               "videoId": "_EDKDwdzZhY"
+              },
+              "flexColumnDisplayStyle": "MUSIC_RESPONSIVE_LIST_ITEM_FLEX_COLUMN_DISPLAY_STYLE_TWO_LINE_STACK",
+              "itemHeight": "MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"
+             }
+            }
+           ],
+           "trackingParams": "CAoQ-V4YASITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+           "continuations": [
+            {
+             "nextContinuationData": {
+              "continuation": "ErIDEhVjb2xkcGxheSB2aXZhIGxhIHZpZGEamANFZ1dLQVFJSUFVZ1VhZ29RQ1JBRkVBb1FBeEFFZ2dFTFFVeHpkbVJUUVRsMFQxV0NBUXRDV0hSWWMwUkRNRWRFU1lJQkMxOUZSRXRFZDJSNldtaFpnZ0VMVGxBdE5VZFdPVGw0UTJPQ0FRdFFSbGN5ZFZORFdqQjFSWUlCQzB0WGRYbDRObmxhTWpGVmdnRUxWRmhqV0hadlZXWlBUVUdDQVF0UGJtTjFNR0puWkdOWVZZSUJDMGd6UzNwb05sSnliazFqZ2dFTFRFODFYMDV0TFhOd1pHdUNBUXR4Y2xBNVpGRk5jamxOWjRJQkMyazVVbFZpZURack1pMVJnZ0VMWjIwdFdUbHBaRTFOVVRTQ0FRdDBkamx1YlhSRWNGRlRaNElCQ3pKUE5VTmpSa2g2UlRKamdnRUxOemxQZUVRM1MwNXNXWGVDQVF0WVNsQk5Xa0ZwYjJjdFJZSUJDM1JMUkdoS2RsSmlPR1p2Z2dFTE9IRnRSVlZaYm1relpGbUNBUXRqYW1SelIxSXphMmRQU1ElM0QlM0QY8erQLg%3D%3D",
+              "clickTrackingParams": "CAsQybcCIhMIms_sx_6FmAMVN-dCBR2_gjPzygEEuBDrzg=="
+             }
+            }
+           ],
+           "shelfDivider": {
+            "musicShelfDividerRenderer": {
+             "hidden": true
+            }
+           }
+          }
+         }
+        ],
+        "trackingParams": "CAIQui8iEwiaz-zH_oWYAxU350IFHb-CM_M=",
+        "header": {
+         "chipCloudRenderer": {
+          "chips": [
+           {
+            "chipCloudChipRenderer": {
+             "style": {
+              "styleType": "STYLE_SECONDARY"
+             },
+             "navigationEndpoint": {
+              "clickTrackingParams": "CAkQ_V0YACITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+              "searchEndpoint": {
+               "query": "coldplay viva la vida"
+              }
+             },
+             "trackingParams": "CAkQ_V0YACITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+             "icon": {
+              "iconType": "CLOSE"
+             },
+             "accessibilityData": {
+              "accessibilityData": {
+               "label": "Clear filters"
+              }
+             },
+             "isSelected": false,
+             "uniqueId": "Clear filters"
+            }
+           },
+           {
+            "chipCloudChipRenderer": {
+             "style": {
+              "styleType": "STYLE_DEFAULT"
+             },
+             "text": {
+              "runs": [
+               {
+                "text": "Albums"
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "clickTrackingParams": "CAgQ_V0YASITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+              "searchEndpoint": {
+               "query": "coldplay viva la vida",
+               "params": "EgWKAQIYAWoKEAkQBRAKEAMQBA%3D%3D"
+              }
+             },
+             "trackingParams": "CAgQ_V0YASITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+             "accessibilityData": {
+              "accessibilityData": {
+               "label": "Show album results"
+              }
+             },
+             "isSelected": false,
+             "uniqueId": "Albums"
+            }
+           },
+           {
+            "chipCloudChipRenderer": {
+             "style": {
+              "styleType": "STYLE_DEFAULT"
+             },
+             "text": {
+              "runs": [
+               {
+                "text": "Artists"
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "clickTrackingParams": "CAcQ_V0YAiITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+              "searchEndpoint": {
+               "query": "coldplay viva la vida",
+               "params": "EgWKAQIgAWoKEAkQBRAKEAMQBA%3D%3D"
+              }
+             },
+             "trackingParams": "CAcQ_V0YAiITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+             "accessibilityData": {
+              "accessibilityData": {
+               "label": "Show artist results"
+              }
+             },
+             "isSelected": false,
+             "uniqueId": "Artists"
+            }
+           },
+           {
+            "chipCloudChipRenderer": {
+             "style": {
+              "styleType": "STYLE_DEFAULT"
+             },
+             "text": {
+              "runs": [
+               {
+                "text": "Community playlists"
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "clickTrackingParams": "CAYQ_V0YAyITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+              "searchEndpoint": {
+               "query": "coldplay viva la vida",
+               "params": "EgeKAQQoAEABagoQCRAFEAoQAxAE"
+              }
+             },
+             "trackingParams": "CAYQ_V0YAyITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+             "accessibilityData": {
+              "accessibilityData": {
+               "label": "Show community playlist results"
+              }
+             },
+             "isSelected": false,
+             "uniqueId": "Community playlists"
+            }
+           },
+           {
+            "chipCloudChipRenderer": {
+             "style": {
+              "styleType": "STYLE_PRIMARY"
+             },
+             "text": {
+              "runs": [
+               {
+                "text": "Songs"
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "clickTrackingParams": "CAUQ_V0YBCITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+              "searchEndpoint": {
+               "query": "coldplay viva la vida",
+               "params": "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D"
+              }
+             },
+             "trackingParams": "CAUQ_V0YBCITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+             "accessibilityData": {
+              "accessibilityData": {
+               "label": "Show song results selected"
+              }
+             },
+             "isSelected": true,
+             "uniqueId": "Songs"
+            }
+           },
+           {
+            "chipCloudChipRenderer": {
+             "style": {
+              "styleType": "STYLE_DEFAULT"
+             },
+             "text": {
+              "runs": [
+               {
+                "text": "Videos"
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "clickTrackingParams": "CAQQ_V0YBSITCJrP7Mf-hZgDFTfnQgUdv4Iz88oBBLgQ684=",
+              "searchEndpoint": {
+               "query": "coldplay viva la vida",
+               "params": "EgWKAQIQAWoKEAkQBRAKEAMQBA%3D%3D"
+              }
+             },
+             "trackingParams": "CAQQ_V0YBSITCJrP7Mf-hZgDFTfnQgUdv4Iz8w==",
+             "accessibilityData": {
+              "accessibilityData": {
+               "label": "Show video results"
+              }
+             },
+             "isSelected": false,
+             "uniqueId": "Videos"
+            }
+           }
+          ],
+          "collapsedRowCount": 1,
+          "trackingParams": "CAMQ_F0iEwiaz-zH_oWYAxU350IFHb-CM_M=",
+          "horizontalScrollable": true
+         }
+        }
+       }
+      },
+      "tabIdentifier": "music_search_catalog",
+      "trackingParams": "CAEQ8JMBGAAiEwiaz-zH_oWYAxU350IFHb-CM_M="
+     }
+    }
+   ]
+  }
+ },
+ "trackingParams": "CAAQvGkiEwiaz-zH_oWYAxU350IFHb-CM_PKAQS4EOvO"
+}

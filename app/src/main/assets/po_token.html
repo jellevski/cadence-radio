@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>potoken</title></head>
+<body><script>
+// BotGuard po_token-harnas. Eigen implementatie van het gedocumenteerde
+// bgutils/BotGuard-protocol (MIT); draait in een WebView met origin
+// https://www.youtube.com zodat de jnn-endpoints same-origin bereikbaar zijn.
+const YT_ORIGIN = 'https://www.youtube.com';
+const API_KEY = 'AIzaSyDyT5W0Jh49F30Pqqtyfdf7pDLFKLJoAnw';
+const REQUEST_KEY = 'O43z0dpjhgX20SCx4KAo';
+
+function bridgeLog(m) { try { Bridge.log(String(m)); } catch (e) {} }
+function bridgeResult(m) { try { Bridge.result(String(m)); } catch (e) {} }
+function bridgeFail(m) { try { Bridge.fail(String(m)); } catch (e) {} }
+
+function b64ToU8(s) {
+  let t = String(s).replace(/-/g, '+').replace(/_/g, '/');
+  while (t.length % 4) t += '=';
+  const bin = atob(t);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function u8ToB64(u) {
+  let s = '';
+  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function descramble(s) {
+  const b = b64ToU8(s);
+  for (let i = 0; i < b.length; i++) b[i] = (b[i] + 97) & 0xff;
+  return new TextDecoder().decode(b);
+}
+
+async function jnn(name, body) {
+  const res = await fetch(YT_ORIGIN + '/api/jnn/v1/' + name, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json+protobuf', 'x-goog-api-key': API_KEY },
+    body: JSON.stringify(body),
+    credentials: 'omit'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' bij ' + name);
+  return await res.json();
+}
+
+window.mintPoToken = async function (visitorData) {
+  try {
+    bridgeLog('start');
+    const raw = await jnn('Create', [REQUEST_KEY]);
+    let challenge = null;
+    if (Array.isArray(raw) && raw.length > 1 && typeof raw[1] === 'string') {
+      challenge = JSON.parse(descramble(raw[1]));
+    } else if (Array.isArray(raw) && raw[0] && typeof raw[0] === 'object') {
+      challenge = raw[0];
+    }
+    if (!challenge) throw new Error('geen challenge in Create-respons');
+
+    const messageId = challenge[0];
+    const wrappedScript = challenge[1];
+    const program = challenge[4];
+    const globalName = challenge[5];
+    const script = Array.isArray(wrappedScript)
+      ? wrappedScript.find(function (v) { return typeof v === 'string' && v.length > 0; })
+      : wrappedScript;
+    bridgeLog('messageId=' + messageId + ' global=' + globalName + ' scriptLen=' + (script ? script.length : 0));
+    if (!script) throw new Error('geen interpreter-JS');
+
+    (0, eval)(script);
+    const vm = window[globalName];
+    if (!vm || !vm.a) throw new Error('BotGuard-VM niet beschikbaar');
+
+    const botguardResponse = await new Promise(function (resolve, reject) {
+      const timer = setTimeout(function () { reject(new Error('snapshot timeout')); }, 20000);
+      try {
+        vm.a(program, function (fnAsyncSnapshot) {
+          try {
+            window.__poSignal = [];
+            const out = fnAsyncSnapshot(function (resp) {
+              clearTimeout(timer);
+              resolve(resp);
+            }, [null, null, window.__poSignal, true]);
+            if (typeof out === 'string' && out.length > 0 && out.indexOf('{') !== 0) {
+              clearTimeout(timer);
+              resolve(out);
+            }
+            bridgeLog('signalOutput=' + (window.__poSignal ? window.__poSignal.length : -1));
+          } catch (e) {
+            clearTimeout(timer);
+            reject(e);
+          }
+        });
+      } catch (e) {
+        clearTimeout(timer);
+        reject(e);
+      }
+    });
+    if (!botguardResponse) throw new Error('lege botguardResponse');
+    bridgeLog('snapshot len=' + botguardResponse.length);
+
+    const itRaw = await jnn('GenerateIT', [messageId, botguardResponse]);
+    const integrityToken = Array.isArray(itRaw) ? itRaw[0] : (itRaw && itRaw.integrityToken);
+    if (!integrityToken) throw new Error('geen integrityToken');
+
+    const signal = window.__poSignal || [];
+    bridgeLog('signal len=' + signal.length);
+    if (!signal.length || typeof signal[0] !== 'function') {
+      throw new Error('geen minter-functie (signaallijst leeg)');
+    }
+    const mintFn = await signal[0](b64ToU8(integrityToken));
+    if (typeof mintFn !== 'function') throw new Error('minter niet bruikbaar');
+
+    const token = await mintFn(new TextEncoder().encode(visitorData));
+    const b64 = u8ToB64(token);
+    bridgeLog('poToken len=' + b64.length);
+    bridgeResult(b64);
+    return b64;
+  } catch (e) {
+    bridgeFail((e && e.message) ? e.message : String(e));
+    return '';
+  }
+};
+bridgeLog('harnas geladen');
+</script></body></html>

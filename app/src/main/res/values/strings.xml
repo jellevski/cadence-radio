@@ -1,0 +1,1026 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cadence</string>
+
+    <!-- Navigatie -->
+    <string name="nav_radio">Radio</string>
+    <string name="nav_music">Muziek</string>
+    <string name="nav_now_playing">Nu speelt</string>
+    <string name="nav_settings">Instellingen</string>
+
+    <!-- Hervatten -->
+    <string name="last_played_prefix">Laatst gespeeld: %1$s</string>
+    <string name="last_played_empty">Nog geen recent item afgespeeld</string>
+    <string name="play_last_played">Hervatten</string>
+
+    <!-- Radio -->
+    <string name="radio_title">Radiozenders</string>
+    <string name="radio_live_indicator">Live stream</string>
+    <string name="radio_buffering">Bufferen...</string>
+    <string name="radio_retry_status">Verbinding herstellen... Poging %1$d van %2$d</string>
+    <string name="radio_error_failed">Verbinding met de stream mislukt na 5 pogingen. Controleer uw internetverbinding.</string>
+    <string name="radio_search_hint">Zoek zender...</string>
+    <string name="radio_empty_search">Geen radiozenders gevonden</string>
+    <string name="radio_station_count">%1$d zenders</string>
+    <string name="radio_group_nl">Nederland</string>
+    <string name="radio_group_gb">Verenigd Koninkrijk</string>
+    <string name="radio_group_us">Verenigde Staten</string>
+    <string name="radio_group_xmas">Kerst</string>
+    <string name="radio_station_npo1">NPO Radio 1 (NOS)</string>
+    <string name="radio_station_npo2">NPO Radio 2</string>
+    <string name="radio_station_538">Radio 538</string>
+    <string name="radio_station_sky">Sky Radio</string>
+    <string name="radio_station_qmusic">Qmusic</string>
+
+    <!-- Muziek -->
+    <string name="music_title">Lokale muziek</string>
+    <string name="music_search_hint">Zoek titel, artiest of album...</string>
+    <string name="music_empty">Geen muziekbestanden gevonden in /sdcard/Music.</string>
+    <string name="music_sort_by">Sorteren op</string>
+    <string name="music_sort_title">Titel</string>
+    <string name="music_sort_artist">Artiest</string>
+    <string name="music_sort_album">Album</string>
+    <string name="unknown_artist">Onbekende artiest</string>
+    <string name="unknown_album">Onbekend album</string>
+    <string name="unknown_title">Onbekend nummer</string>
+    <string name="music_queue">Wachtrij</string>
+
+    <!-- Nu speelt -->
+    <string name="now_playing_title">Nu speelt</string>
+    <string name="now_playing_empty">Geen actief item geselecteerd</string>
+    <string name="now_playing_select_prompt">Kies een radiozender of nummer om af te spelen.</string>
+    <string name="action_play">Afspelen</string>
+    <string name="action_pause">Pauzeren</string>
+    <string name="action_previous">Vorig nummer</string>
+    <string name="action_next">Volgend nummer</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="action_repeat">Herhalen</string>
+    <string name="sleep_timer">Slaaptimer</string>
+    <string name="sleep_timer_off">Slaaptimer uit</string>
+    <string name="sleep_timer_15">15 minuten</string>
+    <string name="sleep_timer_30">30 minuten</string>
+    <string name="sleep_timer_60">60 minuten</string>
+    <string name="sleep_timer_active">Slaaptimer actief: nog %1$d min</string>
+    <string name="sleep_timer_dialog_title">Slaaptimer instellen</string>
+    <string name="sleep_timer_dialog_cancel">Uitschakelen</string>
+    <string name="back">Terug</string>
+    <string name="close">Sluiten</string>
+    <string name="clear">Wissen</string>
+    <string name="cancel">Annuleren</string>
+
+    <!-- Instellingen -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_playback_header">Afspelen en verbinding</string>
+    <string name="settings_bt_resume_title">Bluetooth automatisch hervatten</string>
+    <string name="settings_bt_resume_desc">Hervat afspelen automatisch zodra een gekoppeld Bluetooth-apparaat verbindt en er niets speelt.</string>
+    <string name="settings_boot_resume_title">Hervatten na herstart van het toestel</string>
+    <string name="settings_boot_resume_desc">Hervat het laatst gespeelde item automatisch nadat het toestel volledig is opgestart.</string>
+    <string name="settings_volume_title">Standaardvolume</string>
+    <string name="settings_volume_desc">Het audiovolume wordt volledig overgelaten aan de systeemknoppen en niet aangepast door de app.</string>
+    <string name="settings_clear_resume_title">Laatst gespeelde item wissen</string>
+    <string name="settings_clear_resume_desc">Verwijdert het opgeslagen item uit het geheugen.</string>
+    <string name="settings_clear_resume_button">Item wissen</string>
+    <string name="settings_clear_resume_done">Laatst gespeelde item is succesvol gewist.</string>
+    <string name="settings_about_header">Informatie</string>
+    <string name="settings_app_version">App-versie: %1$s (build %2$d)</string>
+    <string name="settings_cast_status">Casten: %1$s</string>
+    <string name="settings_about_desc">Cadence voor AOSP en GrapheneOS zonder afhankelijkheden van externe clouddiensten.</string>
+
+    <!-- Permissies -->
+    <string name="permission_audio_title">Toegang tot audiobestanden</string>
+    <string name="permission_audio_desc">Toestemming voor audiobestanden is noodzakelijk om uw muziekcollectie uit de map /sdcard/Music te kunnen inlezen en afspelen.</string>
+    <string name="permission_notification_title">Meldingen toestaan</string>
+    <string name="permission_notification_desc">Meldingen zijn vereist om de mediaspeler op het vergrendelscherm en in het meldingenpaneel te tonen.</string>
+    <string name="permission_bluetooth_title">Bluetooth-verbindingen toestaan</string>
+    <string name="permission_bluetooth_desc">Toestemming voor Bluetooth-apparaten in de buurt is nodig om gekoppelde apparaten te herkennen bij verbinding.</string>
+    <string name="permission_grant_button">Toestemming verlenen</string>
+
+    <!-- Cast / Google Nest -->
+    <string name="cast_button_description">Verbinden met Cast-apparaat</string>
+    <string name="cast_connected_to">Afspelen op: %1$s</string>
+    <string name="cast_action">Afspelen op apparaat</string>
+    <string name="cast_dialog_title">Afspelen op</string>
+    <string name="cast_dialog_hint">Kies een Chromecast- of Google-speaker in hetzelfde netwerk.</string>
+    <string name="cast_stop">Stop met casten (terug naar dit toestel)</string>
+    <string name="cast_no_devices">Geen apparaten gevonden. Zorg dat het apparaat aanstaat en in hetzelfde netwerk zit.</string>
+    <string name="cast_close">Sluiten</string>
+
+    <!-- Opnames Navigatie en Hoofdsecties -->
+    <string name="nav_recordings">Opnames</string>
+    <string name="recordings_title">Opnames</string>
+    <string name="recordings_tab_planned">Geplande opnames</string>
+    <string name="recordings_tab_mass">Massa-opname</string>
+    <string name="recordings_tab_recorded">Opgenomen</string>
+    <string name="recordings_empty_planned">Geen geplande opnames ingesteld.</string>
+    <string name="recordings_empty_recorded">Nog geen opnames beschikbaar in Music/Opnames.</string>
+    <string name="recordings_exact_alarm_warning">Exacte wekkers zijn niet toegestaan door het systeem. De starttijd van de opname kan afwijken.</string>
+    <string name="recordings_grant_exact_alarm">Instellingen openen</string>
+    <string name="recordings_delete_rule_title">Opnameregel verwijderen</string>
+    <string name="recordings_delete_rule_message">Weet u zeker dat u deze opnameregel wilt verwijderen?</string>
+    <string name="recordings_delete_active_recording_message">Er loopt momenteel een opname voor deze regel. Weet u zeker dat u de regel wilt verwijderen en de lopende opname wilt stoppen?</string>
+    <string name="recordings_delete_confirm">Verwijderen</string>
+    <string name="recordings_delete_cancel">Annuleren</string>
+    <string name="recordings_stop_recording">Opname stoppen</string>
+    <string name="recordings_share">Delen</string>
+    <string name="recordings_play">Afspelen</string>
+    <string name="recordings_duration">Duur: %1$s</string>
+    <string name="recordings_size">Grootte: %1$s</string>
+    <string name="recordings_status_recording">Bezig met opnemen...</string>
+    <string name="recordings_notification_channel">Radio-opnames</string>
+    <string name="recordings_notification_title">Opname: %1$s</string>
+    <string name="recordings_notification_text">%1$s</string>
+    <string name="recordings_notification_stop">Stoppen</string>
+
+    <!-- Fase F4: Massa-opname strings -->
+    <string name="mass_recording_title">Massa-opname</string>
+    <string name="mass_recording_subtitle">Neem meerdere radiozenders gelijktijdig op naar aparte audiobestanden.</string>
+    <string name="mass_recording_start">Start massa-opname</string>
+    <string name="mass_recording_start_count">Start massa-opname (%1$d)</string>
+    <string name="mass_recording_stop_all">Stop alle opnames</string>
+    <string name="mass_recording_stop_all_count">Stop alles (%1$d actief)</string>
+    <string name="mass_recording_active_count">%1$d zenders actief</string>
+    <string name="mass_recording_selected_count">%1$d geselecteerd</string>
+    <string name="mass_recording_select_all">Alles selecteren</string>
+    <string name="mass_recording_deselect_all">Alles deselecteren</string>
+    <string name="mass_recording_status_idle">Gereed</string>
+    <string name="mass_recording_status_connecting">Verbinden...</string>
+    <string name="mass_recording_status_recording">Opnemen...</string>
+    <string name="mass_recording_status_stopped">Voltooid</string>
+    <string name="mass_recording_status_error">Fout</string>
+    <string name="mass_recording_stop_station">Stop</string>
+    <string name="mass_recording_start_station">Opnemen</string>
+    <string name="mass_recording_duration">Duur: %1$s</string>
+    <string name="mass_recording_bytes">Opgenomen: %1$s</string>
+    <string name="mass_recording_filter_all">Alle</string>
+    <string name="mass_recording_search_hint">Zoek zender voor massa-opname...</string>
+    <string name="mass_recording_empty_selection">Selecteer één of meer radiozenders om gelijktijdig op te nemen.</string>
+    <string name="mass_recording_active_section">Actieve opnames (%1$d)</string>
+    <string name="mass_recording_stations_section">Radiozenders (%1$d)</string>
+    <string name="mass_recording_notification_channel">Massa-opnames</string>
+    <string name="mass_recording_notification_title">Massa-opname actief</string>
+    <string name="mass_recording_notification_text">%1$d radiozenders gelijktijdig aan het opnemen</string>
+    <string name="mass_recording_notification_stop_all">Alles stoppen</string>
+    <string name="mass_recording_starting">Opnames starten...</string>
+    <string name="mass_recording_total_bytes">Totaal: %1$s</string>
+    <string name="mass_recording_total_duration">Duur: %1$s</string>
+    <string name="mass_recording_active_banner">Massa-opname actief: %1$d zenders (%2$s)</string>
+    <string name="mass_recording_view_tab">Bekijken</string>
+    <string name="mass_recording_no_stations_found">Geen radiozenders gevonden voor \"%1$s\".</string>
+
+    <!-- Opname Bottom Sheet (EPG en Timer) -->
+    <string name="recording_sheet_title">Opname plannen: %1$s</string>
+    <string name="recording_tab_programme">Programma opnemen</string>
+    <string name="recording_tab_timer">Timer</string>
+    <string name="recording_epg_empty">Geen programmaschema beschikbaar - gebruik Timer</string>
+    <string name="recording_epg_loading">Programmaschema ophalen...</string>
+    <string name="recording_timer_start_time">Starttijd</string>
+    <string name="recording_timer_duration">Duur</string>
+    <string name="recording_timer_repeat">Herhaling</string>
+    <string name="recording_repeat_once">Eenmalig</string>
+    <string name="recording_repeat_daily">Dagelijks</string>
+    <string name="recording_repeat_weekly">Wekelijks</string>
+    <string name="recording_mode_programme">Programma</string>
+    <string name="recording_mode_timer">Timer</string>
+    <string name="recording_save_button">Regel opslaan</string>
+    <string name="recording_saved_toast">Opname succesvol ingepland</string>
+    <string name="recording_duration_15m">15 minuten</string>
+    <string name="recording_duration_30m">30 minuten</string>
+    <string name="recording_duration_45m">45 minuten</string>
+    <string name="recording_duration_60m">1 uur</string>
+    <string name="recording_duration_120m">2 uur</string>
+    <string name="recording_action_record">Opnemen</string>
+
+    <!-- Programmagids -->
+    <string name="nav_guide">Gids</string>
+    <string name="guide_title">Programmagids</string>
+    <string name="guide_loading">Programmaschema ophalen...</string>
+    <string name="guide_empty">Geen uitzendingen gevonden voor deze dag.</string>
+    <string name="guide_error">Programmaschema kon niet worden opgehaald.</string>
+    <string name="guide_retry">Opnieuw proberen</string>
+    <string name="guide_today">Vandaag</string>
+    <string name="guide_tomorrow">Morgen</string>
+    <string name="guide_day_after">Overmorgen</string>
+    <string name="guide_now">Nu</string>
+    <string name="guide_record">Opnemen</string>
+    <string name="guide_listen">Luister</string>
+    <string name="guide_recorded">Opname ingeplant</string>
+    <string name="guide_hint">Alleen NPO-zenders en Radio 538/Radio 10 publiceren een programmaschema; bij andere zenders gebruik je de timer.</string>
+
+    <!-- Equalizer -->
+    <string name="equalizer_title">Equalizer</string>
+    <string name="settings_equalizer_desc">Audio-effecten, basversterking en equalizer-voorinstellingen</string>
+    <string name="equalizer_switch_title">Equalizer ingeschakeld</string>
+    <string name="equalizer_presets_header">Voorinstellingen</string>
+    <string name="equalizer_bands_header">Frequentiebanden</string>
+    <string name="equalizer_effects_header">Audio-effecten</string>
+    <string name="equalizer_bass_boost">Basversterking</string>
+    <string name="equalizer_virtualizer">Virtueel ruimtelijk geluid</string>
+    <string name="equalizer_loudness">Volumeversterking</string>
+    <string name="equalizer_reset">Standaardwaarden herstellen</string>
+    <string name="equalizer_cast_warning">Equalizer is uitgeschakeld tijdens Casten. CastPlayer streamt rechtstreeks naar het externe apparaat en heeft geen lokale audiosessie.</string>
+    <string name="equalizer_not_supported">Equalizer wordt niet ondersteund door de audiohardware van dit toestel.</string>
+    <string name="eq_preset_flat">Vlak</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_classical">Klassiek</string>
+    <string name="eq_preset_bass">Bas</string>
+    <string name="eq_preset_vocal">Stem</string>
+    <string name="eq_preset_custom">Aangepast</string>
+
+    <!-- Favorieten / Wishlist -->
+    <string name="favorite_add">Toevoegen aan favorieten</string>
+    <string name="favorite_remove">Verwijderen uit favorieten</string>
+    <string name="radio_filter_favorites">Favorieten (%1$d)</string>
+    <string name="music_filter_favorites">Favorieten (%1$d)</string>
+    <string name="radio_empty_favorites">Nog geen favoriete radiozenders. Tik op het ster-icoon bij een zender om deze toe te voegen.</string>
+    <string name="music_empty_favorites">Nog geen favoriete nummers. Tik op het ster-icoon bij een nummer om dit toe te voegen.</string>
+
+    <!-- Fase 2: Zender toevoegen en bewerken -->
+    <string name="station_add_title">Zender toevoegen</string>
+    <string name="station_edit_title">Zender bewerken</string>
+    <string name="station_name_label">Zendernaam</string>
+    <string name="station_name_hint">bijv. Lokale Omroep</string>
+    <string name="station_url_label">Stream-URL</string>
+    <string name="station_url_hint">https://... of http://...</string>
+    <string name="station_genre_label">Genre / tags (optioneel)</string>
+    <string name="station_genre_hint">bijv. pop, rock, nieuws (komma-gescheiden)</string>
+    <string name="station_country_label">Land / Categorie</string>
+    <string name="station_save">Opslaan</string>
+    <string name="station_cancel">Annuleren</string>
+    <string name="station_validating">Stream controleren...</string>
+    <string name="station_custom_badge">Eigen zender</string>
+    <string name="station_action_edit">Zender bewerken</string>
+    <string name="station_action_delete">Zender verwijderen</string>
+    <string name="station_delete_confirm_title">Zender verwijderen</string>
+    <string name="station_delete_confirm_message">Weet je zeker dat je \"%1$s\" wilt verwijderen?</string>
+    <string name="station_delete_confirm_action">Verwijderen</string>
+    <string name="station_filter_custom">Eigen zenders (%1$d)</string>
+    <string name="station_empty_custom">Nog geen eigen zenders toegevoegd. Tik op de knop rechtsonder om een nieuwe zender toe te voegen.</string>
+
+    <!-- Fase 2: Validatiefouten bij stream-controle -->
+    <string name="station_add_error_name_empty">Vul een zendernaam in.</string>
+    <string name="station_add_error_url_empty">Vul een stream-URL in.</string>
+    <string name="station_add_error_invalid_protocol">De stream-URL moet beginnen met http:// of https://.</string>
+    <string name="station_add_error_invalid_url">Ongeldig webadres: %1$s</string>
+    <string name="station_add_error_redirect_failed">Doorschakeling van de stream is mislukt.</string>
+    <string name="station_add_error_too_many_redirects">Te veel doorschakelingen (redirect loop).</string>
+    <string name="station_add_error_http_status">Stream is niet bereikbaar (HTTP-status %1$s).</string>
+    <string name="station_add_error_html_received">De opgegeven URL levert een webpagina (HTML) in plaats van een audiostream.</string>
+    <string name="station_add_error_insufficient_bytes">Geen geldige audiostream gevonden (minder dan 50 KB audio-bytes of dode stream).</string>
+    <string name="station_add_error_unknown_host">Server \"%1$s\" kan niet worden gevonden. Controleer de URL.</string>
+    <string name="station_add_error_timeout">Time-out bij het verbinden met de stream. De server reageert niet tijdig.</string>
+    <string name="station_add_error_connection_failed">Verbinding met de stream is mislukt: %1$s</string>
+
+    <!-- Fase 2: Zoeken & Genres -->
+    <string name="search_empty_title">Niets gevonden</string>
+    <string name="search_empty_radio_query">Geen radiozenders gevonden voor \"%1$s\".</string>
+    <string name="search_empty_music_query">Geen nummers gevonden voor \"%1$s\".</string>
+    <string name="search_clear">Zoekopdracht wissen</string>
+    <string name="genre_filter_all">Alle genres</string>
+    <string name="genre_chip_title">Genres</string>
+    <string name="genre_empty_filter">Geen zenders met de geselecteerde genres.</string>
+
+    <!-- Metadata (ID3) bewerken van lokale muziek (Fase 7) -->
+    <string name="edit_tags_title">Nummers bewerken</string>
+    <string name="edit_tags_menu_action">Nummer bewerken</string>
+    <string name="edit_tags_save">Opslaan</string>
+    <string name="edit_tags_saving">Bezig met opslaan...</string>
+    <string name="edit_tags_cancel">Annuleren</string>
+    <string name="edit_tags_success">Metadata succesvol bijgewerkt in MediaStore.</string>
+    <string name="edit_tags_field_title">Titel</string>
+    <string name="edit_tags_field_artist">Artiest</string>
+    <string name="edit_tags_field_album">Album</string>
+    <string name="edit_tags_field_genre">Genre</string>
+    <string name="edit_tags_field_year">Jaartal</string>
+    <string name="edit_tags_info_duration">Duur: %1$s</string>
+    <string name="edit_tags_info_id">ID: %1$d</string>
+    <string name="edit_tags_info_path">Bestand: %1$s</string>
+    <string name="edit_tags_permission_denied">Geen toestemming verleend om het audiobestand te bewerken. Er is niets opgeslagen.</string>
+    <string name="edit_tags_error_generic">Fout bij het opslaan van metadata: %1$s</string>
+    <string name="edit_tags_not_found">Kan metadata voor dit nummer niet laden uit MediaStore.</string>
+    <string name="edit_tags_info_footer">Metadata wordt opgeslagen via Android MediaStore. Op Android 11 en nieuwer vraagt het besturingssysteem toestemming via een systeemdialoog.</string>
+    <string name="edit_tags_year_invalid">Voer een geldig jaartal in (bijv. 2024).</string>
+    <string name="edit_tags_loading">Metadata ophalen...</string>
+
+    <!-- Home-screen Widgets -->
+    <string name="widget_standard_name">Cadence - Standaard</string>
+    <string name="widget_standard_desc">Standaard mediabediening met albumhoes, titel, artiest en afspeelknoppen.</string>
+    <string name="widget_transparent_name">Cadence - Transparant</string>
+    <string name="widget_transparent_desc">Transparante mediabediening met albumhoes, titel, artiest en afspeelknoppen.</string>
+    <string name="widget_card_name">Cadence - Kaart</string>
+    <string name="widget_card_desc">Mediabediening in kaartvorm met afgeronde hoeken.</string>
+    <string name="widget_small_name">Cadence - Klein (2x1)</string>
+    <string name="widget_small_desc">Compacte 2x1 widget met afspeelknop en titel/zenderregel.</string>
+
+    <!-- Fase F3: Media en streams instellingen -->
+    <string name="settings_media_streams_title">Media en streams</string>
+    <string name="settings_media_streams_desc">Voorkeur-bitrate voor radiostromen en media-instellingen</string>
+    <string name="media_streams_title">Media en streams</string>
+    <string name="media_streams_bitrate_header">Radiostromen en bitrate</string>
+    <string name="media_streams_bitrate_desc">Kies uw gewenste bitrate voor radiostromen. De app kiest de best passende streamvariant van de zender, of laat de keuze aan de zender.</string>
+    <string name="bitrate_pref_auto_title">Keuze aan de zender laten (standaard)</string>
+    <string name="bitrate_pref_auto_desc">Speelt de standaard radiostroom af zoals aanbevolen door het radiostation.</string>
+    <string name="bitrate_pref_low_title">Lage bitrate (databesparing)</string>
+    <string name="bitrate_pref_low_desc">≤ 96 kbps • Minder dataverbruik; ideaal voor onderweg en mobiele netwerken.</string>
+    <string name="bitrate_pref_medium_title">Middelmatige bitrate (gebalanceerd)</string>
+    <string name="bitrate_pref_medium_desc">~128 kbps • Goede balans tussen geluidskwaliteit en dataverbruik.</string>
+    <string name="bitrate_pref_high_title">Hoge bitrate (beste kwaliteit)</string>
+    <string name="bitrate_pref_high_desc">≥ 192 kbps • Hoogste audiokwaliteit voor wifi en hoogwaardige luidsprekers.</string>
+    <string name="media_streams_preferences_header">Media-voorkeuren</string>
+    <string name="pref_show_metadata_title">Metadata en albumhoes tonen</string>
+    <string name="pref_show_metadata_desc">Toont titel, artiest en albumhoes in de app, notificatie en widgets.</string>
+    <string name="pref_pause_interruption_title">Pauzeren bij onderbrekingen</string>
+    <string name="pref_pause_interruption_desc">Pauzeert het afspelen automatisch wanneer andere apps of meldingen geluid afspelen (audio-focus).</string>
+
+    <!-- Fase F5: Wishlist auto-opname -->
+    <string name="recordings_tab_wishlist">Wishlist</string>
+    <string name="wishlist_title">Wishlist &amp; Auto-opname</string>
+    <string name="wishlist_description">Stel uw favoriete artiesten en nummers in. Zodra een radiozender een passend nummer draait, neemt de app dit automatisch voor u op.</string>
+    <string name="wishlist_auto_record_switch">Wishlist auto-opname ingeschakeld</string>
+    <string name="wishlist_auto_record_switch_desc">Neem gewenste nummers automatisch op tijdens het luisteren naar de radio</string>
+    <string name="wishlist_tab_items">Gewenste nummers (%1$d)</string>
+    <string name="wishlist_tab_recorded">Opgenomen items (%1$d)</string>
+    <string name="wishlist_add_item">Nummer of artiest toevoegen</string>
+    <string name="wishlist_add_dialog_title">Toevoegen aan Wishlist</string>
+    <string name="wishlist_add_artist_label">Artiest</string>
+    <string name="wishlist_add_artist_hint">bijv. Queen, Coldplay, Dua Lipa</string>
+    <string name="wishlist_add_title_label">Nummer / Titel (optioneel)</string>
+    <string name="wishlist_add_title_hint">bijv. Bohemian Rhapsody, Fix You</string>
+    <string name="wishlist_add_confirm">Toevoegen</string>
+    <string name="wishlist_add_cancel">Annuleren</string>
+    <string name="wishlist_add_error_empty">Vul ten minste een artiest of titel in (minimaal 2 tekens).</string>
+    <string name="wishlist_item_enabled">Actief</string>
+    <string name="wishlist_item_disabled">Pauze</string>
+    <string name="wishlist_match_count_zero">Nog niet opgenomen</string>
+    <string name="wishlist_match_count_singular">%1$d keer opgenomen</string>
+    <string name="wishlist_match_count_plural">%1$d keer opgenomen</string>
+    <string name="wishlist_empty_items_title">Geen wishlist-items</string>
+    <string name="wishlist_empty_items_desc">Voeg artiesten of nummers toe die u automatisch wilt opnemen zodra ze op de radio spelen.</string>
+    <string name="wishlist_empty_recorded_title">Nog geen nummers opgenomen</string>
+    <string name="wishlist_empty_recorded_desc">Zodra een gewenst nummer op de radio wordt herkend, verschijnt het opgenomen bestand hier.</string>
+    <string name="wishlist_delete_item_title">Wishlist-item verwijderen</string>
+    <string name="wishlist_delete_item_message">Weet u zeker dat u \"%1$s\" van de wishlist wilt verwijderen?</string>
+    <string name="wishlist_delete_file_title">Opname verwijderen</string>
+    <string name="wishlist_delete_file_message">Weet u zeker dat u de opname van \"%1$s\" wilt verwijderen?</string>
+    <string name="wishlist_active_recording_header">Nu aan het opnemen (Wishlist)</string>
+    <string name="wishlist_active_recording_title">Opname: %1$s</string>
+    <string name="wishlist_active_recording_station">Zender: %1$s</string>
+    <string name="wishlist_active_recording_stop">Opname afronden</string>
+    <string name="wishlist_active_recording_duration">Duur: %1$s</string>
+    <string name="wishlist_active_recording_bytes">Opgenomen: %1$s</string>
+    <string name="wishlist_notification_channel">Wishlist auto-opname</string>
+    <string name="wishlist_notification_title">Wishlist auto-opname actief</string>
+    <string name="wishlist_notification_text">%1$s - %2$s (%3$s)</string>
+    <string name="wishlist_notification_starting">Auto-opname starten...</string>
+    <string name="wishlist_notification_stop">Stop</string>
+    <string name="wishlist_added_from_now_playing">Toegevoegd aan wishlist: %1$s</string>
+    <string name="wishlist_now_playing_add">Op wishlist zetten</string>
+    <string name="wishlist_badge">Wishlist</string>
+    <string name="wishlist_simulate_button">Test herkenning</string>
+    <string name="wishlist_simulate_dialog_title">Simuleer radio-metadata</string>
+    <string name="wishlist_simulate_dialog_desc">Test de automatische herkenning en opname door een songtitel in te voeren voor de huidige zender.</string>
+    <string name="wishlist_simulate_dialog_confirm">Start simulatie</string>
+    <string name="wishlist_simulate_error_no_radio">Start eerst een radiozender om herkenning te testen.</string>
+    <string name="wishlist_filter_search_hint">Zoek in wishlist of opnames...</string>
+
+    <!-- Fase F8: Planner en Radiowekker -->
+    <string name="recordings_tab_planner">Planning &amp; Wekkers</string>
+    <string name="schedule_action_type_label">Type actie</string>
+    <string name="schedule_action_alarm">Wekker</string>
+    <string name="schedule_action_recording">Opname</string>
+    <string name="schedule_action_both">Wekker &amp; Opname</string>
+    <string name="schedule_action_alarm_desc">Start gekozen radiozender met wekscherm</string>
+    <string name="schedule_action_recording_desc">Neemt uitzending op de achtergrond op</string>
+    <string name="schedule_action_both_desc">Start de wekker én neemt de uitzending op</string>
+
+    <string name="schedule_repeat_weekdays">Werkdagen (ma - vr)</string>
+    <string name="schedule_repeat_weekends">Weekend (za - zo)</string>
+    <string name="schedule_repeat_custom_days">Aangepaste dagen</string>
+    <string name="schedule_days_header">Dagen van de week</string>
+    <string name="day_mon_short">Ma</string>
+    <string name="day_tue_short">Di</string>
+    <string name="day_wed_short">Wo</string>
+    <string name="day_thu_short">Do</string>
+    <string name="day_fri_short">Vr</string>
+    <string name="day_sat_short">Za</string>
+    <string name="day_sun_short">Zo</string>
+
+    <string name="schedule_dialog_title_new">Nieuwe planning of wekker</string>
+    <string name="schedule_dialog_title_edit">Planning bewerken</string>
+    <string name="schedule_station_label">Radiozender</string>
+    <string name="schedule_station_select">Kies een zender...</string>
+    <string name="schedule_time_label">Tijdstip</string>
+    <string name="schedule_date_label">Startdatum</string>
+    <string name="schedule_date_today">Vandaag</string>
+    <string name="schedule_date_tomorrow">Morgen</string>
+    <string name="schedule_date_day_after_tomorrow">Overmorgen</string>
+    <string name="schedule_date_pick">Kies datum...</string>
+    <string name="schedule_date_custom_chip">Gekozen: %1$s</string>
+    <string name="schedule_default_alarm_title">Wekker %1$s</string>
+    <string name="schedule_next_execution_details">Volgende: %1$s • %2$d min</string>
+    <string name="recording_start_now">Nu</string>
+    <string name="recording_start_5m">+5 min</string>
+    <string name="recording_start_15m">+15 min</string>
+    <string name="schedule_duration_label">Duur</string>
+    <string name="schedule_duration_mins">%1$d min</string>
+    <string name="schedule_title_label">Omschrijving (optioneel)</string>
+    <string name="schedule_title_hint">bijv. Ochtendwekker, Avondjournaal</string>
+    <string name="schedule_save_button">Opslaan</string>
+    <string name="schedule_cancel_button">Annuleren</string>
+    <string name="schedule_toast_saved">Planning opgeslagen</string>
+    <string name="schedule_toast_deleted">Planning verwijderd</string>
+    <string name="schedule_add_button">Nieuwe wekker / planning</string>
+    <string name="schedule_filter_all">Alles (%1$d)</string>
+    <string name="schedule_filter_alarms">Wekkers (%1$d)</string>
+    <string name="schedule_filter_recordings">Opnames (%1$d)</string>
+    <string name="schedule_switch_enabled">Actief</string>
+    <string name="schedule_switch_disabled">Uitgeschakeld</string>
+    <string name="schedule_next_execution">Volgende: %1$s</string>
+    <string name="schedule_expired">Verlopen</string>
+    <string name="schedule_test_alarm">Wekker testen</string>
+    <string name="schedule_empty_title">Nog geen planning of wekker</string>
+    <string name="schedule_empty_desc">Stel een wekker in om wakker te worden met uw favoriete radiozender, of plan een uitzending om op te nemen.</string>
+
+    <!-- Wekscherm / AlarmRingActivity -->
+    <string name="alarm_ring_title">Radio Wekker</string>
+    <string name="alarm_notification_title">Radio Wekker: %1$s</string>
+    <string name="alarm_notification_desc">Wekker gaat af. Tik om te openen of zet uit.</string>
+    <string name="alarm_action_snooze">Snooze (5 min)</string>
+    <string name="alarm_action_snooze_10">Snooze (10 min)</string>
+    <string name="alarm_action_stop">Wekker uitzetten</string>
+    <string name="alarm_action_open_app">Blijven luisteren</string>
+    <string name="alarm_status_playing">Radio speelt live</string>
+    <string name="alarm_status_connecting">Verbinding maken met radio...</string>
+    <string name="alarm_status_fallback">Fallback weksignaal actief</string>
+    <string name="alarm_snoozed_toast">Wekker gesnoozed voor %1$d minuten</string>
+    <string name="alarm_stopped_toast">Wekker gestopt</string>
+    <string name="alarm_channel_name">Radio Wekker</string>
+    <string name="alarm_channel_desc">Meldingen en volscherm-wekscherm voor de radiowekker</string>
+
+    <!-- Android Auto en Systeem Media Browser (Fase F10) -->
+    <string name="auto_media_root">Cadence</string>
+    <string name="auto_tab_favorites">Favorieten</string>
+    <string name="auto_tab_radio">Radio</string>
+    <string name="auto_tab_music">Muziek</string>
+    <string name="auto_tab_recordings">Opnames</string>
+    <string name="auto_tab_recent">Recent</string>
+    <string name="auto_tab_podcasts">Podcasts</string>
+    <string name="auto_podcast_downloaded">%1$d offline</string>
+    <string name="auto_group_custom">Eigen zenders</string>
+    <string name="auto_favorites_fallback">Populaire zenders</string>
+    <string name="auto_live_radio">Live radio</string>
+    <string name="settings_android_auto_status">Android Auto: MediaLibraryService gereed</string>
+
+    <!-- Fase F11: Volledig Opnamebeheer en Notificaties -->
+    <string name="recordings_search_hint">Zoek in opnames (titel, zender, artiest)...</string>
+    <string name="recordings_search_clear">Zoekopdracht wissen</string>
+    <string name="recordings_filter_all">Alles (%1$d)</string>
+    <string name="recordings_filter_radio">Radio (%1$d)</string>
+    <string name="recordings_filter_wishlist">Wishlist (%1$d)</string>
+    <string name="recordings_filter_external">Extern (%1$d)</string>
+    <string name="recordings_sort_label">Sorteren</string>
+    <string name="recordings_sort_date_desc">Nieuwste eerst</string>
+    <string name="recordings_sort_date_asc">Oudste eerst</string>
+    <string name="recordings_sort_title_asc">Titel (A - Z)</string>
+    <string name="recordings_sort_title_desc">Titel (Z - A)</string>
+    <string name="recordings_sort_size_desc">Grootte (grootste)</string>
+    <string name="recordings_sort_duration_desc">Duur (langste)</string>
+    <string name="recordings_rename">Hernoemen</string>
+    <string name="recordings_rename_title">Opname hernoemen</string>
+    <string name="recordings_rename_label">Nieuwe naam</string>
+    <string name="recordings_rename_confirm">Opslaan</string>
+    <string name="recordings_rename_cancel">Annuleren</string>
+    <string name="recordings_rename_success">Opname succesvol hernoemd naar %1$s</string>
+    <string name="recordings_rename_error">Hernoemen mislukt. Controleer de bestandsnaam.</string>
+    <string name="recordings_delete_title">Opname verwijderen</string>
+    <string name="recordings_delete_message">Weet u zeker dat u \'%1$s\' wilt verwijderen? Het audiobestand wordt permanent gewist.</string>
+    <string name="recordings_delete_success">Opname verwijderd</string>
+    <string name="recordings_badge_external">Extern</string>
+    <string name="recordings_badge_radio">Radio</string>
+    <string name="recordings_badge_wishlist">Wishlist</string>
+    <string name="recordings_total_count">%1$d opnames gevonden</string>
+    <string name="recordings_total_count_single">1 opname gevonden</string>
+    <string name="recordings_empty_search">Geen opnames gevonden voor \'%1$s\'</string>
+    <string name="recordings_empty_filter">Geen opnames gevonden in deze categorie.</string>
+    <string name="recordings_rescan">Opnames opnieuw scannen</string>
+    <string name="recordings_source_external_title">Externe opname</string>
+    <string name="notification_action_stop">Stoppen</string>
+    <string name="notification_action_rewind">10s terug</string>
+    <string name="notification_action_forward">30s vooruit</string>
+    <string name="notification_action_prev_station">Vorige zender</string>
+    <string name="notification_action_next_station">Volgende zender</string>
+    <string name="notification_subtext_radio">Live radio</string>
+    <string name="notification_subtext_track">Muziek afspelen</string>
+    <string name="notification_subtext_recording">Opname afspelen</string>
+    <string name="settings_recording_management_status">Opnamebeheer: ResultatenProvider en DB actief</string>
+
+    <!-- Fase F12: Gepersonaliseerd Startscherm ('Home') -->
+    <string name="nav_home">Home</string>
+    <string name="home_title">Home</string>
+    <string name="home_greeting_morning">Goedemorgen</string>
+    <string name="home_greeting_afternoon">Goedemiddag</string>
+    <string name="home_greeting_evening">Goedenavond</string>
+    <string name="home_greeting_night">Goedenacht</string>
+    <string name="home_subtitle">Jouw persoonlijke radio- en muziekoverzicht</string>
+    <string name="home_tile_favorites">Favorieten</string>
+    <string name="home_tile_favorites_desc">Snel naar favorieten</string>
+    <string name="home_tile_favorites_count_sub">%1$d favorieten gemarkeerd</string>
+    <string name="home_tile_recent">Recent gespeeld</string>
+    <string name="home_tile_recent_desc">Hervat laatst gespeeld</string>
+    <string name="home_tile_recordings">Opnames</string>
+    <string name="home_tile_recordings_desc">Bekijk je opnames</string>
+    <string name="home_tile_recordings_count_sub">%1$d opnames beschikbaar</string>
+    <string name="home_tile_stations">Zenders</string>
+    <string name="home_tile_stations_desc">Alle radiozenders</string>
+    <string name="home_tile_stations_count_sub">%1$d radiozenders</string>
+    <string name="home_badge_new">%1$d nieuw</string>
+    <string name="home_badge_new_single">1 nieuw</string>
+    <string name="home_badge_count">%1$d</string>
+    <string name="home_badge_playing_now">Nu actief</string>
+    <string name="home_badge_idle">Klaar</string>
+    <string name="home_badge_resume">Hervatten</string>
+    <string name="home_now_playing_banner">Nu aan het spelen • Live</string>
+    <string name="home_now_playing_open">Naar speler</string>
+    <string name="home_welcome_prompt">Kies een radiozender of opname om direct te luisteren.</string>
+    <string name="home_section_favorites">Favoriete zenders</string>
+    <string name="home_section_popular">Aanbevolen radiozenders</string>
+    <string name="home_section_recordings">Recente opnames</string>
+    <string name="home_section_shortcuts">Snelkoppelingen</string>
+    <string name="home_view_all_stations">Alle zenders</string>
+    <string name="home_view_all_recordings">Alle opnames</string>
+    <string name="home_no_favorites_hint">Tik op een zender om af te spelen of markeer met een ster als favoriet.</string>
+    <string name="home_no_recordings_hint">Nog geen opnames gemaakt. Plan een opname via de gids of start direct een opname.</string>
+    <string name="home_shortcut_guide">Gids</string>
+    <string name="home_shortcut_music">Muziek</string>
+    <string name="home_shortcut_mass">Massa-opname</string>
+    <string name="home_shortcut_equalizer">Equalizer</string>
+    <string name="home_badge_new_recording_tag">NIEUW</string>
+    <string name="settings_home_status">Startscherm: Gepersonaliseerde Home-tegels en badges actief</string>
+
+    <!-- ========================================== -->
+    <!-- FASE F13: DELEN, INSTELLINGEN EN HELP       -->
+    <!-- ========================================== -->
+
+    <!-- Deel-acties (Android Share Intent) -->
+    <string name="share_action">Delen</string>
+    <string name="more_options">Meer opties</string>
+    <string name="share_station_action">Zender delen</string>
+    <string name="share_recording_action">Opname delen</string>
+    <string name="share_track_action">Nummer delen</string>
+    <string name="share_station_subject">Radiozender: %1$s</string>
+    <string name="share_station_text">Luister naar %1$s via Cadence!\nStream: %2$s</string>
+    <string name="share_station_text_with_desc">Luister naar %1$s (%2$s) via Cadence!\nStream: %3$s</string>
+    <string name="share_station_text_with_track">Luister naar %1$s via Cadence!\nNu live: %2$s\nStream: %3$s</string>
+    <string name="share_recording_subject">Opname: %1$s</string>
+    <string name="share_recording_text">Opname van %1$s: \"%2$s\" via Cadence</string>
+    <string name="share_track_subject">Muziek: %1$s</string>
+    <string name="share_track_text">Luister naar \"%1$s\" van %2$s via Cadence</string>
+    <string name="share_chooser_title">Delen via…</string>
+    <string name="share_station_chooser_title">Radiozender delen via…</string>
+    <string name="share_recording_chooser_title">Opname delen via…</string>
+
+    <!-- Sectiekoppen in Instellingen -->
+    <string name="settings_subtitle">Volledig audio-, opname- en app-beheer conform Audials Play</string>
+    <string name="settings_section_equalizer">Equalizer en audio</string>
+    <string name="settings_section_media_streams">Media en streams</string>
+    <string name="settings_section_playback">Afspelen en Bluetooth</string>
+    <string name="settings_section_recordings">Opnames en opslag</string>
+    <string name="settings_section_planning">Planning en wekker</string>
+    <string name="settings_section_favorites">Favorieten en bibliotheek</string>
+    <string name="settings_section_help">Help en handleiding</string>
+    <string name="settings_section_about">Over en diagnose</string>
+
+    <!-- Equalizer instellingen -->
+    <string name="settings_eq_toggle_title">Equalizer inschakelen</string>
+    <string name="settings_eq_toggle_desc">Activeer 5-bands toonregeling, basversterking en virtualizer.</string>
+    <string name="settings_eq_active_preset">Actieve voorinstelling: %1$s</string>
+    <string name="settings_eq_effects_summary">Basversterking: %1$s • Ruimtelijk: %2$s • Gain: %3$s</string>
+    <string name="settings_eq_open_button">Equalizer en effecten aanpassen</string>
+    <string name="settings_eq_status_on">Ingeschakeld</string>
+    <string name="settings_eq_status_off">Uitgeschakeld</string>
+
+    <!-- Media & Streams instellingen -->
+    <string name="settings_stream_quality_current">Streamkwaliteit: %1$s</string>
+    <string name="settings_stream_artwork_title">Metadata en albumhoezen</string>
+    <string name="settings_stream_artwork_desc">Toon artiest, titels en hoezen in de app en op widgets.</string>
+    <string name="settings_stream_pause_focus_title">Pauzeren bij audio-onderbrekingen</string>
+    <string name="settings_stream_pause_focus_desc">Pauzeer weergave bij telefoongesprekken of andere geluidsbronnen.</string>
+    <string name="settings_open_media_streams_button">Media- en streaminstellingen openen</string>
+
+    <!-- Opnames & Opslag instellingen -->
+    <string name="settings_recordings_stats_title">Opnamebibliotheek</string>
+    <string name="settings_recordings_stats_summary">%1$d opnames opgeslagen (%2$s gebruikt)</string>
+    <string name="settings_recordings_location_title">Opslaglocatie</string>
+    <string name="settings_recordings_location_desc">Opgeslagen in Muziek/Opnames (toegankelijk via FileProvider).</string>
+    <string name="settings_recordings_mass_status">Massa-opname: %1$s</string>
+    <string name="settings_recordings_mass_active">%1$d zenders tegelijk aan het opnemen</string>
+    <string name="settings_recordings_mass_idle">Geen actieve opnamestromen</string>
+    <string name="settings_recordings_wishlist_status">Wensenlijst: %1$d artiest(en) in monitoring</string>
+    <string name="settings_recordings_open_manager">Opnamebeheer openen</string>
+    <string name="settings_recordings_open_mass">Massa-opname instellen</string>
+    <string name="settings_recordings_open_wishlist">Wensenlijst beheren</string>
+
+    <!-- Planning & Wekker instellingen -->
+    <string name="settings_planning_stats_title">Geplande acties</string>
+    <string name="settings_planning_stats_summary">%1$d actieve wekker(s) en opnameschema(\'s)</string>
+    <string name="settings_planning_next_event">Eerstvolgende: %1$s om %2$s (%3$s)</string>
+    <string name="settings_planning_none_scheduled">Geen actieve wekkers of schema\'s ingepland.</string>
+    <string name="settings_planning_exact_alarm_title">Exacte wekkerpermissie</string>
+    <string name="settings_planning_exact_alarm_ok">Ondersteund en gereed voor betrouwbaar ontwaken.</string>
+    <string name="settings_planning_exact_alarm_missing">Vereist permissie in Android Instellingen voor exacte wektijd.</string>
+    <string name="settings_planning_open_planner">Wekker- en opnameplanning openen</string>
+    <string name="settings_planning_open_guide">Programmagids (EPG) bekijken</string>
+
+    <!-- Favorieten & Bibliotheek instellingen -->
+    <string name="settings_favorites_stats_title">Opgeslagen favorieten</string>
+    <string name="settings_favorites_stats_summary">%1$d favoriete zenders • %2$d favoriete muziektracks</string>
+    <string name="settings_custom_stations_stats_summary">%1$d handmatig toegevoegde eigen zenders</string>
+    <string name="settings_favorites_open_radio">Radiozenders bekijken</string>
+    <string name="settings_favorites_open_music">Lokale muziekbibliotheek openen</string>
+    <string name="settings_favorites_clear_button">Alle favorieten wissen</string>
+    <string name="settings_favorites_clear_confirm_title">Favorieten wissen?</string>
+    <string name="settings_favorites_clear_confirm_desc">Weet u zeker dat u alle gemarkeerde radiozenders en nummers uit uw favorieten wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="settings_favorites_cleared_done">Alle favorieten zijn succesvol gewist.</string>
+
+    <!-- Help & Handleiding topics -->
+    <string name="help_search_hint">Zoek in de handleiding…</string>
+    <string name="help_expand_all">Alles uitklappen</string>
+    <string name="help_collapse_all">Alles inklappen</string>
+
+    <!-- Topic 1: Radio & Favorieten -->
+    <string name="help_topic_radio_title">1. Radio luisteren en favorieten</string>
+    <string name="help_topic_radio_summary">Zenders ontdekken, zoeken op genre of land en favorieten beheren.</string>
+    <string name="help_topic_radio_desc">Blader door het brede aanbod van radiozenders uit Nederland (NPO, commercieel, regionaal), het Verenigd Koninkrijk (BBC), de Verenigde Staten en speciale themazenders.\n\n• Gebruik de genrefilters bovenaan om snel zenders van jouw favoriete muziekstijl te vinden (Pop, Rock, Nieuws, Jazz, Klassiek, etc.).\n• Typ in de zoekbalk om direct op zendernaam of trefwoord te zoeken (hoofdletter- en diakriet-tolerant).\n• Tik op het ster-icoon bij een zender om deze direct als favoriet te markeren. Favorieten verschijnen overzichtelijk op je startscherm voor 1-taps afspelen.</string>
+
+    <!-- Topic 2: Eigen zenders toevoegen -->
+    <string name="help_topic_custom_stations_title">2. Eigen zenders toevoegen (stream-URL)</string>
+    <string name="help_topic_custom_stations_summary">Handmatig internetradiostreams (MP3, AAC, HLS/m3u8) toevoegen en testen.</string>
+    <string name="help_topic_custom_stations_desc">Mis je een favoriete lokale of internationale zender? Je kunt eenvoudig je eigen zenders toevoegen:\n\n1. Ga naar het tabblad \'Radio\' en tik rechtsonder op de ronde \'+\'-knop.\n2. Voer de zendernaam, een korte beschrijving en de stream-URL in. De app ondersteunt HTTP/HTTPS-stromen in MP3, AAC en HLS (.m3u8).\n3. Tik op \'Valideren en testen\'. De app controleert de verbinding en het audioformaat.\n4. Sla de zender op. Je eigen zenders worden gemarkeerd met een \'EIGEN\'-badge en kunnen net als vaste zenders worden opgenomen en als favoriet ingesteld.</string>
+
+    <!-- Topic 3: Enkelvoudige radio-opname -->
+    <string name="help_topic_recording_title">3. Live radio opnemen</string>
+    <string name="help_topic_recording_summary">Live uitzendingen direct opnemen, afspelen, hernoemen en delen.</string>
+    <string name="help_topic_recording_desc">Neem op elk moment live muziek of programma\'s op van de spelende radiozender:\n\n• Tik op de rode opnameknop in de speler of in de zenderlijst om direct te starten met opnemen.\n• De app schrijft het audiospoor in originele streamkwaliteit rechtstreeks naar de map Muziek/Opnames.\n• Tik nogmaals op de knop om de opname te stoppen.\n• Ga naar het tabblad \'Opnames\' om opnames af te spelen, te hernoemen naar een gewenste titel, of via Android Share te delen met vrienden.</string>
+
+    <!-- Topic 4: Massa-opname -->
+    <string name="help_topic_mass_recording_title">4. Massa-opname (meerdere zenders parallel)</string>
+    <string name="help_topic_mass_recording_summary">Tot 4 zenders gelijktijdig op de achtergrond opnemen met automatische splitsing.</string>
+    <string name="help_topic_mass_recording_desc">Een krachtige Audials Play-functie: neem meerdere radiozenders tegelijkertijd op:\n\n1. Ga naar \'Opnames\' en kies het tabblad \'Massa-opname\'.\n2. Vink de gewenste radiozenders aan (tot maximaal 4 parallelle streams).\n3. Tik op \'Start massa-opname\'. De app start een achtergrondservice en neemt alle gekozen stromen tegelijk op.\n4. Automatische stiltesplitsing knipt het opgenomen materiaal automatisch in afzonderlijke muziekbestanden op basis van volume en trackwisselingen.\n5. Je kunt de massa-opname op ieder moment pauzeren of stopzetten.</string>
+
+    <!-- Topic 5: Wensenlijst (Wishlist) -->
+    <string name="help_topic_wishlist_title">5. Wensenlijst (Wishlist op artiest)</string>
+    <string name="help_topic_wishlist_summary">Voeg artiesten toe; de app neemt automatisch op zodra ze op de radio spelen.</string>
+    <string name="help_topic_wishlist_desc">De slimme muziekjager van Cadence:\n\n1. Ga naar \'Opnames\' en open het tabblad \'Wishlist\'.\n2. Voer de naam in van je favoriete artiest of een specifiek liedje.\n3. Schakel \'Automatisch opnemen\' in.\n4. De achtergrondzoeker monitort continu de metadata van aangesloten radiozenders. Zodra een nummer van jouw artiest klinkt, start de opname automatisch en wordt het nummer compleet opgeslagen in je opnamecollectie.\n5. Reeds voltooide opnames worden netjes gemarkeerd met een \'Wishlist\'-badge.</string>
+
+    <!-- Topic 6: Programmagids (EPG) & Radiowekker -->
+    <string name="help_topic_guide_alarm_title">6. Programmagids en radiowekker</string>
+    <string name="help_topic_guide_alarm_summary">Uitzendschema\'s bekijken, opnames plannen en ontwaken met live radio.</string>
+    <string name="help_topic_guide_alarm_desc">Blijf op de hoogte van alle programma\'s en mis nooit meer een uitzending:\n\n• Programmagids (Gids): Bekijk de dagprogrammering van NPO Radio 1 t/m 5, Radio 538, Radio 10 en meer. Tik bij een toekomstig programma op \'Opnemen\' om automatisch een opnameregel in te plannen.\n• Radiowekker: Stel in de planner een alarm in met jouw favoriete radiozender. Op de ingestelde wektijd ontwaakt het toestel en opent het wekscherm met grote Snooze- en Uitschakelknoppen terwijl de live radio zachtjes begint te spelen.</string>
+
+    <!-- Topic 7: Startscherm-widgets -->
+    <string name="help_topic_widgets_title">7. Startscherm-widgets plaatsen</string>
+    <string name="help_topic_widgets_summary">Vier verschillende widget-varianten voor snelle bediening op je startscherm.</string>
+    <string name="help_topic_widgets_desc">Bedien je radio en muziek zonder de app te openen met onze 4 widgets:\n\n• Standaard (4x2): Toont albumhoes/zenderlogo, zendernaam, titel en knoppen voor vorig/volgend en afspelen/pauze.\n• Transparant (4x2): Glazen transparante stijl die perfect samenvloeit met elke wallpaper.\n• Kaart (4x3): Ruime weergave met extra metadata en volumetoegang.\n• Compact (2x1): Smalle minimalistische balk voor snelle pauze- en speelbediening.\n\nHoe te plaatsen: Houd een lege plek op je Android-startscherm ingedrukt, kies \'Widgets\', zoek naar \'Cadence\' en sleep jouw favoriete widget naar het scherm.</string>
+
+    <!-- Topic 8: Equalizer & Audio-effecten -->
+    <string name="help_topic_equalizer_title">8. Equalizer en basversterking</string>
+    <string name="help_topic_equalizer_summary">5-bands toonregeling, akoestische presets, Bass Boost en Virtualizer.</string>
+    <string name="help_topic_equalizer_desc">Pas de klankkleur perfect aan voor jouw koptelefoon of luidsprekers:\n\n• 5-bands Equalizer: Schuif de frequenties (60 Hz t/m 14 kHz) tussen -15 dB en +15 dB.\n• Presets: Kies met één tik voor Vlak, Rock, Pop, Jazz, Klassiek, Basversterking of Spraak.\n• Basversterking (Bass Boost): Versterk de lage tonen voor extra punch (werkt optimaal met koptelefoons).\n• Virtualizer: Voeg een ruimtelijk 3D-stereo-effect toe.\n• Geluidssterkte (Loudness): Verhoog het dynamisch bereik voor zachte opnames.</string>
+
+    <!-- Topic 9: Delen via Android Share -->
+    <string name="help_topic_sharing_title">9. Zenders en opnames delen</string>
+    <string name="help_topic_sharing_summary">Deel muziekbestanden en radiostations direct via het Android Sharesheet.</string>
+    <string name="help_topic_sharing_desc">Deel je favoriete muziekmomenten in een handomdraai:\n\n• Zenders delen: Tik op het deel-icoon bij een radiozender of in het Nu-speelt scherm om de zendernaam, streamlink en actuele tracktekst te delen via WhatsApp, Signal, e-mail of social media.\n• Opnames delen: Tik in de opnamelijst op het deel-icoon naast een bestand. De app maakt gebruik van Android FileProvider om het echte audiobestand veilig naar andere apps te verzenden zonder bestandsrechtenproblemen.</string>
+
+    <!-- Topic 10: Batterij-optimalisatie & Achtergrond -->
+    <string name="help_topic_battery_title">10. Batterij-optimalisatie en betrouwbaarheid</string>
+    <string name="help_topic_battery_summary">Zorg voor ononderbroken weergave, betrouwbare opnames en tijdige wekkers.</string>
+    <string name="help_topic_battery_desc">Moderne Android-versies stoppen apps soms agressief om batterij te sparen. Volg deze aanbevelingen:\n\n1. Batterijbesparing: Ga naar Android Instellingen > Apps > Cadence > Batterij, en selecteer \'Onbeperkt\' (Unrestricted).\n2. Meldingen: Schakel meldingen in zodat de Media- en Opnameservices betrouwbaar op de voorgrond kunnen blijven draaien.\n3. Exacte wekkers: Zorg dat de permissie \'Exacte wekkers instellen\' is toegestaan in het systeem zodat radiowekkers op de seconde nauwkeurig afgaan.</string>
+
+    <!-- Topic 11: Privacy & Veiligheid -->
+    <string name="help_topic_privacy_title">11. Privacy, licenties en veiligheid</string>
+    <string name="help_topic_privacy_summary">100% lokaal, geen registratie, geen betalingen, geen tracking of reclame.</string>
+    <string name="help_topic_privacy_desc">Cadence is ontworpen vanuit privacy-by-design:\n\n• Geen accounts: Geen e-mailadres, registratie of wachtwoord nodig.\n• Geen advertenties: Geen banners, geen gesponsorde links en geen pop-ups.\n• Geen tracking: Geen Firebase Analytics, telemetry of tracking-SDK\'s.\n• Lokaal: Al je favorieten, afspeellijsten, schema\'s en opnames worden uitsluitend lokaal op jouw eigen toestel bewaard.\n• Schone architectuur: Gebouwd met Jetpack Compose, AndroidX Media3 en Material 3.</string>
+
+    <!-- Over & Diagnose -->
+    <string name="settings_about_audials_status">Audials Play 1:1 functionaliteit: Volledig afgerond (vrije open bron, zonder abonnementen, accounts of reclame).</string>
+    <string name="settings_about_privacy_title">Privacy en beveiliging</string>
+    <string name="settings_about_privacy_desc">100% lokaal op uw apparaat. Geen gegevensverzameling, geen tracking-SDK\'s, geen analytics en geen advertenties.</string>
+    <string name="settings_diagnostics_header">Systeemdiagnose</string>
+    <string name="settings_diag_android_version">Android: API %1$d (%2$s)</string>
+    <string name="settings_diag_fileprovider">FileProvider: nl.jelle.radiomuziek.fileprovider actief</string>
+    <string name="settings_f13_status">Fase F13: Delen, Instellingen en Help voltooid</string>
+
+    <!-- Fase F14: Volledige Material Design 3 (Material You) Herziening -->
+    <string name="settings_section_theme_title">Thema en weergave</string>
+    <string name="settings_section_theme_desc">Kies hoe Cadence eruitziet: volg het Android-systeem, kies een vast licht of donker thema, of gebruik dynamische Material You-kleuren.</string>
+    <string name="theme_mode_system">Systeem</string>
+    <string name="theme_mode_system_desc">Volgt automatisch de donkere of lichte modus van je apparaat met ons paars-violette M3-palet.</string>
+    <string name="theme_mode_light">Licht</string>
+    <string name="theme_mode_light_desc">Vaste lichte weergave in het paars-violette Material Design 3 schema.</string>
+    <string name="theme_mode_dark">Donker</string>
+    <string name="theme_mode_dark_desc">Vaste donkere weergave, rustgevend voor de ogen en energiezuinig op OLED-schermen.</string>
+    <string name="theme_mode_dynamic">Dynamisch</string>
+    <string name="theme_mode_dynamic_desc">Material You: stemt kleuren automatisch af op de achtergrond van je startscherm (Android 12+).</string>
+    <string name="theme_mode_dynamic_badge">Material You</string>
+    <string name="theme_mode_dynamic_not_supported">Dynamische kleuren vereisen Android 12 of nieuwer. Op dit apparaat wordt de systeemstandaard toegepast.</string>
+
+    <string name="settings_section_widgets_title">Startscherm-widgets (Material Design)</string>
+    <string name="settings_section_widgets_desc">Bedien je radio en muziek rechtstreeks vanaf je startscherm met 4 adaptieve widgets.</string>
+    <string name="widget_pin_button">Widget plaatsen</string>
+    <string name="widget_pin_success">Widget-verzoek verzonden naar je startscherm.</string>
+    <string name="widget_pin_not_supported">Je launcher ondersteunt direct plaatsen niet. Houd een lege plek op je startscherm ingedrukt om de widget handmatig te kiezen.</string>
+    <string name="widget_variant_standard_title">Standaard (4x2)</string>
+    <string name="widget_variant_transparent_title">Transparant (4x2)</string>
+    <string name="widget_variant_card_title">Kaart (4x3)</string>
+    <string name="widget_variant_small_title">Compact (2x1)</string>
+    <string name="settings_f14_status">Fase F14: Volledige Material Design 3 herziening voltooid</string>
+
+    <!-- Fase F6: Podcasts Module -->
+    <string name="nav_podcasts">Podcasts</string>
+    <string name="podcast_search_hint">Zoek podcasts op naam of onderwerp...</string>
+    <string name="podcast_cat_all">Alles</string>
+    <string name="podcast_cat_news">Nieuws &amp; Politiek</string>
+    <string name="podcast_cat_culture">Maatschappij &amp; Cultuur</string>
+    <string name="podcast_cat_science">Wetenschap &amp; Tech</string>
+    <string name="podcast_cat_stories">Verhalen &amp; Misdaad</string>
+    <string name="podcast_cat_music">Muziek</string>
+    <string name="podcast_cat_sports">Sport</string>
+    <string name="podcast_cat_comedy">Humor &amp; Comedy</string>
+    <string name="podcast_tab_catalog">Catalogus</string>
+    <string name="podcast_tab_downloads">Gedownload</string>
+    <string name="podcast_featured_header">Aanbevolen podcasts</string>
+    <string name="podcast_downloads_header">Gedownloade afleveringen</string>
+    <string name="podcast_downloads_empty">Nog geen podcasts gedownload</string>
+    <string name="podcast_downloads_empty_desc">Download afleveringen om ze altijd en overal zonder internetverbinding te beluisteren.</string>
+    <string name="podcast_search_empty">Geen podcasts gevonden voor \'%1$s\'</string>
+    <string name="podcast_search_empty_desc">Controleer de spelling of probeer een van de categorieën hierboven.</string>
+    <string name="podcast_episodes_count">%1$d afleveringen</string>
+    <string name="podcast_episodes_header">Afleveringen (%1$d)</string>
+    <string name="podcast_episodes_header_limited">Afleveringen (%1$d van %2$d)</string>
+    <string name="podcast_episodes_empty">Geen afleveringen gevonden</string>
+    <string name="podcast_episodes_empty_desc">Deze podcast bevat momenteel geen beschikbare afleveringen.</string>
+    <string name="podcast_load_more">Meer afleveringen laden</string>
+    <string name="podcast_load_more_with_count">Meer afleveringen laden (%1$d van %2$d getoond)</string>
+    <string name="podcast_refreshing">Afleveringen bijwerken...</string>
+    <string name="podcast_episode_play">Afspelen</string>
+    <string name="podcast_episode_pause">Pauzeren</string>
+    <string name="podcast_episode_download">Download</string>
+    <string name="podcast_episode_downloading">Downloaden...</string>
+    <string name="podcast_episode_downloaded">Gedownload</string>
+    <string name="podcast_episode_download_error">Download mislukt</string>
+    <string name="podcast_episode_delete">Verwijderen</string>
+    <string name="podcast_delete_confirm_title">Aflevering verwijderen</string>
+    <string name="podcast_delete_confirm_desc">Weet u zeker dat u de gedownloade aflevering \'%1$s\' wilt verwijderen? Het audiobestand wordt van dit apparaat gewist.</string>
+    <string name="podcast_read_more">Lees meer</string>
+    <string name="podcast_read_less">Minder</string>
+    <string name="podcast_episodes_loading">Afleveringen ophalen...</string>
+
+    <!-- Favorieten, pins en abonnementen -->
+    <string name="podcast_tab_favorites">Favorieten</string>
+    <string name="podcast_favorites_empty">Nog geen podcasts opgeslagen</string>
+    <string name="podcast_favorites_empty_desc">Sla een podcast op via het hartje in de podcastdetailpagina om nieuwe afleveringen te ontvangen.</string>
+    <string name="podcast_pinned_header">Vastgepind</string>
+    <string name="podcast_saved_header">Opgeslagen podcasts</string>
+    <string name="podcast_subscribe">Opslaan</string>
+    <string name="podcast_unsubscribe">Verwijder uit opgeslagen</string>
+    <string name="podcast_pin">Vastzetten</string>
+    <string name="podcast_unpin">Losmaken</string>
+    <string name="podcast_favorite">Toevoegen aan favorieten</string>
+    <string name="podcast_unfavorite">Verwijderen uit favorieten</string>
+
+    <!-- Notificatiekanaal voor nieuwe afleveringen -->
+    <string name="podcast_notif_channel_name">Nieuwe podcastafleveringen</string>
+    <string name="podcast_notif_channel_desc">Melding bij een nieuwe aflevering van een opgeslagen podcast</string>
+    <string name="podcast_notif_new_episode">Nieuwe aflevering: %1$s</string>
+    <string name="podcast_notif_new_episodes">%1$d nieuwe afleveringen</string>
+    <string name="podcast_notif_downloads_started">%1$d gedownload</string>
+    <string name="podcast_inbox_tab">Inbox</string>
+    <string name="podcast_inbox_title">Nieuwe afleveringen</string>
+    <string name="podcast_inbox_empty">Geen onbeluisterde afleveringen</string>
+    <string name="podcast_inbox_empty_desc">Nieuwe afleveringen van je opgeslagen podcasts verschijnen hier zodra ze beschikbaar zijn.</string>
+    <string name="podcast_continue_listening">Verder luisteren</string>
+    <string name="podcast_continue_empty">Niets om te hervatten</string>
+    <string name="podcast_resume_at">Verder vanaf %1$s</string>
+    <string name="podcast_progress_remaining">Nog %1$s</string>
+    <string name="podcast_progress_listened">Beluisterd</string>
+    <string name="podcast_mark_unplayed">Markeer als onbeluisterd</string>
+    <string name="podcast_mark_played">Markeer als beluisterd</string>
+    <string name="podcast_play_from_start">Vanaf begin afspelen</string>
+    <string name="podcast_episode_resume">Hervatten</string>
+    <string name="podcast_header_new_badge">Nieuw</string>
+    <string name="podcast_settings_title">Podcastinstellingen</string>
+    <string name="podcast_settings_autodownload">Automatisch downloaden</string>
+    <string name="podcast_settings_autodownload_desc">Download nieuwe afleveringen automatisch op de achtergrond.</string>
+    <string name="podcast_settings_count">Aantal afleveringen per podcast</string>
+    <string name="podcast_settings_wifi_only">Alleen via wifi downloaden</string>
+    <string name="podcast_settings_wifi_only_desc">Voorkomt dataverbruik op een mobiele verbinding.</string>
+    <string name="podcast_settings_notifications">Meldingen bij nieuwe afleveringen</string>
+    <string name="podcast_settings_notifications_desc">Ontvang een melding zodra een opgeslagen podcast een nieuwe aflevering publiceert.</string>
+    <string name="podcast_settings_interval">Controle-interval</string>
+    <string name="podcast_settings_interval_desc">Hoe vaak feeds worden gecontroleerd op nieuwe afleveringen.</string>
+    <string name="podcast_settings_interval_manual">Alleen handmatig</string>
+    <string name="podcast_settings_interval_hours">Elke %1$d uur</string>
+    <string name="podcast_settings_check_now">Nu controleren</string>
+    <string name="podcast_settings_check_running">Controleren...</string>
+    <string name="podcast_settings_storage">Opslag</string>
+    <string name="podcast_settings_total_size">%1$s in gebruik door %2$d afleveringen</string>
+    <string name="podcast_per_podcast_autodownload">Automatisch downloaden</string>
+    <string name="podcast_per_podcast_autodownload_desc">Alleen voor deze podcast nieuwe afleveringen downloaden.</string>
+    <string name="podcast_per_podcast_notifications">Meldingen</string>
+    <string name="podcast_per_podcast_count">Aantal: %1$d</string>
+    <string name="podcast_filter_all">Alles</string>
+    <string name="podcast_filter_unplayed">Onbeluisterd</string>
+    <string name="podcast_filter_downloaded">Gedownload</string>
+    <string name="podcast_filter_in_progress">Bezig</string>
+    <string name="podcast_sort_newest">Nieuwste eerst</string>
+    <string name="podcast_sort_oldest">Oudste eerst</string>
+    <string name="podcast_episodes_error">Kon afleveringen niet laden. Controleer je internetverbinding.</string>
+    <string name="podcast_retry">Opnieuw proberen</string>
+    <string name="podcast_download_channel">Podcast Downloads</string>
+    <string name="podcast_downloading_from">Downloaden van %1$s</string>
+    <string name="podcast_cancel_download">Annuleren</string>
+    <string name="podcast_download_started">Download gestart</string>
+    <string name="podcast_indicator">Podcast</string>
+    <string name="home_tile_podcasts">Podcasts</string>
+    <string name="home_tile_podcasts_desc">Catalogus &amp; downloads</string>
+    <string name="home_tile_podcasts_count_sub">%1$d gedownload</string>
+    <string name="settings_f6_status">Fase F6: Podcasts catalogus, afleveringen en downloadservice gereed</string>
+
+    <!-- Resterende hardcoded strings (i18n-afronding, nov 2026) -->
+    <string name="home_app_title">Cadence</string>
+    <string name="home_app_subtitle">Alles wat je luistert, opneemt en bewaart op één plek.</string>
+    <string name="home_now_playing_label">NU AAN HET SPELEN</string>
+    <string name="home_last_played_label">LAATST GELUISTERD</string>
+    <string name="home_ytmusic_title">YouTube Music</string>
+    <string name="home_ytmusic_subtitle">Zoek en speel elk nummer rechtstreeks af</string>
+    <string name="home_quick_access_header">Snel naar</string>
+    <string name="home_favorites_header">Favoriete zenders</string>
+    <string name="home_favorites_subtitle">Je vaste luisterplekken</string>
+    <string name="home_all_action">Alles</string>
+    <string name="home_recordings_header">Opnames</string>
+    <string name="home_recordings_empty">Nog geen opgeslagen opnames</string>
+    <string name="home_recordings_count">%1$d opgeslagen opname(s)</string>
+    <string name="settings_animated_background_title">Bewegende achtergrond</string>
+    <string name="settings_animated_background_desc">Zachte animaties op Nu speelt</string>
+    <string name="wishlist_simulate_artist">Simuleer artiest</string>
+    <string name="wishlist_simulate_title">Simuleer songtitel</string>
+    <string name="ytmusic_search_hint">Zoek nummers, artiesten of albums</string>
+    <string name="ytmusic_retry">Opnieuw proberen</string>
+    <string name="ytmusic_play_all">Alles afspelen</string>
+
+    <!-- Fase B: Lokale muziekindex-uitbreiding (albums, genres, onlangs toegevoegd) -->
+    <string name="music_view_list">Lijst</string>
+    <string name="music_view_albums">Albums</string>
+    <string name="music_recently_added_header">Onlangs toegevoegd</string>
+    <string name="music_genre_filter_all">Alle genres</string>
+    <string name="music_album_track_count">%1$d nummers</string>
+    <string name="music_album_year_track_count">%1$d • %2$d nummers</string>
+    <string name="music_album_play_all">Album afspelen</string>
+    <string name="music_album_back">Terug naar albums</string>
+    <string name="music_albums_empty">Geen albums gevonden.</string>
+
+    <!-- Fase C1: Zichtbare wachtrij met drag-to-reorder -->
+    <string name="queue_empty">De wachtrij is leeg.</string>
+    <string name="queue_remove">Verwijder uit wachtrij</string>
+    <string name="queue_drag_handle">Sleep om te herordenen</string>
+    <string name="queue_open">Wachtrij openen</string>
+
+    <!-- Fase C3: NowPlaying-stijlen Studio/Minimal, Metrolist-tab-laag -->
+    <string name="nowplaying_tab_player">Speler</string>
+    <string name="nowplaying_tab_station">Zender</string>
+    <string name="nowplaying_tab_details">Details</string>
+
+    <!-- Fase C5: fade tussen lokale muziektracks -->
+    <string name="settings_crossfade_title">Fade tussen nummers</string>
+    <string name="settings_crossfade_desc">Faadt het volume uit aan het einde van een nummer, alleen bij lokale muziek.</string>
+    <string name="settings_crossfade_duration">Faadduur: %1$d sec</string>
+
+    <!-- Home-kaart resterende hardcoded fallback-teksten (Fase D) -->
+    <string name="home_live_radio_fallback">Live radio</string>
+    <string name="home_open_player_hint">Tik om de speler te openen</string>
+    <string name="home_choose_something_hint">Kies iets om te luisteren</string>
+    <string name="home_radio_music_podcasts_hint">Radio, muziek of podcasts</string>
+
+    <!-- Home snel-naar-tegels: subtekst (Fase D) -->
+    <string name="home_tile_sub_library">Bibliotheek</string>
+    <string name="home_tile_sub_discover">Ontdek</string>
+    <string name="home_tile_sub_today">Vandaag</string>
+    <string name="home_tile_sub_manage">Beheer</string>
+    <string name="home_tile_sub_audio">Audio</string>
+
+    <!-- Fase D-vervolg: taalbug Instellingen (gemengd NL/EN, gevonden op emulator) -->
+    <string name="settings_nowplaying_style_header">Nu speelt</string>
+    <string name="nowplaying_style_minimal">Minimaal</string>
+
+    <!-- Fase D-vervolg: YouTube Music-startpagina herontwerp (begroeting, resume, moods) -->
+    <string name="ytmusic_resume_subtitle">Verder waar je bleef</string>
+    <string name="ytmusic_resume_action">Hervat</string>
+    <string name="ytmusic_moods_header">Moods</string>
+    <string name="ytmusic_surprise_me">Verras me</string>
+    <string name="ytmusic_shuffle_favorites">Shuffle geliefde nummers</string>
+
+    <!-- In-app taalkeuze (Fase E) -->
+    <string name="settings_section_language_title">Taal</string>
+    <string name="settings_section_language_desc">Kies de taal van de app, los van de taal van je toestel.</string>
+    <string name="settings_language_system">Systeemtaal volgen</string>
+    <!-- UX-1: stijlkleuren, toegankelijkheid en podcastfavorieten -->
+    <string name="cast_unknown_device">Onbekend apparaat</string>
+    <string name="recordings_active_badge">Opname actief</string>
+    <string name="recordings_active_badge_desc">Opname actief: %1$s</string>
+    <string name="nowplaying_error_desc">Fout: %1$s</string>
+    <string name="music_source_local">Lokaal</string>
+    <string name="nav_more">Meer</string>
+    <string name="more_sheet_title">Meer onderdelen</string>
+    <!-- YT Music: UI-teksten in plaats van hardcoded Nederlands -->
+    <string name="ytmusic_error_home">Onbekende fout bij laden van de startpagina</string>
+    <string name="ytmusic_error_playlist">Onbekende fout bij laden van de afspeellijst</string>
+    <string name="ytmusic_error_search">Onbekende fout bij zoeken</string>
+    <string name="ytmusic_clear_search">Tekst wissen</string>
+    <string name="ytmusic_loading_home">Startpagina laden…</string>
+    <string name="ytmusic_home_failed">Kon de startpagina niet laden.</string>
+    <string name="ytmusic_search_examples">VOORBEELDEN OM TE ZOEKEN</string>
+    <string name="ytmusic_search_tracks_hint">Nummers zoeken…</string>
+    <string name="ytmusic_no_results">Geen nummers gevonden voor \'%1$s\'.</string>
+    <string name="ytmusic_results_count">%1$d nummers gevonden</string>
+    <string name="ytmusic_loading_tracks">Nummers laden…</string>
+    <string name="ytmusic_empty_playlist">Geen nummers gevonden in deze afspeellijst.</string>
+    <string name="ytmusic_tracks_count">%1$d nummers</string>
+    <string name="ytmusic_add_to_queue">Aan wachtrij toevoegen</string>
+    <!-- Toegankelijkheid: actienamen voor icoonknoppen -->
+    <string name="action_decrease">Verlagen</string>
+    <string name="action_increase">Verhogen</string>
+    <string name="action_clear_field">Veld wissen</string>
+    <string name="action_expand_section">Sectie openen</string>
+    <string name="action_collapse_section">Sectie sluiten</string>
+    <!-- Personalisatie -->
+    <string name="personalization_title">Personalisatie</string>
+    <string name="personalization_subtitle">Pas de app volledig aan je eigen smaak aan. Wijzigingen gelden direct.</string>
+    <string name="personalization_accent">Accentkleur</string>
+    <string name="personalization_shape">Vorm</string>
+    <string name="personalization_corner_radius">Hoekradius: %1$d dp</string>
+    <string name="personalization_text">Tekst</string>
+    <string name="personalization_font_scale">Lettergrootte: %1$d%%</string>
+    <string name="personalization_layout">Indeling</string>
+    <string name="personalization_compact">Compacte modus</string>
+    <string name="personalization_compact_desc">Alles iets kleiner, zodat er meer op het scherm past.</string>
+    <string name="personalization_nav_labels">Labels in de navigatiebalk</string>
+    <string name="personalization_mini_player">Mini-player tonen</string>
+    <string name="personalization_start_tab">Starttab</string>
+    <string name="personalization_motion">Beweging</string>
+    <string name="personalization_animations">Animaties</string>
+    <string name="personalization_animations_desc">Zet uit voor rustiger schermwissels en minder verbruik.</string>
+    <string name="personalization_reset">Terug naar standaard</string>
+    <string name="personalization_reset_done">Standaardwaarden hersteld</string>
+    <string name="personalization_open">Personalisatie openen</string>
+    <string name="personalization_theme_extra">Thema-extra\'s</string>
+    <string name="personalization_amoled">AMOLED-zwart</string>
+    <string name="personalization_amoled_desc">Echt zwart in het donkere thema; zuiniger op OLED-schermen.</string>
+    <string name="personalization_dynamic">Dynamische kleuren</string>
+    <string name="personalization_dynamic_desc">Volg het kleurenpalet van je toestel (Android 12 of nieuwer).</string>
+    <string name="personalization_font">Lettertype</string>
+    <string name="personalization_font_system">Systeem</string>
+    <string name="personalization_font_sans">Schreefloos</string>
+    <string name="personalization_font_serif">Met schreef</string>
+    <string name="personalization_font_mono">Monospace</string>
+    <string name="personalization_remember_tab">Laatste tab onthouden</string>
+    <string name="personalization_remember_tab_desc">Start waar je gebleven was.</string>
+    <string name="personalization_home">Home-scherm</string>
+    <string name="personalization_home_greeting">Begroeting tonen</string>
+    <string name="personalization_home_name">Je naam (optioneel)</string>
+    <string name="personalization_home_last_played">Kaart \'nu of laatst gespeeld\'</string>
+    <string name="personalization_home_ytmusic">YouTube Music-kaart</string>
+    <string name="personalization_home_quick_access">Snelle toegang-tegels</string>
+    <string name="personalization_controls">Bediening</string>
+    <string name="personalization_haptics">Trilfeedback</string>
+    <string name="personalization_haptics_desc">Korte trilling bij het bedienen van de app.</string>
+    <string name="personalization_confirm_delete">Bevestiging bij verwijderen</string>
+    <string name="personalization_confirm_delete_desc">Vraag eerst om bevestiging voordat iets wordt gewist.</string>
+    <string name="personalization_sleep_timer">Standaard slaaptimer</string>
+    <string name="sleep_timer_default_option">Standaard: %1$d minuten</string>
+    <string name="playlists_title">Afspeellijsten</string>
+    <string name="playlists_empty">Nog geen afspeellijsten. Maak er een of importeer een M3U-bestand.</string>
+    <string name="playlist_new">Nieuwe lijst</string>
+    <string name="playlist_import_m3u">M3U importeren</string>
+    <string name="playlist_export_m3u">Exporteren</string>
+    <string name="playlist_play_all">Alles afspelen</string>
+    <string name="playlist_rename">Hernoemen</string>
+    <string name="playlist_delete">Afspeellijst verwijderen</string>
+    <string name="playlist_delete_confirm">Weet je zeker dat je \"%1$s\" wilt verwijderen? De nummers blijven in je bibliotheek staan.</string>
+    <string name="playlist_name_hint">Naam van de lijst</string>
+    <string name="playlist_create">Aanmaken</string>
+    <string name="playlist_track_count">%1$d nummers</string>
+    <string name="playlist_empty">Deze lijst is nog leeg. Voeg nummers toe via het menu bij een nummer of importeer een M3U-bestand.</string>
+    <string name="playlist_remove_track">Uit lijst verwijderen</string>
+    <string name="playlist_add_to">Toevoegen aan afspeellijst</string>
+    <string name="playlist_import_result">%1$d van %2$d nummers gevonden</string>
+    <string name="playlist_import_failed">Geen nummers uit het bestand gevonden</string>
+    <string name="playlist_export_done">%1$d nummers geëxporteerd</string>
+    <string name="playlist_export_failed">Exporteren mislukt</string>
+    <string name="music_filter_title">Filteren en sorteren</string>
+    <string name="music_filter_active">%1$d filters actief</string>
+    <string name="music_clear_filters">Wissen</string>
+    <string name="music_view_label">Weergave</string>
+    <string name="music_genre_label">Genre</string>
+</resources>
