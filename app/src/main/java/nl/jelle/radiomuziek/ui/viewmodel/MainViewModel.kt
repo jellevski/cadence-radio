@@ -536,15 +536,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
             val entries = M3uParser.parse(text)
             val tracks = _rawTracks.value
-            val byUri = tracks.associateBy { it.contentUri }
-            val byFileName = tracks.associateBy { M3uParser.fileNameOf(it.contentUri).lowercase() }
-            val byTitle = tracks.groupBy { it.title.lowercase() }
-
-            val matched = entries.mapNotNull { entry ->
-                byUri[entry.location]?.id
-                    ?: byFileName[M3uParser.fileNameOf(entry.location).lowercase()]?.id
-                    ?: entry.title?.let { title -> byTitle[title.lowercase()]?.firstOrNull()?.id }
-            }.distinct()
+            val matched = nl.jelle.radiomuziek.util.M3uTrackMatcher.match(entries, tracks)
 
             val id = preferencesRepository.createPlaylist(listName)
             preferencesRepository.addTracksToPlaylist(id, matched)
