@@ -186,26 +186,35 @@ class PlaybackService : MediaLibraryService() {
         // Reageer op veranderingen in bitrate-voorkeur en pas track selector / actieve stream aan
         serviceScope.launch {
             preferencesRepository.bitratePreferenceFlow.collect { preference ->
+                val previousPreference = currentBitratePreference
                 currentBitratePreference = preference
                 val activePlayer = getActivePlayer()
                 applyBitrateParameters(activePlayer, preference)
 
-                // Indien er momenteel een radiozender speelt en een andere streamvariant beter past,
-                // schakel naadloos over naar die variant
-                val currentMediaItem = activePlayer.currentMediaItem
-                val currentMediaId = currentMediaItem?.mediaId
-                if (activePlayer.isPlaying && currentMediaId != null &&
-                    PlaybackStateManager.currentMediaType.value == MediaType.RADIO
-                ) {
-                    val station = RadioCatalog.findById(currentMediaId)
-                    if (station != null) {
-                        val targetVariant = StreamVariantSelector.selectStreamVariant(station, preference)
-                        val currentUri = currentMediaItem.localConfiguration?.uri?.toString()
-                        if (targetVariant.url != currentUri) {
-                            playRadioInternal(station)
-                        }
-                    }
-                }
+                val currentMediaItem = activePlayer.currentMediaItem ?: return@collect
+                if (PlaybackStateManager.currentMediaType.value != MediaType.RADIO) return@collect
+                val station = resolveRadioStation(currentMediaItem) ?: return@collect
+                val targetVariant = StreamVariantSelector.selectStreamVariant(station, preference)
+                val change = RadioBitratePreferenceChange.plan(
+                    previous = previousPreference,
+                    preference = preference,
+                    currentUrl = currentMediaItem.localConfiguration?.uri?.toString(),
+                    targetUrl = targetVariant.url,
+                    playWhenReady = activePlayer.playWhenReady,
+                    stopped = activePlayer.playbackState == Player.STATE_IDLE && activePlayer.playerError == null,
+                    recovering = radioRecovery.hasPendingRetry || activePlayer.playerError != null
+                ) ?: return@collect
+
+                // Revoke the old URL's retry even when the new preference selects this same URL.
+                cancelRadioRecovery()
+                PlaybackStateManager.clearRadioError()
+                if (!change.reload) return@collect
+
+                // Preserve metadata and pause/stop intent; playRadioInternal always starts playback.
+                if (!change.playWhenReady) activePlayer.pause()
+                activePlayer.setMediaItem(currentMediaItem.buildUpon().setUri(Uri.parse(targetVariant.url)).build())
+                if (change.prepare) activePlayer.prepare()
+                if (change.playWhenReady) activePlayer.play()
             }
         }
 
