@@ -46,6 +46,10 @@ internal class RadioRecoveryPolicy(
             .also { pending = it }
     }
 
+    /** A playing radio has recovered for presentation purposes even while the retry budget is retained. */
+    fun shouldClearVisibleError(snapshot: Snapshot): Boolean =
+        snapshot.item != null && snapshot.stationId != null && snapshot.isPlaying && snapshot.playWhenReady && !snapshot.stopped
+
     /** Returns true when the service must cancel its scheduled job. */
     fun observe(snapshot: Snapshot): Boolean {
         val previousGeneration = generation

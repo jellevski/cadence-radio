@@ -8,8 +8,11 @@ class RadioRecoveryPolicyTest {
     private val policy = RadioRecoveryPolicy(clockMs = { now })
     private val owner = Any()
     private var item = Any()
-    private fun snapshot(url: String = "A", playing: Boolean = false) =
-        RadioRecoveryPolicy.Snapshot(owner, item, "radio", url, true, playing)
+    private fun snapshot(
+        url: String = "A",
+        playing: Boolean = false,
+        playWhenReady: Boolean = true
+    ) = RadioRecoveryPolicy.Snapshot(owner, item, "radio", url, playWhenReady, playing)
 
     @Test
     fun pendingRadioRetryCannotStartPodcastB() {
@@ -110,6 +113,20 @@ class RadioRecoveryPolicyTest {
         val next = policy.onFailure(snapshot("B"), listOf("A", "B", "C"))!!
         assertEquals(2, next.attempt)
         assertEquals("C", next.url)
+    }
+
+    @Test
+    fun visibleErrorClearsAsSoonAsRecoveryIsPlayingWithoutResettingBudget() {
+        val state = snapshot(playing = true)
+        policy.onFailure(state.copy(isPlaying = false), listOf("A", "B"))
+        assertTrue(policy.shouldClearVisibleError(state))
+        assertEquals("Presentation recovery must not reset retry budget", 1, policy.attempts)
+    }
+
+    @Test
+    fun visibleErrorStaysForBufferingOrPausedRadio() {
+        assertFalse(policy.shouldClearVisibleError(snapshot(playing = false)))
+        assertFalse(policy.shouldClearVisibleError(snapshot(playing = true, playWhenReady = false)))
     }
 
     @Test

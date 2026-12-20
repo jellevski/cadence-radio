@@ -618,7 +618,9 @@ class PlaybackService : MediaLibraryService() {
             radioRetryJob?.cancel()
             radioRetryJob = null
         }
-        if (source.isPlaying && radioRecovery.attempts == 0) {
+        if (radioRecovery.shouldClearVisibleError(radioSnapshot(source))) {
+            // Do not keep a stale retry banner visible while the stream is playing.
+            // The finite retry budget remains intact inside RadioRecoveryPolicy.
             PlaybackStateManager.clearRadioError()
         }
     }
