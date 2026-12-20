@@ -4,6 +4,24 @@ All notable changes to Cadence are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [7.4.1] - Unreleased
+
+`versionCode` 77
+
+### Fixed
+- Preserve ICY metadata headers, effective redirect URLs and transfer accounting for radio streams, with independent data sources for overlapping loads.
+- Bound radio reconnects and fallbacks; respect pause, stop, media changes and player handover instead of reviving stale retries.
+- Avoid stream restarts on unrelated preference edits.
+- Make podcast download, recording-rule and wishlist mutations atomic; preserve custom recording titles after incomplete discovery.
+- Make parallel RSS date parsing safe and prevent limited feed refreshes from truncating larger episode caches.
+- Finalize recording sessions before replacement/service stop and retain captured bytes when storage fails.
+- Match standard M3U imports using actual library filenames, preserve literal plus signs and reject ambiguous title matches.
+- Scope album-art state to its URI and explicitly opt internal components into the pinned Media3 API.
+
+### Tests
+- Add deterministic repository/recovery/recording regression probes and real Android transport/MP3+ICY integration tests.
+- Compile Android integration tests and run lint in CI; retain the existing player and production dependency versions.
+
 ## [7.4.0] - 2026-12-05
 
 `versionCode` 76
