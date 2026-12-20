@@ -2,7 +2,7 @@
 
 Datum: 20 december 2026
 Branch: `fix/cadence-stability`
-HEAD: `5339c51`
+HEAD: `aa8675f`
 Baseline: `d1ce0b2`
 
 ## Resultaat
@@ -15,6 +15,7 @@ Daarnaast zijn herstelgedrag, bitratewijzigingen, opslagraces, RSS-datumparsing,
 
 - ICY/header/redirect/transfer-contract behouden in `PlaybackDataSourceFactory`.
 - Radio retries begrensd tot één gedeeld budget van vijf pogingen; fallback, EOF, pause, stop, mediawissel en player/Cast-overdracht zijn aan identiteit en gebruikersintentie gebonden.
+- Radioherstel tijdens clean EOF/IDLE wordt niet meer als definitieve gebruikerspauze aan wishlist-opname gemeld; lopende retries laten de opname doorlopen.
 - Bitratewijzigingen gelden ook tijdens buffering en een lopende retry; pauze blijft pauze.
 - Herstelmeldingen verdwijnen zodra de radio weer daadwerkelijk speelt; het retrybudget blijft intern intact.
 - Podcast-, opname- en wishlist-mutaties zijn atomair gemaakt.
@@ -29,7 +30,7 @@ Daarnaast zijn herstelgedrag, bitratewijzigingen, opslagraces, RSS-datumparsing,
 
 | Gate | Resultaat | Bewijs |
 |---|---:|---|
-| Gradle debug unit tests | 232 tests, 0 failures/errors/skips | `evidence/final-build-2.log`, JUnit XML |
+| Gradle debug unit tests | 233 tests, 0 failures/errors/skips | `evidence/final-build-3.log`, JUnit XML |
 | Android lint debug | 0 errors, 370 warnings | `app/build/reports/lint-results-debug.xml` |
 | Debug APK | gebouwd | `app/build/outputs/apk/debug/app-debug.apk` |
 | Android test APK | gebouwd | `app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk` |
@@ -37,14 +38,14 @@ Daarnaast zijn herstelgedrag, bitratewijzigingen, opslagraces, RSS-datumparsing,
 | Transport/recovery standalone | 9 transporttests, 43 recoverytests groen | `evidence/transport`, `evidence/recovery/final-after-stale-banner.log` |
 | Data regressies | 14 groepen groen; RSS 0/16.000 verkeerde epochs | `evidence/data/29-final-volume-green` |
 | Recording regressies | 13 tests groen | `evidence/recording/14-final-volume` |
-| Android instrumentation | 12 tests groen | `evidence/android/final-debug-instrumentation-3.log` |
+| Android instrumentation | 12 tests groen | `evidence/android/final-debug-instrumentation-4.log` |
 | Android MP3/ICY | echte ExoPlayer extractor/decoder, metadata en EOF groen | `PlaybackExoPlayerIntegrationTest`, Android instrumentation log |
-| Release smoke | PLAYING voorgrond, PLAYING na Home, PAUSED na widgetactie | `evidence/android/15-release-smoke/manifest.json` |
+| Release smoke | PLAYING voorgrond, PLAYING na Home, PAUSED na widgetactie | `evidence/android/16-release-smoke-final/manifest.json` |
 
 ### APK-hashes
 
-- Debug: `20f49a80a6d4ea9ff9b602ec929b465cc43cea73397bafb382f0bf033a8ad0e9`
-- Release: `97d61a891c4b8b0b537a6fd009568d75e3d2bd32186591dfff7bb10eec423b91`
+- Debug: `607be091d4ae8866a91330941db13e26d6028248091acafea1b53ca52c68582d`
+- Release: `165ff0d460521bd5a42a91ef5bcd2dcca72b91c8e95a476077ea7c4d562d9306`
 - Certificaat: `bd394883ef7f566deccca44b6717c97ab81f031c347186fa245f5a049e85a0b0`
 
 De release-APK is op `emulator-5580` geïnstalleerd; de geïnstalleerde bytes kwamen overeen met de lokale release-hash. De UI-screenshot toont Cadence Home met NPO Radio 1 als laatst afgespeelde zender, zonder foutmodal of crash. De emulator draait zonder audio-uitvoer.
