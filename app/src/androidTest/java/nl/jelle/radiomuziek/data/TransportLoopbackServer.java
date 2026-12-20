@@ -37,10 +37,17 @@ final class TransportLoopbackServer implements Closeable {
     private final SSLSocketFactory previousClientFactory;
     private final Thread worker;
     private final byte[] icyWire;
+    private final int icyMetaInt;
     private volatile boolean closing;
     private volatile Throwable failure;
 
     TransportLoopbackServer(byte[] icyWire) throws Exception {
+        this(icyWire, 4);
+    }
+
+    TransportLoopbackServer(byte[] icyWire, int icyMetaInt) throws Exception {
+        if (icyMetaInt <= 0) throw new IllegalArgumentException("ICY interval must be positive");
+        this.icyMetaInt = icyMetaInt;
         this.icyWire = icyWire;
         char[] password = "transport-test".toCharArray();
         KeyStore store = KeyStore.getInstance("PKCS12");
@@ -106,7 +113,7 @@ final class TransportLoopbackServer implements Closeable {
                 body = new byte[0];
                 break;
             case "/resolved/radio.mp3":
-                extra = "Icy-MetaInt: 4\r\n";
+                extra = "Icy-MetaInt: " + icyMetaInt + "\r\n";
                 body = icyWire;
                 break;
             case "/hls/start.m3u8":
