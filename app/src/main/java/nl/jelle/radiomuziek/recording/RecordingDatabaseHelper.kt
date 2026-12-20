@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.net.Uri
 import java.util.Locale
 
 /**
@@ -273,11 +274,19 @@ class RecordingDatabaseHelper private constructor(context: Context) :
             getAll().forEach { existingMap[it.id] = it }
             for (discovered in discoveredFiles) {
                 val existing = existingMap[discovered.id]
-                    ?: existingMap.values.find { it.uriString == discovered.uriString || (it.filePath.isNotEmpty() && it.filePath == discovered.filePath) }
+                    ?: existingMap.values.find { existing ->
+                        existing.uriString == discovered.uriString ||
+                            (existing.filePath.isNotEmpty() && existing.filePath == discovered.filePath) ||
+                            sameLegacyMediaId(existing.uriString, discovered.uriString)
+                    }
 
                 val merged = if (existing != null) {
+                    val existingVolumeUri = existing.uriString
+                        .takeIf { it.startsWith("content://media/") && "/audio/media/" in it && "/external/audio/" !in it }
+                    val discoveredIsMergedExternalAlias = discovered.uriString == "content://media/external/audio/media/${discovered.id}"
                     discovered.copy(
                         id = existing.id,
+                        uriString = if (existingVolumeUri != null && discoveredIsMergedExternalAlias) existing.uriString else discovered.uriString,
                         customTitle = existing.customTitle ?: discovered.customTitle,
                         source = if (existing.source == RecordingSource.EXTERNAL && discovered.source != RecordingSource.EXTERNAL) discovered.source else existing.source,
                         durationMs = if (discovered.durationMs > 0) discovered.durationMs else existing.durationMs
@@ -308,6 +317,25 @@ class RecordingDatabaseHelper private constructor(context: Context) :
 
         // Partial inventories add/update discoveries, but keep unseen records visible.
         return getAll().sortedByDescending { it.dateEpochMs }
+    }
+
+    private fun legacyMergedExternalId(uri: String): String? {
+        val parsed = runCatching { Uri.parse(uri) }.getOrNull() ?: return null
+        val segments = parsed.pathSegments
+        return if (segments.size >= 4 && segments[0] == "external" && segments[1] == "audio" && segments[2] == "media") {
+            segments[3]
+        } else null
+    }
+
+    private fun sameLegacyMediaId(existingUri: String, discoveredUri: String): Boolean {
+        val legacy = legacyMergedExternalId(existingUri) ?: return false
+        return legacy == mediaStoreId(discoveredUri)
+    }
+
+    private fun mediaStoreId(uri: String): String? {
+        val parsed = runCatching { Uri.parse(uri) }.getOrNull() ?: return null
+        val segments = parsed.pathSegments
+        return if (segments.size >= 4 && segments[1] == "audio" && segments[2] == "media") segments[3] else null
     }
 
     /**

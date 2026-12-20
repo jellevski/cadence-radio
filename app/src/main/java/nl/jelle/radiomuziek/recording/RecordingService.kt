@@ -264,7 +264,12 @@ class RecordingService : Service() {
                 }
             }
 
-            val uri = contentResolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, contentValues)
+            val mediaStoreCollection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            } else {
+                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
+            }
+            val uri = contentResolver.insert(mediaStoreCollection, contentValues)
                 ?: throw java.io.IOException("MediaStore insert gaf geen URI")
             pendingUri = uri
             val out = contentResolver.openOutputStream(uri)

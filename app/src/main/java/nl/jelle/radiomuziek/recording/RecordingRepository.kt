@@ -196,6 +196,7 @@ class RecordingRepository(private val context: Context) {
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && known.uriString.startsWith("content://media/")) {
                     val volume = Uri.parse(known.uriString).pathSegments.firstOrNull()
+                    if (volume != null && volume == "external") incomplete("missing-volume-origin")
                     if (volume != null && volume != "external" && volume !in volumes) incomplete("missing-volume:$volume")
                 }
             }
@@ -231,7 +232,8 @@ class RecordingRepository(private val context: Context) {
                     MediaStore.Audio.Media.DURATION,
                     MediaStore.Audio.Media.DATE_MODIFIED,
                     MediaStore.Audio.Media.MIME_TYPE,
-                    MediaStore.Audio.Media.RELATIVE_PATH
+                    MediaStore.Audio.Media.RELATIVE_PATH,
+                    MediaStore.MediaColumns.VOLUME_NAME
                 )
             }
 
@@ -268,6 +270,10 @@ class RecordingRepository(private val context: Context) {
                 val artistCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
                 val dataCol = if (isLegacy) cursor.getColumnIndex(MediaStore.Audio.Media.DATA) else -1
                 val relPathCol = if (!isLegacy) cursor.getColumnIndex(MediaStore.Audio.Media.RELATIVE_PATH) else -1
+                val volumeCol = if (!isLegacy) cursor.getColumnIndex(MediaStore.MediaColumns.VOLUME_NAME) else -1
+                if (!isLegacy && volumeCol < 0) {
+                    incomplete("media-volume-name-unavailable")
+                }
                 val sizeCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.SIZE)
                 val durationCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
                 val dateCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED)
@@ -287,7 +293,13 @@ class RecordingRepository(private val context: Context) {
                     val file = if (path.isNotEmpty()) File(path) else null
                     val hasFile = file == null || (file.exists() && file.length() > 0)
                     if (hasFile) {
-                        val contentUri = ContentUris.withAppendedId(queryUri, id).toString()
+                        val volume = if (volumeCol >= 0) cursor.getString(volumeCol) else null
+                        if (!isLegacy && (volume.isNullOrBlank() || volume == "external")) {
+                            incomplete(if (volume == "external") "media-volume-name-merged" else "media-volume-name-missing")
+                        }
+                        val collection = if (!isLegacy && !volume.isNullOrBlank())
+                            MediaStore.Audio.Media.getContentUri(volume) else queryUri
+                        val contentUri = ContentUris.withAppendedId(collection, id).toString()
                         val uniqueKey = if (path.isNotEmpty()) path else contentUri
 
                         if (seenPaths.add(uniqueKey) && seenUris.add(contentUri)) {

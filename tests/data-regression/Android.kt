@@ -14,12 +14,15 @@ class Context(val root: File) {
  val testStore = androidx.datastore.preferences.core.TestStore()
  var externalAvailable = true
  var permissionGranted = true
+ var mountedVolumes: Set<String> = setOf("external_primary")
  fun checkSelfPermission(permission:String)=if(permissionGranted) 0 else -1
  fun getExternalFilesDir(type: String): File? = if(externalAvailable) File(root,"external/$type").also{it.mkdirs()} else null
 }
 class ContentResolver {
  var queryImpl: () -> Cursor? = { android.database.MapCursor(emptyList()) }
- fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor? = queryImpl()
+ var queryWithProjection: ((Uri, Array<String>?) -> Cursor?)? = null
+ fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor? =
+   queryWithProjection?.invoke(uri, projection) ?: queryImpl()
  fun delete(uri: Uri, selection: String?, args: Array<String>?): Int = 1
  fun update(uri: Uri, values: ContentValues, selection: String?, args: Array<String>?): Int = 1
  fun notifyChange(uri: Uri, observer: Any?) {}

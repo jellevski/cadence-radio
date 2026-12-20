@@ -127,8 +127,9 @@ suspend fun scanSafety(root:File) {
  fallback.delete()
  db.insertOrUpdate(recorded("last"))
  repo.loadRecordedFiles()
- check(db.getAll().isEmpty()){"complete empty discovery must prune last missing record"}
- println("PASS complete discovery prunes missing files including empty inventory")
+ check(db.getAll().any { it.id == "last" }) { "ambiguous merged-volume alias must be retained" }
+ check(!repo.discoveryStatus.value.complete) { "ambiguous merged-volume alias must make discovery incomplete" }
+ println("PASS complete scan refuses to prune a legacy merged-volume alias")
 }
 suspend fun scanPaths(root:File) {
  val c=context(root); val repo=RecordingRepository(c); val db=RecordingDatabaseHelper.getInstance(c)
@@ -148,7 +149,10 @@ suspend fun scanPaths(root:File) {
      db.insertOrUpdate(recorded("gone-$kind",path).copy(customTitle="Kept until complete",uriString=if(kind=="relative") "content://media/external/audio/media/90" else android.net.Uri.fromFile(File(path)).toString()))
      val visible=repo.loadRecordedFiles()
      val status=repo.discoveryStatus.value
-     if(!status.complete || visible.isNotEmpty() || db.getAll().isNotEmpty()) failures.add("SDK=$sdk $kind empty discovery: complete=${status.complete} issues=${status.issues} remaining=${db.getAll().map{it.id}}")
+     if (kind == "relative" && sdk >= 29) {
+       if (status.complete || visible.isEmpty() || db.getAll().isEmpty()) failures.add("SDK=$sdk $kind empty discovery: ambiguous merged URI must retain record; complete=${status.complete} issues=${status.issues}")
+       else println("PASS SDK=$sdk $kind ambiguous merged URI retains record")
+     } else if(!status.complete || visible.isNotEmpty() || db.getAll().isNotEmpty()) failures.add("SDK=$sdk $kind empty discovery: complete=${status.complete} issues=${status.issues} remaining=${db.getAll().map{it.id}}")
      else println("PASS SDK=$sdk $kind complete empty discovery prunes last record")
    }
    // A detached secondary volume must not poison primary availability, but
@@ -283,7 +287,7 @@ suspend fun feedParallel(root:File)=coroutineScope {
 }
 fun main(args:Array<String>)=runBlocking {
  val root=File(args[1]).also{it.mkdirs()}
- val tests=linkedMapOf<String,suspend(File)->Unit>("podcast-atomic" to ::podcastAtomic,"podcast-delete" to ::podcastDelete,"rules" to ::ruleAtomic,"wishlist" to ::wishlistAtomic,"scheduler" to ::schedulerOrder,"receiver" to ::receiverRaces,"scan" to ::scanSafety,"scan-paths" to ::scanPaths,"parser" to ::parserStress,"feeds" to ::feedLimits,"feed-parallel" to ::feedParallel)
+ val tests=linkedMapOf<String,suspend(File)->Unit>("podcast-atomic" to ::podcastAtomic,"podcast-delete" to ::podcastDelete,"rules" to ::ruleAtomic,"wishlist" to ::wishlistAtomic,"scheduler" to ::schedulerOrder,"receiver" to ::receiverRaces,"scan" to ::scanSafety,"scan-paths" to ::scanPaths,"scan-origin" to ::scanOrigin,"scan-origin-migration" to ::scanOriginMigration,"scan-origin-missing" to ::scanOriginMissing,"parser" to ::parserStress,"feeds" to ::feedLimits,"feed-parallel" to ::feedParallel)
  val selected=if(args[0]=="all") tests else tests.filterKeys{it==args[0]}
  check(selected.isNotEmpty())
  var failures=0
