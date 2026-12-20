@@ -4,6 +4,8 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
+import android.content.pm.PackageManager
+import android.util.Log
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -16,6 +18,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import nl.jelle.radiomuziek.data.dataStore
 import java.io.File
@@ -30,6 +34,9 @@ class RecordingRepository(private val context: Context) {
     private val dbHelper: RecordingDatabaseHelper = RecordingDatabaseHelper.getInstance(context)
 
     companion object {
+        // Keep post-commit AlarmManager effects in the same order as rule mutations,
+        // including when two repository instances use the same DataStore.
+        private val rulesMutationMutex = Mutex()
         private val KEY_RECORDING_RULES = stringPreferencesKey("pref_recording_rules_json")
         private val KEY_LAST_RECORDED_FILE = stringPreferencesKey("pref_last_recorded_file_json")
 
@@ -42,6 +49,11 @@ class RecordingRepository(private val context: Context) {
             }
         }
     }
+
+    data class DiscoveryStatus(val complete: Boolean, val issues: List<String>)
+
+    private val _discoveryStatus = MutableStateFlow(DiscoveryStatus(false, emptyList()))
+    val discoveryStatus: StateFlow<DiscoveryStatus> = _discoveryStatus.asStateFlow()
 
     private val _activeRecordingState = MutableStateFlow(ActiveRecordingState())
     val activeRecordingState: StateFlow<ActiveRecordingState> = _activeRecordingState.asStateFlow()
@@ -65,37 +77,34 @@ class RecordingRepository(private val context: Context) {
         return RecordingRuleSerializer.deserializeList(rawJson)
     }
 
-    suspend fun saveRule(rule: RecordingRule) {
-        val current = getAllRules().toMutableList()
-        val index = current.indexOfFirst { it.id == rule.id }
-        if (index >= 0) {
-            current[index] = rule
-        } else {
-            current.add(rule)
+    private suspend fun mutateRules(
+        ruleId: String,
+        transform: (List<RecordingRule>) -> List<RecordingRule>
+    ) = rulesMutationMutex.withLock {
+        val committed = context.dataStore.edit { preferences ->
+            val current = RecordingRuleSerializer.deserializeList(preferences[KEY_RECORDING_RULES])
+            preferences[KEY_RECORDING_RULES] = RecordingRuleSerializer.serializeList(transform(current))
         }
-        val serialized = RecordingRuleSerializer.serializeList(current)
-        context.dataStore.edit { preferences ->
-            preferences[KEY_RECORDING_RULES] = serialized
-        }
-        if (rule.enabled) {
+        val rule = RecordingRuleSerializer.deserializeList(committed[KEY_RECORDING_RULES])
+            .firstOrNull { it.id == ruleId }
+        if (rule != null && rule.enabled) {
             RecordingScheduler.scheduleRule(context, rule)
         } else {
-            RecordingScheduler.cancelRule(context, rule.id)
+            RecordingScheduler.cancelRule(context, ruleId)
         }
     }
 
-    suspend fun toggleRule(ruleId: String, enabled: Boolean) {
-        val rule = getAllRules().firstOrNull { it.id == ruleId } ?: return
-        saveRule(rule.copy(enabled = enabled))
+    suspend fun saveRule(rule: RecordingRule) = mutateRules(rule.id) { current ->
+        if (current.any { it.id == rule.id }) current.map { if (it.id == rule.id) rule else it }
+        else current + rule
     }
 
-    suspend fun deleteRule(ruleId: String) {
-        val current = getAllRules().filterNot { it.id == ruleId }
-        val serialized = RecordingRuleSerializer.serializeList(current)
-        context.dataStore.edit { preferences ->
-            preferences[KEY_RECORDING_RULES] = serialized
-        }
-        RecordingScheduler.cancelRule(context, ruleId)
+    suspend fun toggleRule(ruleId: String, enabled: Boolean) = mutateRules(ruleId) { current ->
+        current.map { if (it.id == ruleId) it.copy(enabled = enabled) else it }
+    }
+
+    suspend fun deleteRule(ruleId: String) = mutateRules(ruleId) { current ->
+        current.filterNot { it.id == ruleId }
     }
 
     suspend fun setLastRecordedFile(file: RecordedFile) {
@@ -131,6 +140,37 @@ class RecordingRepository(private val context: Context) {
      * zodat aangepaste titels behouden blijven en verwijderde bestanden worden opgeruimd.
      */
     suspend fun loadRecordedFiles(): List<RecordedFile> = withContext(Dispatchers.IO) {
+        val issues = mutableListOf<String>()
+        fun incomplete(source: String, error: Exception? = null) {
+            issues.add(source)
+            Log.w("RecordingRepository", "Incomplete recording discovery: $source", error)
+        }
+        val permission = if (Build.VERSION.SDK_INT >= 33) "android.permission.READ_MEDIA_AUDIO"
+            else "android.permission.READ_EXTERNAL_STORAGE"
+        if (context.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+            incomplete("media-permission")
+        }
+        if (Environment.getExternalStorageState() != Environment.MEDIA_MOUNTED) {
+            incomplete("external-storage-unmounted")
+        }
+        // A merged MediaStore query can succeed while a previously indexed volume
+        // is detached. Do not treat that volume's absent rows as deleted files.
+        try {
+            val volumes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                MediaStore.getExternalVolumeNames(context) else emptySet()
+            for (known in dbHelper.getAll()) {
+                if (known.filePath.isNotEmpty() &&
+                    Environment.getExternalStorageState(File(known.filePath)) != Environment.MEDIA_MOUNTED) {
+                    incomplete("recording-volume-unmounted")
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && known.uriString.startsWith("content://media/")) {
+                    val volume = Uri.parse(known.uriString).pathSegments.firstOrNull()
+                    if (volume != null && volume != "external" && volume !in volumes) incomplete("missing-volume:$volume")
+                }
+            }
+        } catch (e: Exception) {
+            incomplete("volume-check", e)
+        }
         val discovered = mutableListOf<RecordedFile>()
         val seenPaths = mutableSetOf<String>()
         val seenUris = mutableSetOf<String>()
@@ -183,13 +223,15 @@ class RecordingRepository(private val context: Context) {
                 Pair(sel, args)
             }
 
-            context.contentResolver.query(
+            val mediaCursor = context.contentResolver.query(
                 queryUri,
                 projection,
                 selection,
                 selectionArgs,
                 "${MediaStore.Audio.Media.DATE_MODIFIED} DESC"
-            )?.use { cursor ->
+            )
+            if (mediaCursor == null) incomplete("media-null-cursor")
+            mediaCursor?.use { cursor ->
                 val idCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
                 val titleCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
                 val artistCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
@@ -252,22 +294,26 @@ class RecordingRepository(private val context: Context) {
                     }
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            incomplete("media-query-or-cursor", e)
         }
 
         // 2. Uitlezen uit app-specifieke en openbare opslaglocaties (fallback en direct bestandssysteem)
         val directoriesToScan = mutableListOf<File>()
 
         try {
-            context.getExternalFilesDir("Opnames")?.let { directoriesToScan.add(it) }
-            context.getExternalFilesDir("Recordings")?.let { directoriesToScan.add(it) }
+            for (name in listOf("Opnames", "Recordings")) {
+                val directory = context.getExternalFilesDir(name)
+                if (directory == null) incomplete("app-external-unavailable:$name")
+                else directoriesToScan.add(directory)
+            }
             context.filesDir.resolve("Opnames").let { if (it.exists()) directoriesToScan.add(it) }
 
             // Publieke Android mappen
             try {
                 val extRecordings = Environment.getExternalStoragePublicDirectory("Recordings")
                 if (extRecordings != null && extRecordings.exists()) directoriesToScan.add(extRecordings)
-            } catch (_: Exception) {}
+            } catch (e: Exception) { incomplete("public-recordings", e) }
 
             try {
                 val musicDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC)
@@ -277,15 +323,19 @@ class RecordingRepository(private val context: Context) {
                     val musicRecordings = File(musicDir, "Recordings")
                     if (musicRecordings.exists()) directoriesToScan.add(musicRecordings)
                 }
-            } catch (_: Exception) {}
-        } catch (_: Exception) {}
+            } catch (e: Exception) { incomplete("public-music", e) }
+        } catch (e: Exception) { incomplete("recording-directories", e) }
 
-        for (dir in directoriesToScan) {
+        for (dir in directoriesToScan.distinctBy { it.absolutePath }) {
             try {
                 if (dir.exists() && dir.isDirectory) {
                     val files = dir.listFiles { f ->
                         f.isFile && RecordingUtils.isSupportedAudioExtension(f.extension)
-                    } ?: emptyArray()
+                    }
+                    if (files == null) {
+                        incomplete("directory-unreadable:${dir.absolutePath}")
+                        continue
+                    }
 
                     for (f in files) {
                         if (f.length() > 0 && seenPaths.add(f.absolutePath)) {
@@ -325,11 +375,13 @@ class RecordingRepository(private val context: Context) {
                         }
                     }
                 }
-            } catch (_: Exception) {}
+            } catch (e: Exception) { incomplete("directory:${dir.absolutePath}", e) }
         }
 
         // 3. Synchroniseren met de Resultaten-DB (RecordingDatabaseHelper)
-        val syncedList = dbHelper.syncWithDiscovered(discovered)
+        val complete = issues.isEmpty()
+        val syncedList = dbHelper.syncWithDiscovered(discovered, discoveryComplete = complete)
+        _discoveryStatus.value = DiscoveryStatus(complete, issues.toList())
         syncedList.sortedByDescending { it.dateEpochMs }
     }
 

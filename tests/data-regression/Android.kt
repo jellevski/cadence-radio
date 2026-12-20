@@ -1,0 +1,29 @@
+package android.content
+import java.io.File
+import android.net.Uri
+import android.database.Cursor
+class Context(val cacheDir: File) {
+ val applicationContext get() = this
+ val packageName="regression"
+ val filesDir = File(cacheDir, "files").also { it.mkdirs() }
+ val contentResolver = ContentResolver()
+ val testStore = androidx.datastore.preferences.core.TestStore()
+ var externalAvailable = true
+ var permissionGranted = true
+ fun checkSelfPermission(permission:String)=if(permissionGranted) 0 else -1
+ fun getExternalFilesDir(type: String): File? = if(externalAvailable) File(cacheDir,"external/$type").also{it.mkdirs()} else null
+}
+class ContentResolver {
+ var queryImpl: () -> Cursor? = { android.database.MapCursor(emptyList()) }
+ fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor? = queryImpl()
+ fun delete(uri: Uri, selection: String?, args: Array<String>?): Int = 1
+ fun update(uri: Uri, values: ContentValues, selection: String?, args: Array<String>?): Int = 1
+ fun notifyChange(uri: Uri, observer: Any?) {}
+}
+object ContentUris { fun withAppendedId(uri: Uri, id: Long) = Uri.parse("$uri/$id") }
+class ContentValues {
+ val values = linkedMapOf<String,Any?>()
+ fun put(key:String, value:String?) { values[key]=value }
+ fun put(key:String, value:Long) { values[key]=value }
+ fun put(key:String, value:Int) { values[key]=value }
+}

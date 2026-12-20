@@ -5,14 +5,14 @@ import android.net.Uri
 import android.util.Log
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import nl.jelle.radiomuziek.data.dataStore
 import org.json.JSONArray
@@ -30,6 +30,8 @@ class PodcastRepository(private val context: Context) {
 
     companion object {
         private const val TAG = "PodcastRepository"
+        private val feedRefreshMutexes = ConcurrentHashMap<String, Mutex>()
+        private val feedCacheLock = Any()
         private val KEY_DOWNLOADED_EPISODES = stringPreferencesKey("pref_downloaded_podcast_episodes_json")
 
         @Volatile
@@ -42,91 +44,47 @@ class PodcastRepository(private val context: Context) {
         }
     }
 
-    // In-memory feedcache (podcastId -> lijst met afleveringen + timestamp)
-    private val feedCache = ConcurrentHashMap<String, Pair<Long, List<PodcastEpisode>>>()
+    private data class FeedCacheEntry(
+        val timestamp: Long,
+        val episodes: List<PodcastEpisode>,
+        val requestedLimit: Int,
+        val complete: Boolean
+    ) {
+        fun supports(limit: Int): Boolean = complete || (limit > 0 && limit <= requestedLimit)
+    }
+
+    private val feedCache = ConcurrentHashMap<String, FeedCacheEntry>()
     private val CACHE_TTL_MS = 10 * 60 * 1000L // 10 minuten
 
-    // In-memory cache voor gedownloade afleveringen om dure herhaalde DataStore-toegang te voorkomen
-    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val downloadedEpisodesCache = ConcurrentHashMap<String, PodcastEpisode>()
-    @Volatile
-    private var isDownloadsCacheInitialized = false
+    // DataStore already caches committed preferences. Derive a single immutable map
+    // from that snapshot instead of publishing clear/put or delayed collector snapshots.
 
     /**
      * Flow met alle lokaal opgeslagen/gedownloade podcastafleveringen.
-     * LET OP: deze moet VÓÓR het init-blok staan, anders is hij nog null wanneer
-     * de init-coroutine hem collect (race -> NullPointerException).
      */
     val downloadedEpisodesFlow: Flow<List<PodcastEpisode>> = context.dataStore.data.map { preferences ->
         val rawJson = preferences[KEY_DOWNLOADED_EPISODES]
         deserializeEpisodes(rawJson)
     }
 
-    init {
-        scope.launch {
-            downloadedEpisodesFlow.collect { list ->
-                downloadedEpisodesCache.clear()
-                for (ep in list) {
-                    downloadedEpisodesCache[ep.id] = ep
-                }
-                isDownloadsCacheInitialized = true
-            }
-        }
-    }
-
     suspend fun getDownloadedEpisodes(): List<PodcastEpisode> = withContext(Dispatchers.IO) {
         val preferences = context.dataStore.data.first()
-        val rawJson = preferences[KEY_DOWNLOADED_EPISODES]
-        val episodes = deserializeEpisodes(rawJson)
-        // Werk ook de in-memory map bij indien nog niet geïnitialiseerd
-        if (!isDownloadsCacheInitialized) {
-            downloadedEpisodesCache.clear()
-            for (ep in episodes) {
-                downloadedEpisodesCache[ep.id] = ep
-            }
-            isDownloadsCacheInitialized = true
-        }
-        episodes
+        deserializeEpisodes(preferences[KEY_DOWNLOADED_EPISODES])
     }
 
-    /**
-     * Haalt de gedownloade afleveringen ÉÉN keer op en bewaart deze in het geheugen
-     * als ID-mapping, zodat afleveringenlijsten zonder herhaalde DataStore-lezingen
-     * kunnen worden verrijkt.
-     */
-    suspend fun getDownloadedEpisodesMap(): Map<String, PodcastEpisode> = withContext(Dispatchers.IO) {
-        if (!isDownloadsCacheInitialized) {
-            getDownloadedEpisodes()
-        }
-        downloadedEpisodesCache
-    }
+    suspend fun getDownloadedEpisodesMap(): Map<String, PodcastEpisode> =
+        getDownloadedEpisodes().associateBy { it.id }
 
     /**
-     * Slaat een voltooide download op in DataStore en de geheugencache.
+     * Slaat een voltooide download atomair op in DataStore.
      */
     suspend fun saveDownloadedEpisode(episode: PodcastEpisode) = withContext(Dispatchers.IO) {
         val updatedEpisode = episode.copy(downloadStatus = PodcastDownloadStatus.DOWNLOADED)
-        downloadedEpisodesCache[episode.id] = updatedEpisode
-
-        val current = getDownloadedEpisodes().toMutableList()
-        val index = current.indexOfFirst { it.id == episode.id }
-
-        if (index >= 0) {
-            current[index] = updatedEpisode
-        } else {
-            current.add(0, updatedEpisode)
-        }
-
         context.dataStore.edit { preferences ->
+            val current = deserializeEpisodes(preferences[KEY_DOWNLOADED_EPISODES]).toMutableList()
+            val index = current.indexOfFirst { it.id == episode.id }
+            if (index >= 0) current[index] = updatedEpisode else current.add(0, updatedEpisode)
             preferences[KEY_DOWNLOADED_EPISODES] = serializeEpisodes(current)
-        }
-
-        // Cache bijwerken
-        feedCache[episode.podcastId]?.let { (timestamp, cachedEpisodes) ->
-            val updated = cachedEpisodes.map {
-                if (it.id == episode.id) updatedEpisode else it
-            }
-            feedCache[episode.podcastId] = Pair(timestamp, updated)
         }
     }
 
@@ -135,9 +93,13 @@ class PodcastRepository(private val context: Context) {
      */
     suspend fun deleteDownloadedEpisode(episodeId: String): Boolean = withContext(Dispatchers.IO) {
         try {
-            downloadedEpisodesCache.remove(episodeId)
-            val current = getDownloadedEpisodes().toMutableList()
-            val target = current.find { it.id == episodeId } ?: return@withContext false
+            var removed: PodcastEpisode? = null
+            context.dataStore.edit { preferences ->
+                val current = deserializeEpisodes(preferences[KEY_DOWNLOADED_EPISODES])
+                removed = current.find { it.id == episodeId }
+                preferences[KEY_DOWNLOADED_EPISODES] = serializeEpisodes(current.filterNot { it.id == episodeId })
+            }
+            val target = removed ?: return@withContext false
 
             // Fysieke bestand verwijderen
             if (!target.localUri.isNullOrBlank()) {
@@ -154,19 +116,6 @@ class PodcastRepository(private val context: Context) {
                 }
             }
 
-            current.removeAll { it.id == episodeId }
-
-            context.dataStore.edit { preferences ->
-                preferences[KEY_DOWNLOADED_EPISODES] = serializeEpisodes(current)
-            }
-
-            // Cache bijwerken
-            feedCache[target.podcastId]?.let { (timestamp, cachedEpisodes) ->
-                val updated = cachedEpisodes.map {
-                    if (it.id == episodeId) it.copy(downloadStatus = PodcastDownloadStatus.NOT_DOWNLOADED, localUri = null) else it
-                }
-                feedCache[target.podcastId] = Pair(timestamp, updated)
-            }
 
             true
         } catch (e: Exception) {
@@ -189,157 +138,96 @@ class PodcastRepository(private val context: Context) {
      * Geeft gecachte afleveringen direct terug indien aanwezig in geheugen of op schijf.
      */
     suspend fun getCachedEpisodes(podcastId: String): List<PodcastEpisode>? = withContext(Dispatchers.IO) {
-        val cached = feedCache[podcastId] ?: loadDiskCache(podcastId)?.also { feedCache[podcastId] = it }
-        cached?.second?.let { enrichWithDownloads(it) }
+        readFeedCache(podcastId)?.let { enrichWithDownloads(it.episodes) }
     }
 
-    /**
-     * Controleert of de cache nog binnen de TTL valt.
-     */
-    fun isCacheFresh(podcastId: String): Boolean {
-        val mem = feedCache[podcastId]
-        if (mem != null) {
-            return (System.currentTimeMillis() - mem.first) < CACHE_TTL_MS
+    private fun readFeedCache(podcastId: String): FeedCacheEntry? = synchronized(feedCacheLock) {
+        feedCache[podcastId] ?: loadDiskCache(podcastId)?.also { feedCache[podcastId] = it }
+    }
+
+    fun isCacheFresh(podcastId: String): Boolean = readFeedCache(podcastId)?.let {
+        System.currentTimeMillis() - it.timestamp < CACHE_TTL_MS
+    } ?: false
+
+    private fun List<PodcastEpisode>.limited(limit: Int): List<PodcastEpisode> =
+        if (limit > 0) take(limit) else this
+
+    // Serialize refresh + publication, so a short query cannot replace a larger
+    // inventory or race the matching on-disk completeness metadata.
+    private suspend fun refreshFeed(podcast: Podcast, maxEpisodes: Int): List<PodcastEpisode> =
+        withContext(Dispatchers.IO) {
+            feedRefreshMutexes.getOrPut(podcast.id) { Mutex() }.withLock {
+                // Another repository instance may have published a larger inventory
+                // since this instance populated its memory cache. Preserve disk capacity.
+                val previous = synchronized(feedCacheLock) {
+                    loadDiskCache(podcast.id) ?: feedCache[podcast.id]
+                }
+                val limit = if (maxEpisodes <= 0 || previous?.requestedLimit == 0) 0
+                    else maxOf(maxEpisodes, previous?.requestedLimit ?: 0)
+                val episodes = fetchFromNetwork(podcast, limit)
+                if (episodes.isNotEmpty()) {
+                    val entry = FeedCacheEntry(
+                        System.currentTimeMillis(), episodes, limit,
+                        complete = limit <= 0 || episodes.size < limit
+                    )
+                    synchronized(feedCacheLock) {
+                        saveDiskCache(podcast.id, entry)
+                        feedCache[podcast.id] = entry
+                    }
+                }
+                episodes
+            }
         }
-        val disk = loadDiskCache(podcastId) ?: return false
-        feedCache[podcastId] = disk
-        return (System.currentTimeMillis() - disk.first) < CACHE_TTL_MS
-    }
 
-    /**
-     * Stale-while-revalidate Flow:
-     * 1. Toont direct gecachte afleveringen indien beschikbaar.
-     * 2. Als de cache verouderd is of herladen geforceerd wordt, draait een netwerkverversing op de achtergrond.
-     * 3. Bij succes worden de nieuwe afleveringen getoond.
-     * 4. Bij netwerkfout blijft de gecachte data behouden en wordt de fout meegegeven.
-     */
+    /** Stale-while-revalidate, bounded on every emission including fallbacks. */
     fun getEpisodesFlow(
         podcast: Podcast,
         forceRefresh: Boolean = false,
         maxEpisodes: Int = PodcastFeedParser.DEFAULT_MAX_EPISODES
     ): Flow<FeedResult> = flow {
-        val now = System.currentTimeMillis()
-        val cached = feedCache[podcast.id] ?: withContext(Dispatchers.IO) { loadDiskCache(podcast.id) }?.also { feedCache[podcast.id] = it }
-        val isFresh = cached != null && (now - cached.first) < CACHE_TTL_MS
-
+        val cached = withContext(Dispatchers.IO) { readFeedCache(podcast.id) }
+        val needsRefresh = forceRefresh || cached == null || !cached.supports(maxEpisodes) ||
+            System.currentTimeMillis() - cached.timestamp >= CACHE_TTL_MS
         if (cached != null) {
-            val enrichedCached = withContext(Dispatchers.IO) { enrichWithDownloads(cached.second) }
-            val needsRefresh = forceRefresh || !isFresh
-            emit(
-                FeedResult(
-                    episodes = enrichedCached,
-                    isFromCache = true,
-                    isRefreshing = needsRefresh,
-                    error = null
-                )
-            )
-            if (!needsRefresh) {
-                return@flow
-            }
+            emit(FeedResult(enrichWithDownloads(cached.episodes.limited(maxEpisodes)), true, needsRefresh))
+            if (!needsRefresh) return@flow
         }
-
-        try {
-            val freshEpisodes = withContext(Dispatchers.IO) { fetchFromNetwork(podcast, maxEpisodes) }
-            if (freshEpisodes.isNotEmpty()) {
-                val updateTime = System.currentTimeMillis()
-                feedCache[podcast.id] = Pair(updateTime, freshEpisodes)
-                withContext(Dispatchers.IO) { saveDiskCache(podcast.id, updateTime, freshEpisodes) }
-                val enrichedFresh = withContext(Dispatchers.IO) { enrichWithDownloads(freshEpisodes) }
-                emit(
-                    FeedResult(
-                        episodes = enrichedFresh,
-                        isFromCache = false,
-                        isRefreshing = false,
-                        error = null
-                    )
-                )
-            } else if (cached != null) {
-                emit(
-                    FeedResult(
-                        episodes = withContext(Dispatchers.IO) { enrichWithDownloads(cached.second) },
-                        isFromCache = true,
-                        isRefreshing = false,
-                        error = null
-                    )
-                )
+        val result = try {
+            val fresh = refreshFeed(podcast, maxEpisodes)
+            if (fresh.isNotEmpty()) {
+                FeedResult(enrichWithDownloads(fresh.limited(maxEpisodes)), false, false)
             } else {
-                emit(
-                    FeedResult(
-                        episodes = emptyList(),
-                        isFromCache = false,
-                        isRefreshing = false,
-                        error = null
-                    )
-                )
+                FeedResult(enrichWithDownloads(cached?.episodes.orEmpty().limited(maxEpisodes)), cached != null, false)
             }
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Log.e(TAG, "Netwerkfout bij ophalen podcast feed voor ${podcast.title}", e)
-            if (cached != null) {
-                emit(
-                    FeedResult(
-                        episodes = withContext(Dispatchers.IO) { enrichWithDownloads(cached.second) },
-                        isFromCache = true,
-                        isRefreshing = false,
-                        error = e
-                    )
-                )
-            } else {
-                val fallbackList = getDownloadedEpisodes().filter { it.podcastId == podcast.id }
-                if (fallbackList.isNotEmpty()) {
-                    emit(
-                        FeedResult(
-                            episodes = withContext(Dispatchers.IO) { enrichWithDownloads(fallbackList) },
-                            isFromCache = true,
-                            isRefreshing = false,
-                            error = e
-                        )
-                    )
-                } else {
-                    emit(
-                        FeedResult(
-                            episodes = emptyList(),
-                            isFromCache = false,
-                            isRefreshing = false,
-                            error = e
-                        )
-                    )
-                }
-            }
+            val fallback = cached?.episodes ?: getDownloadedEpisodes().filter { it.podcastId == podcast.id }
+            FeedResult(enrichWithDownloads(fallback.limited(maxEpisodes)), fallback.isNotEmpty(), false, e)
         }
+        // Do not catch downstream collector exceptions and attempt a second emit.
+        emit(result)
     }
 
-    /**
-     * Haalt afleveringen op voor een podcast via diens RSS feed-URL.
-     * Koppelt gedownloade status aan de afleveringen.
-     */
     suspend fun fetchEpisodes(
         podcast: Podcast,
         forceRefresh: Boolean = false,
         maxEpisodes: Int = PodcastFeedParser.DEFAULT_MAX_EPISODES
     ): List<PodcastEpisode> = withContext(Dispatchers.IO) {
-        val now = System.currentTimeMillis()
-        val cached = feedCache[podcast.id] ?: loadDiskCache(podcast.id)?.also { feedCache[podcast.id] = it }
-
-        if (!forceRefresh && cached != null && (now - cached.first) < CACHE_TTL_MS) {
-            return@withContext enrichWithDownloads(cached.second)
+        val cached = readFeedCache(podcast.id)
+        if (!forceRefresh && cached != null && cached.supports(maxEpisodes) &&
+            System.currentTimeMillis() - cached.timestamp < CACHE_TTL_MS) {
+            return@withContext enrichWithDownloads(cached.episodes.limited(maxEpisodes))
         }
-
         try {
-            val fresh = fetchFromNetwork(podcast, maxEpisodes)
-            if (fresh.isNotEmpty()) {
-                feedCache[podcast.id] = Pair(now, fresh)
-                withContext(Dispatchers.IO) { saveDiskCache(podcast.id, now, fresh) }
-                return@withContext enrichWithDownloads(fresh)
-            }
+            val fresh = refreshFeed(podcast, maxEpisodes)
+            if (fresh.isNotEmpty()) return@withContext enrichWithDownloads(fresh.limited(maxEpisodes))
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Log.e(TAG, "Netwerkfout bij ophalen podcast feed voor ${podcast.title}", e)
-            if (cached != null) {
-                return@withContext enrichWithDownloads(cached.second)
-            }
         }
-
-        val fallbackList = cached?.second ?: getDownloadedEpisodes().filter { it.podcastId == podcast.id }
-        enrichWithDownloads(fallbackList)
+        val fallback = cached?.episodes ?: getDownloadedEpisodes().filter { it.podcastId == podcast.id }
+        enrichWithDownloads(fallback.limited(maxEpisodes))
     }
 
     /**
@@ -429,20 +317,24 @@ class PodcastRepository(private val context: Context) {
         return File(dir, "feed_$safeName.json")
     }
 
-    private fun saveDiskCache(podcastId: String, timestamp: Long, episodes: List<PodcastEpisode>) {
+    private fun saveDiskCache(podcastId: String, entry: FeedCacheEntry) {
         try {
             val file = getCacheFile(podcastId)
             val json = JSONObject().apply {
-                put("timestamp", timestamp)
-                put("episodes", JSONArray(serializeEpisodes(episodes)))
+                put("timestamp", entry.timestamp)
+                put("requestedLimit", entry.requestedLimit)
+                put("complete", entry.complete)
+                put("episodes", JSONArray(serializeEpisodes(entry.episodes)))
             }
-            file.writeText(json.toString())
+            val temporary = File(file.parentFile, "${file.name}.tmp")
+            temporary.writeText(json.toString())
+            if (!temporary.renameTo(file)) throw java.io.IOException("Could not publish feed cache")
         } catch (e: Exception) {
             Log.w(TAG, "Kon feed niet naar schijf cachen: ${e.message}")
         }
     }
 
-    private fun loadDiskCache(podcastId: String): Pair<Long, List<PodcastEpisode>>? {
+    private fun loadDiskCache(podcastId: String): FeedCacheEntry? {
         try {
             val file = getCacheFile(podcastId)
             if (!file.exists()) return null
@@ -452,7 +344,9 @@ class PodcastRepository(private val context: Context) {
             val timestamp = json.getLong("timestamp")
             val episodesArray = json.getJSONArray("episodes")
             val episodes = deserializeEpisodes(episodesArray.toString())
-            return Pair(timestamp, episodes)
+            // Older caches have no completeness proof: a larger request must revalidate.
+            return FeedCacheEntry(timestamp, episodes,
+                json.optInt("requestedLimit", episodes.size), json.optBoolean("complete", false))
         } catch (e: Exception) {
             Log.w(TAG, "Kon feed niet van schijf laden: ${e.message}")
             return null
