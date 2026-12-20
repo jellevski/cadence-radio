@@ -14,6 +14,13 @@ import android.os.PowerManager
 import android.provider.MediaStore
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,9 +63,24 @@ class RecordingService : Service() {
     }
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val sessionLock = Any()
     private var recordingJob: Job? = null
-    private var wakeLock: PowerManager.WakeLock? = null
-    @Volatile private var isRecordingActive = false
+    private var recordingIo: RecordingIo? = null
+    private var latestStartId = 0
+    private var destroyed = false
+
+    // Only the owning session may close these; the writer remains on the recording job.
+    private class RecordingIo {
+        @Volatile var connection: HttpURLConnection? = null
+        @Volatile var input: InputStream? = null
+
+        @Synchronized fun close() {
+            try { connection?.disconnect() } catch (e: Exception) { Log.w(TAG, "Disconnect opname mislukt", e) }
+            try { input?.close() } catch (e: Exception) { Log.w(TAG, "Sluiten opname-input mislukt", e) }
+            connection = null
+            input = null
+        }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -67,11 +89,12 @@ class RecordingService : Service() {
         createNotificationChannel()
     }
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = synchronized(sessionLock) {
+        latestStartId = startId
         when (intent?.action) {
             ACTION_START_RECORDING -> {
                 val ruleId = intent.getStringExtra(EXTRA_RULE_ID) ?: ""
-                val stationId = intent.getStringExtra(EXTRA_STATION_ID) ?: return START_NOT_STICKY
+                val stationId = intent.getStringExtra(EXTRA_STATION_ID) ?: ""
                 val stationName = intent.getStringExtra(EXTRA_STATION_NAME) ?: ""
                 val programTitle = intent.getStringExtra(EXTRA_PROGRAM_TITLE)
                 val startEpochMs = intent.getLongExtra(EXTRA_START_EPOCH_MS, System.currentTimeMillis())
@@ -88,9 +111,10 @@ class RecordingService : Service() {
                 stopRecordingSession()
             }
         }
-        return START_NOT_STICKY
+        START_NOT_STICKY
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun startRecordingSession(
         ruleId: String,
         stationId: String,
@@ -99,35 +123,48 @@ class RecordingService : Service() {
         startEpochMs: Long,
         endEpochMs: Long
     ) {
-        stopRecordingSession(stopService = false)
-        isRecordingActive = true
-
-        val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-        wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RadioMuziek:RecordingWakeLock").apply {
-            val maxDuration = (endEpochMs - System.currentTimeMillis() + 120_000L).coerceAtLeast(60_000L)
-            acquire(maxDuration)
+        val previousJob = recordingJob
+        val previousIo = recordingIo
+        val io = RecordingIo()
+        recordingIo = io
+        // ATOMIC enters the finally block even when a queued replacement is stopped before dispatch.
+        recordingJob = serviceScope.launch(start = CoroutineStart.ATOMIC) {
+            val owner = currentCoroutineContext()[Job]!!
+            var sessionWakeLock: PowerManager.WakeLock? = null
+            try {
+                // Cancellation must not skip the previous session's storage/indexing barrier.
+                withContext(NonCancellable) { previousJob?.join() }
+                currentCoroutineContext().ensureActive()
+                synchronized(sessionLock) {
+                    if (recordingJob !== owner || !owner.isActive || destroyed) throw CancellationException()
+                    val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
+                    sessionWakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RadioMuziek:RecordingWakeLock").apply {
+                        val maxDuration = (endEpochMs - System.currentTimeMillis() + 120_000L).coerceAtLeast(60_000L)
+                        acquire(maxDuration)
+                    }
+                    RecordingRepository.getInstance(this@RecordingService).setActiveRecording(
+                        ActiveRecordingState(ruleId, stationName, programTitle, startEpochMs, endEpochMs, true)
+                    )
+                }
+                recordStream(io, stationId, stationName, programTitle, startEpochMs, endEpochMs)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Opnamesessie mislukt", e)
+            } finally {
+                withContext(NonCancellable) {
+                    io.close()
+                    try { if (sessionWakeLock?.isHeld == true) sessionWakeLock?.release() }
+                    catch (e: Exception) { Log.w(TAG, "Vrijgeven opname-wakelock mislukt", e) }
+                    cleanupAndStop(owner)
+                }
+            }
         }
-
-        val notification = buildRecordingNotification(stationName, programTitle, startEpochMs)
-        startForeground(NOTIFICATION_ID, notification)
-
-        RecordingRepository.getInstance(this).setActiveRecording(
-            ActiveRecordingState(
-                ruleId = ruleId,
-                stationName = stationName,
-                programTitle = programTitle,
-                startEpochMs = startEpochMs,
-                endEpochMs = endEpochMs,
-                isRecording = true
-            )
-        )
-
-        recordingJob = serviceScope.launch {
-            recordStream(stationId, stationName, programTitle, startEpochMs, endEpochMs)
-        }
+        cancelRecording(previousJob, previousIo)
     }
 
     private suspend fun recordStream(
+        io: RecordingIo,
         stationId: String,
         stationName: String,
         programTitle: String?,
@@ -137,12 +174,10 @@ class RecordingService : Service() {
         val station = RadioCatalog.findById(stationId) ?: RadioCatalog.findByUrl(stationId)
         if (station == null) {
             Log.e(TAG, "Zender niet gevonden in catalogus: $stationId")
-            stopSelf()
             return
         }
 
-        val tempFile = File(cacheDir, "rec_${System.currentTimeMillis()}.part")
-        var recordedBytesTotal = 0L
+        val tempFile = File.createTempFile("rec_", ".part", cacheDir)
 
         var conn: HttpURLConnection? = null
         var inputStream: InputStream? = null
@@ -151,6 +186,8 @@ class RecordingService : Service() {
         try {
             val url = URL(station.url)
             conn = url.openConnection() as HttpURLConnection
+            io.connection = conn
+            currentCoroutineContext().ensureActive()
             conn.connectTimeout = 15_000
             conn.readTimeout = 15_000
             conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Android; Mobile) RadioMuziek/1.0")
@@ -161,36 +198,44 @@ class RecordingService : Service() {
             }
 
             inputStream = conn.inputStream
+            io.input = inputStream
+            currentCoroutineContext().ensureActive()
             outputStream = FileOutputStream(tempFile)
 
             val buffer = ByteArray(8192)
             var read: Int
 
-            while (isRecordingActive && System.currentTimeMillis() < endEpochMs) {
+            while (currentCoroutineContext().isActive && System.currentTimeMillis() < endEpochMs) {
                 read = inputStream.read(buffer)
                 if (read == -1) break
                 outputStream.write(buffer, 0, read)
-                recordedBytesTotal += read
             }
             outputStream.flush()
         } catch (e: Exception) {
             Log.e(TAG, "Fout tijdens opnemen van stream", e)
         } finally {
-            try { outputStream?.close() } catch (_: Exception) {}
-            try { inputStream?.close() } catch (_: Exception) {}
-            try { conn?.disconnect() } catch (_: Exception) {}
+            // Do not launch detached persistence: stop/replacement must join storage AND indexing.
+            withContext(NonCancellable) {
+                try { outputStream?.close() } catch (e: Exception) { Log.w(TAG, "Sluiten opname-output mislukt", e) }
+                io.close()
+                // A disconnect racing with connection setup may run before the socket opens.
+                // The worker still closes its local references, even if the closer cleared the holder.
+                try { conn?.disconnect() } catch (e: Exception) { Log.w(TAG, "Sluiten lokale opnameverbinding mislukt", e) }
+                try { inputStream?.close() } catch (e: Exception) { Log.w(TAG, "Sluiten lokale opname-input mislukt", e) }
+                try {
+                    if (tempFile.length() > 0) {
+                        finalizeRecording(tempFile, stationName, programTitle, startEpochMs, station.codec.ifEmpty { station.url })
+                    } else {
+                        tempFile.delete()
+                    }
+                } catch (e: Exception) {
+                    Log.e(TAG, "Opnamefinalisatie mislukt; herstelbestand behouden: ${tempFile.absolutePath}", e)
+                }
+            }
         }
-
-        if (recordedBytesTotal > 0 && tempFile.exists()) {
-            finalizeRecording(tempFile, stationName, programTitle, startEpochMs, station.codec.ifEmpty { station.url })
-        } else {
-            tempFile.delete()
-        }
-
-        cleanupAndStop()
     }
 
-    private fun finalizeRecording(
+    private suspend fun finalizeRecording(
         tempFile: File,
         stationName: String,
         programTitle: String?,
@@ -203,6 +248,7 @@ class RecordingService : Service() {
         val title = programTitle ?: stationName
 
         var savedUri: Uri? = null
+        var pendingUri: Uri? = null
         var finalPath = ""
 
         // 1. Opslaan via MediaStore.Audio met Music/Opnames en IS_PENDING (Android 10+)
@@ -219,23 +265,26 @@ class RecordingService : Service() {
             }
 
             val uri = contentResolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, contentValues)
-            if (uri != null) {
-                contentResolver.openOutputStream(uri)?.use { out ->
-                    tempFile.inputStream().use { inp ->
-                        inp.copyTo(out)
-                    }
+                ?: throw java.io.IOException("MediaStore insert gaf geen URI")
+            pendingUri = uri
+            val out = contentResolver.openOutputStream(uri)
+                ?: throw java.io.IOException("MediaStore gaf geen outputstream")
+            out.use { tempFile.inputStream().use { inp -> inp.copyTo(it) } }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                contentValues.clear()
+                contentValues.put(MediaStore.Audio.Media.IS_PENDING, 0)
+                if (contentResolver.update(uri, contentValues, null, null) != 1) {
+                    throw java.io.IOException("MediaStore publicatie mislukt")
                 }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    contentValues.clear()
-                    contentValues.put(MediaStore.Audio.Media.IS_PENDING, 0)
-                    contentResolver.update(uri, contentValues, null, null)
-                }
-                savedUri = uri
-                finalPath = "Music/Opnames/$filename"
             }
+            savedUri = uri
+            finalPath = "Music/Opnames/$filename"
         } catch (e: Exception) {
-            Log.w(TAG, "MediaStore insert mislukt, terugval op getExternalFilesDir", e)
-            savedUri = null
+            Log.w(TAG, "MediaStore opslag mislukt, terugval op getExternalFilesDir", e)
+            pendingUri?.let {
+                try { contentResolver.delete(it, null, null) }
+                catch (deleteError: Exception) { Log.w(TAG, "Opruimen onvolledige MediaStore-rij mislukt", deleteError) }
+            }
         }
 
         // 2. Terugval op getExternalFilesDir("Opnames") indien MediaStore niet toegankelijk is
@@ -246,7 +295,7 @@ class RecordingService : Service() {
                     fallbackDir.mkdirs()
                 }
                 val targetFile = File(fallbackDir, filename)
-                tempFile.copyTo(targetFile, overwrite = true)
+                tempFile.copyTo(targetFile, overwrite = false)
                 savedUri = Uri.fromFile(targetFile)
                 finalPath = targetFile.absolutePath
             } catch (e: Exception) {
@@ -255,8 +304,6 @@ class RecordingService : Service() {
         }
 
         val fileSize = tempFile.length()
-        tempFile.delete()
-
         if (savedUri != null) {
             val recordedFile = RecordedFile(
                 id = filename.hashCode().toString(),
@@ -269,41 +316,38 @@ class RecordingService : Service() {
                 sizeBytes = fileSize
             )
 
-            serviceScope.launch {
-                RecordingRepository.getInstance(applicationContext).setLastRecordedFile(recordedFile)
-            }
+            RecordingRepository.getInstance(applicationContext).setLastRecordedFile(recordedFile)
+            tempFile.delete()
+        } else {
+            Log.e(TAG, "Opname niet opgeslagen; herstelbestand behouden: ${tempFile.absolutePath}")
         }
     }
 
-    private fun stopRecordingSession(stopService: Boolean = true) {
-        isRecordingActive = false
-        recordingJob?.cancel()
-        cleanupAndStop(stopService)
+    private fun cancelRecording(job: Job?, io: RecordingIo?) {
+        job?.cancel()
+        // disconnect/close may block; never do this on the service's main-thread callback.
+        if (io != null) serviceScope.launch(NonCancellable) { io.close() }
     }
 
-    /**
-     * Ruimt de sessie op. [stopService] = false laat de service in leven: bij het STARTEN van
-     * een nieuwe sessie mag stopSelf() niet gebeuren, anders is de service weg voordat
-     * startForeground() is aangeroepen.
-     */
-    private fun cleanupAndStop(stopService: Boolean = true) {
-        try {
-            if (wakeLock?.isHeld == true) {
-                wakeLock?.release()
-            }
-        } catch (_: Exception) {}
-        wakeLock = null
+    private fun stopRecordingSession() {
+        cancelRecording(recordingJob, recordingIo)
+        if (recordingJob == null) cleanupAndStop(null)
+    }
 
+    private fun cleanupAndStop(owner: Job?) = synchronized(sessionLock) {
+        // A's late finally must never clear B's state/foreground or release B's resources.
+        if (recordingJob !== owner) return@synchronized
+        recordingJob = null
+        recordingIo = null
         RecordingRepository.getInstance(this).clearActiveRecording()
-
-        if (stopService) {
+        if (!destroyed) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 stopForeground(STOP_FOREGROUND_REMOVE)
             } else {
                 @Suppress("DEPRECATION")
                 stopForeground(true)
             }
-            stopSelf()
+            stopSelfResult(latestStartId)
         }
     }
 
@@ -353,14 +397,12 @@ class RecordingService : Service() {
     }
 
     override fun onDestroy() {
-        isRecordingActive = false
-        recordingJob?.cancel()
-        serviceScope.cancel()
-        try {
-            if (wakeLock?.isHeld == true) {
-                wakeLock?.release()
-            }
-        } catch (_: Exception) {}
+        synchronized(sessionLock) {
+            destroyed = true
+            cancelRecording(recordingJob, recordingIo)
+            serviceScope.cancel()
+        }
+        // Each job's non-cancellable finally owns its I/O, persistence and wakelock release.
         super.onDestroy()
     }
 }
