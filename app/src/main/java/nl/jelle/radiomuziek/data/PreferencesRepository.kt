@@ -13,6 +13,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -199,7 +200,7 @@ class PreferencesRepository(private val context: Context) {
     val bitratePreferenceFlow: Flow<BitratePreference> = context.dataStore.data.map { preferences ->
         val id = preferences[KEY_BITRATE_PREFERENCE]
         BitratePreference.fromId(id)
-    }
+    }.distinctUntilChanged() // Other DataStore edits must not restart a working radio fallback.
 
     suspend fun getBitratePreference(): BitratePreference {
         val preferences = context.dataStore.data.first()

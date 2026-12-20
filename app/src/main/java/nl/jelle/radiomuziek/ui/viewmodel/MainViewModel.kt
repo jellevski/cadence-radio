@@ -812,10 +812,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun togglePlayPause() {
         val controller = mediaController ?: return
-        if (controller.isPlaying) {
+        // Buffering/focus suppression can make isPlaying false while the user still wants playback.
+        if (controller.playWhenReady) {
             controller.pause()
-        } else {
+        } else if (controller.currentMediaItem != null) {
+            if (controller.playbackState == Player.STATE_IDLE || controller.playerError != null) {
+                controller.prepare()
+            }
             controller.play()
+        } else {
+            resumeLastPlayed()
         }
     }
 
