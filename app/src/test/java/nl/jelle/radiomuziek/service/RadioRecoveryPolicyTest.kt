@@ -116,6 +116,15 @@ class RadioRecoveryPolicyTest {
     }
 
     @Test
+    fun pendingRadioRetryDoesNotLookLikeAUserStopToWishlistRecording() {
+        assertTrue(policy.shouldNotifyWishlistOnTerminalState())
+        policy.onFailure(snapshot(), listOf("A", "B"))
+        assertFalse(policy.shouldNotifyWishlistOnTerminalState())
+        policy.cancelPending()
+        assertTrue(policy.shouldNotifyWishlistOnTerminalState())
+    }
+
+    @Test
     fun visibleErrorClearsAsSoonAsRecoveryIsPlayingWithoutResettingBudget() {
         val state = snapshot(playing = true)
         policy.onFailure(state.copy(isPlaying = false), listOf("A", "B"))

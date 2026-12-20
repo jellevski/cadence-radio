@@ -815,13 +815,13 @@ class PlaybackService : MediaLibraryService() {
                 Player.STATE_ENDED -> {
                     PlaybackStateManager.setIsBuffering(false)
                     handleRadioStreamEnd(source)
-                    if (currentRadioStation != null) {
+                    if (currentRadioStation != null && radioRecovery.shouldNotifyWishlistOnTerminalState()) {
                         nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
                     }
                 }
                 Player.STATE_IDLE -> {
                     PlaybackStateManager.setIsBuffering(false)
-                    if (currentRadioStation != null) {
+                    if (currentRadioStation != null && radioRecovery.shouldNotifyWishlistOnTerminalState()) {
                         nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
                     }
                 }
@@ -840,7 +840,7 @@ class PlaybackService : MediaLibraryService() {
                 startPositionTicker()
             } else {
                 stopPositionTicker()
-                if (currentRadioStation != null) {
+                if (currentRadioStation != null && radioRecovery.shouldNotifyWishlistOnTerminalState()) {
                     nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
                 }
             }

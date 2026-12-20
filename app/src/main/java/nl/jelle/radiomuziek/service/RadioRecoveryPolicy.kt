@@ -46,6 +46,9 @@ internal class RadioRecoveryPolicy(
             .also { pending = it }
     }
 
+    /** A terminal player state during our pending retry is not a user stop. */
+    fun shouldNotifyWishlistOnTerminalState(): Boolean = pending == null
+
     /** A playing radio has recovered for presentation purposes even while the retry budget is retained. */
     fun shouldClearVisibleError(snapshot: Snapshot): Boolean =
         snapshot.item != null && snapshot.stationId != null && snapshot.isPlaying && snapshot.playWhenReady && !snapshot.stopped
