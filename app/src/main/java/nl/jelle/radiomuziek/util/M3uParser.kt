@@ -71,9 +71,10 @@ object M3uParser {
      */
     fun fileNameOf(location: String): String {
         val withoutQuery = location.substringBefore('?')
-        val last = withoutQuery.trimEnd('/').substringAfterLast('/')
+        val last = withoutQuery.replace('\\', '/').trimEnd('/').substringAfterLast('/')
         return try {
-            java.net.URLDecoder.decode(last, "UTF-8").trim()
+            // '+' is literal in URI paths, not a form-encoded space.
+            java.net.URLDecoder.decode(last.replace("+", "%2B"), "UTF-8").trim()
         } catch (_: Exception) {
             last.trim()
         }

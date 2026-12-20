@@ -36,7 +36,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Foreground Service voor het betrouwbaar downloaden van podcastafleveringen naar
  * lokale apparaatopslag (/sdcard/Music/Podcasts of app-opslag) met progressieve notificatie.
  */
-@androidx.media3.common.util.UnstableApi
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class PodcastDownloadService : Service() {
 
     companion object {

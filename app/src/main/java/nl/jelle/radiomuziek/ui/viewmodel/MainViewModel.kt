@@ -96,7 +96,7 @@ import java.time.LocalDate
  * Centrale ViewModel voor de UI die via MediaController communiceert met PlaybackService,
  * de muziekbibliotheek filtert en sorteert, en instellingen beheert.
  */
-@UnstableApi
+@androidx.annotation.OptIn(UnstableApi::class)
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val preferencesRepository = PreferencesRepository.getInstance(application)
@@ -536,15 +536,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
             val entries = M3uParser.parse(text)
             val tracks = _rawTracks.value
-            val byUri = tracks.associateBy { it.contentUri }
-            val byFileName = tracks.associateBy { M3uParser.fileNameOf(it.contentUri).lowercase() }
-            val byTitle = tracks.groupBy { it.title.lowercase() }
-
-            val matched = entries.mapNotNull { entry ->
-                byUri[entry.location]?.id
-                    ?: byFileName[M3uParser.fileNameOf(entry.location).lowercase()]?.id
-                    ?: entry.title?.let { title -> byTitle[title.lowercase()]?.firstOrNull()?.id }
-            }.distinct()
+            val matched = nl.jelle.radiomuziek.util.M3uTrackMatcher.match(entries, tracks)
 
             val id = preferencesRepository.createPlaylist(listName)
             preferencesRepository.addTracksToPlaylist(id, matched)
@@ -820,10 +812,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun togglePlayPause() {
         val controller = mediaController ?: return
-        if (controller.isPlaying) {
+        // Buffering/focus suppression can make isPlaying false while the user still wants playback.
+        if (controller.playWhenReady) {
             controller.pause()
-        } else {
+        } else if (controller.currentMediaItem != null) {
+            if (controller.playbackState == Player.STATE_IDLE || controller.playerError != null) {
+                controller.prepare()
+            }
             controller.play()
+        } else {
+            resumeLastPlayed()
         }
     }
 

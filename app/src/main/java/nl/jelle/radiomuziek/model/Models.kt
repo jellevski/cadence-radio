@@ -127,7 +127,8 @@ data class Track(
     val genre: String? = null,
     val year: Int? = null,
     val albumArtist: String? = null,
-    val dateAddedSec: Long = 0L
+    val dateAddedSec: Long = 0L,
+    val displayName: String? = null
 )
 
 /**

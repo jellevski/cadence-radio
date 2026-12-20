@@ -32,3 +32,9 @@ jobs:
 
       - name: Run debug unit tests
         run: ./gradlew testDebugUnitTest
+
+      - name: Compile Android integration tests
+        run: ./gradlew assembleDebugAndroidTest
+
+      - name: Run Android lint
+        run: ./gradlew lintDebug

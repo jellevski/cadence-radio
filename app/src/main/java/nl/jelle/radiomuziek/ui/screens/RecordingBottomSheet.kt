@@ -67,7 +67,8 @@ import java.util.UUID
  * Bottom Sheet voor het inplannen van opnames voor een Nederlandse radiozender.
  * Biedt keuze tussen EPG-programmaopname en handmatige timer.
  */
-@OptIn(ExperimentalMaterial3Api::class, androidx.media3.common.util.UnstableApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 fun RecordingBottomSheet(
     station: RadioStation,

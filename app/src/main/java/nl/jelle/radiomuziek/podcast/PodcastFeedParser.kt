@@ -261,7 +261,8 @@ object PodcastFeedParser {
 
         for (format in RFC1123_FORMATS) {
             try {
-                val parsed = format.parse(cleaned)
+                // SimpleDateFormat mutates its Calendar and number parser during parse.
+                val parsed = synchronized(format) { format.parse(cleaned) }
                 if (parsed != null) {
                     val formatted = synchronized(DUTCH_DISPLAY_DATE_FORMAT) {
                         DUTCH_DISPLAY_DATE_FORMAT.format(parsed)

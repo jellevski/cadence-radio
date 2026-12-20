@@ -83,17 +83,10 @@ class RecordingReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Main).launch {
             try {
                 val repo = RecordingRepository.getInstance(context)
-                val rule = repo.getAllRules().firstOrNull { it.id == ruleId }
-                if (rule != null) {
-                    if (rule.repeat == RecordingRepeat.ONCE) {
-                        // Markeer als uitgevoerd zodat eenmalige wekkers niet blijven herstarten
-                        repo.saveRule(rule.copy(executed = true))
-                    } else {
-                        // Plan de volgende toekomstige herhaling in via AlarmManager (minstens 1 minuut na het zojuist getriggerde tijdstip)
-                        val nextFrom = maxOf(System.currentTimeMillis(), startEpochMs + 60_000L)
-                        RecordingScheduler.scheduleRule(context, rule, fromEpochMs = nextFrom)
-                    }
-                }
+                // De repository gebruikt de actuele regel en serialiseert ook
+                // herplanning met latere wijzigingen/verwijderingen.
+                val nextFrom = maxOf(System.currentTimeMillis(), startEpochMs + 60_000L)
+                repo.markExecuted(ruleId, nextFromEpochMs = nextFrom)
             } finally {
                 pendingResult.finish()
             }
@@ -130,10 +123,7 @@ class RecordingReceiver : BroadcastReceiver() {
             CoroutineScope(Dispatchers.Main).launch {
                 try {
                     val repo = RecordingRepository.getInstance(context)
-                    val rule = repo.getAllRules().firstOrNull { it.id == ruleId }
-                    if (rule != null && rule.repeat == RecordingRepeat.ONCE) {
-                        repo.saveRule(rule.copy(executed = true))
-                    }
+                    repo.markExecuted(ruleId)
                 } finally {
                     pendingResult.finish()
                 }

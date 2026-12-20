@@ -8,6 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.media.utils.MediaConstants
 import androidx.media3.cast.CastPlayer
@@ -44,6 +45,7 @@ import nl.jelle.radiomuziek.R
 import nl.jelle.radiomuziek.audio.AudioEffectsManager
 import nl.jelle.radiomuziek.cast.CastAvailability
 import nl.jelle.radiomuziek.data.MusicRepository
+import nl.jelle.radiomuziek.data.PlaybackDataSourceFactory
 import nl.jelle.radiomuziek.data.PreferencesRepository
 import nl.jelle.radiomuziek.data.RadioCatalog
 import nl.jelle.radiomuziek.data.StreamVariantSelector
@@ -62,7 +64,7 @@ import nl.jelle.radiomuziek.ytmusic.YtInnerTubeClient
  * audio-focus beheert, meldingen toont, radio stream retries afhandelt en
  * persistentie van het laatst gespeelde item verzorgt.
  */
-@UnstableApi
+@androidx.annotation.OptIn(UnstableApi::class)
 class PlaybackService : MediaLibraryService() {
 
     companion object {
@@ -123,8 +125,7 @@ class PlaybackService : MediaLibraryService() {
     private var positionSaveJob: Job? = null
     private var radioRetryJob: Job? = null
     private var sleepTimerJob: Job? = null
-    private var radioRetryCount = 0
-    private val failedStreamUrls = mutableSetOf<String>()
+    private val radioRecovery = RadioRecoveryPolicy(clockMs = SystemClock::elapsedRealtime)
 
     override fun onCreate() {
         super.onCreate()
@@ -154,7 +155,9 @@ class PlaybackService : MediaLibraryService() {
 
         player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(
-                DefaultMediaSourceFactory(YtDataSources.factory(this))
+                DefaultMediaSourceFactory(
+                    PlaybackDataSourceFactory(this) { YtDataSources.factory(this) }
+                )
             )
             .setLoadControl(loadControl)
             .setAudioAttributes(audioAttributes, /* handleAudioFocus = */ true)
@@ -162,7 +165,7 @@ class PlaybackService : MediaLibraryService() {
             .setHandleAudioBecomingNoisy(true)
             .build()
 
-        player.addListener(PlayerEventListener())
+        player.addListener(PlayerEventListener(player))
 
         // Initialiseer AudioEffectsManager voor Equalizer, BassBoost, Virtualizer en LoudnessEnhancer
         audioEffectsManager = AudioEffectsManager(this)
@@ -183,26 +186,35 @@ class PlaybackService : MediaLibraryService() {
         // Reageer op veranderingen in bitrate-voorkeur en pas track selector / actieve stream aan
         serviceScope.launch {
             preferencesRepository.bitratePreferenceFlow.collect { preference ->
+                val previousPreference = currentBitratePreference
                 currentBitratePreference = preference
                 val activePlayer = getActivePlayer()
                 applyBitrateParameters(activePlayer, preference)
 
-                // Indien er momenteel een radiozender speelt en een andere streamvariant beter past,
-                // schakel naadloos over naar die variant
-                val currentMediaItem = activePlayer.currentMediaItem
-                val currentMediaId = currentMediaItem?.mediaId
-                if (activePlayer.isPlaying && currentMediaId != null &&
-                    PlaybackStateManager.currentMediaType.value == MediaType.RADIO
-                ) {
-                    val station = RadioCatalog.findById(currentMediaId)
-                    if (station != null) {
-                        val targetVariant = StreamVariantSelector.selectStreamVariant(station, preference)
-                        val currentUri = currentMediaItem.localConfiguration?.uri?.toString()
-                        if (targetVariant.url != currentUri) {
-                            playRadioInternal(station)
-                        }
-                    }
-                }
+                val currentMediaItem = activePlayer.currentMediaItem ?: return@collect
+                if (PlaybackStateManager.currentMediaType.value != MediaType.RADIO) return@collect
+                val station = resolveRadioStation(currentMediaItem) ?: return@collect
+                val targetVariant = StreamVariantSelector.selectStreamVariant(station, preference)
+                val change = RadioBitratePreferenceChange.plan(
+                    previous = previousPreference,
+                    preference = preference,
+                    currentUrl = currentMediaItem.localConfiguration?.uri?.toString(),
+                    targetUrl = targetVariant.url,
+                    playWhenReady = activePlayer.playWhenReady,
+                    stopped = activePlayer.playbackState == Player.STATE_IDLE && activePlayer.playerError == null,
+                    recovering = radioRecovery.hasPendingRetry || activePlayer.playerError != null
+                ) ?: return@collect
+
+                // Revoke the old URL's retry even when the new preference selects this same URL.
+                cancelRadioRecovery()
+                PlaybackStateManager.clearRadioError()
+                if (!change.reload) return@collect
+
+                // Preserve metadata and pause/stop intent; playRadioInternal always starts playback.
+                if (!change.playWhenReady) activePlayer.pause()
+                activePlayer.setMediaItem(currentMediaItem.buildUpon().setUri(Uri.parse(targetVariant.url)).build())
+                if (change.prepare) activePlayer.prepare()
+                if (change.playWhenReady) activePlayer.play()
             }
         }
 
@@ -224,14 +236,15 @@ class PlaybackService : MediaLibraryService() {
                 if (castContext != null) {
                     val cp = CastPlayer(castContext)
                     cp.setAudioAttributes(audioAttributes, false)
-                    cp.addListener(PlayerEventListener())
+                    cp.addListener(PlayerEventListener(cp))
                     cp.setSessionAvailabilityListener(object : SessionAvailabilityListener {
                         override fun onCastSessionAvailable() {
                             val active = mediaSession?.player ?: player
                             val currentItem = active.currentMediaItem
                             val currentPos = active.currentPosition
-                            val wasPlaying = active.isPlaying
+                            val wasPlaying = active.playWhenReady
 
+                            cancelRadioRecovery()
                             active.stop()
                             audioEffectsManager.setCastActive(true)
                             mediaSession?.setPlayer(cp)
@@ -239,9 +252,7 @@ class PlaybackService : MediaLibraryService() {
                             if (currentItem != null) {
                                 cp.setMediaItem(currentItem, currentPos)
                                 cp.prepare()
-                                if (wasPlaying) {
-                                    cp.play()
-                                }
+                                if (wasPlaying) cp.play() else cp.pause()
                             }
                             val deviceName = castContext.sessionManager.currentCastSession?.castDevice?.friendlyName
                             PlaybackStateManager.setCastDeviceName(deviceName)
@@ -251,8 +262,9 @@ class PlaybackService : MediaLibraryService() {
                             val active = mediaSession?.player ?: cp
                             val currentItem = active.currentMediaItem
                             val currentPos = active.currentPosition
-                            val wasPlaying = active.isPlaying
+                            val wasPlaying = active.playWhenReady
 
+                            cancelRadioRecovery()
                             cp.stop()
                             mediaSession?.setPlayer(player)
                             audioEffectsManager.setCastActive(false)
@@ -262,9 +274,7 @@ class PlaybackService : MediaLibraryService() {
                             if (currentItem != null) {
                                 player.setMediaItem(currentItem, currentPos)
                                 player.prepare()
-                                if (wasPlaying) {
-                                    player.play()
-                                }
+                                if (wasPlaying) player.play() else player.pause()
                             }
                             PlaybackStateManager.setCastDeviceName(null)
                         }
@@ -341,10 +351,14 @@ class PlaybackService : MediaLibraryService() {
     fun togglePlayPause() {
         serviceScope.launch {
             val activePlayer = getActivePlayer()
-            if (activePlayer.isPlaying) {
+            if (activePlayer.playWhenReady) {
+                cancelRadioRecovery()
                 activePlayer.pause()
             } else {
                 if (activePlayer.currentMediaItem != null) {
+                    if (activePlayer.playbackState == Player.STATE_IDLE || activePlayer.playerError != null) {
+                        activePlayer.prepare()
+                    }
                     activePlayer.play()
                 } else {
                     resumeLastPlayedItem()
@@ -410,8 +424,10 @@ class PlaybackService : MediaLibraryService() {
     }
 
     fun stopPlaybackService() {
+        cancelRadioRecovery()
         serviceScope.launch {
             val activePlayer = getActivePlayer()
+            activePlayer.pause() // stop() alone can retain playWhenReady=true.
             activePlayer.stop()
             if (currentRadioStation != null) {
                 nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
@@ -529,12 +545,10 @@ class PlaybackService : MediaLibraryService() {
     private fun playRadioInternal(station: nl.jelle.radiomuziek.model.RadioStation) {
         if (currentRadioStation != null && currentRadioStation?.id != station.id) {
             nl.jelle.radiomuziek.recording.WishlistManager.onStationChanged(this, station)
-            failedStreamUrls.clear()
         }
         currentRadioStation = station
 
-        radioRetryJob?.cancel()
-        radioRetryCount = 0
+        cancelRadioRecovery()
         PlaybackStateManager.clearRadioError()
         PlaybackStateManager.setCurrentMediaType(MediaType.RADIO)
 
@@ -572,79 +586,79 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    private fun switchToFallbackVariant(
-        station: nl.jelle.radiomuziek.model.RadioStation,
-        activePlayer: Player
-    ): Boolean {
-        val failedUrl = activePlayer.currentMediaItem?.localConfiguration?.uri?.toString()
-        if (!failedUrl.isNullOrBlank()) {
-            failedStreamUrls += failedUrl
-        }
-
-        val fallback = StreamVariantSelector.getFallbackVariant(station, failedStreamUrls)
-            ?: return false
-        val metadata = MediaMetadata.Builder()
-            .setTitle(station.name)
-            .apply {
-                if (currentShowArtwork && station.description.isNotBlank()) {
-                    setArtist(station.description)
-                }
-            }
-            .build()
-        val mediaItem = MediaItem.Builder()
-            .setMediaId(station.id)
-            .setUri(Uri.parse(fallback.url))
-            .setMediaMetadata(metadata)
-            .build()
-
-        activePlayer.setMediaItem(mediaItem)
-        activePlayer.prepare()
-        activePlayer.play()
-        return true
+    private fun resolveRadioStation(item: MediaItem?): nl.jelle.radiomuziek.model.RadioStation? {
+        if (item == null) return null
+        val id = item.mediaId.removePrefix(AutoMediaTreeProvider.PREFIX_STATION)
+        return RadioCatalog.findById(id)
+            ?: item.localConfiguration?.uri?.toString()?.let(RadioCatalog::findByUrl)
     }
 
-    private fun handleRadioStreamError(error: PlaybackException) {
-        val activePlayer = mediaSession?.player ?: player
-        val isRadio = PlaybackStateManager.currentMediaType.value == MediaType.RADIO ||
-                (activePlayer.currentMediaItem?.mediaId?.let { RadioCatalog.findById(it) != null } == true)
+    private fun radioSnapshot(source: Player): RadioRecoveryPolicy.Snapshot {
+        val item = source.currentMediaItem
+        return RadioRecoveryPolicy.Snapshot(
+            owner = source,
+            item = item,
+            stationId = resolveRadioStation(item)?.id,
+            url = item?.localConfiguration?.uri?.toString().orEmpty(),
+            playWhenReady = source.playWhenReady,
+            isPlaying = source.isPlaying,
+            stopped = source.playbackState == Player.STATE_IDLE && source.playerError == null
+        )
+    }
 
-        if (!isRadio) {
-            return
-        }
+    private fun cancelRadioRecovery() {
+        radioRecovery.cancelPending()
+        radioRetryJob?.cancel()
+        radioRetryJob = null
+    }
 
-        val station = currentRadioStation
-            ?: activePlayer.currentMediaItem?.mediaId?.let(RadioCatalog::findById)
-        if (station != null && switchToFallbackVariant(station, activePlayer)) {
-            radioRetryCount++
-            PlaybackStateManager.setRadioError(
-                getString(R.string.radio_retry_status, radioRetryCount, 5),
-                radioRetryCount
-            )
-            return
-        }
-
-        if (radioRetryCount < 5) {
-            radioRetryCount++
-            val backoffDelayMs = 1000L * (1 shl (radioRetryCount - 1)) // 1s, 2s, 4s, 8s, 16s
-            PlaybackStateManager.setRadioError(
-                getString(R.string.radio_retry_status, radioRetryCount, 5),
-                radioRetryCount
-            )
-
+    private fun syncRadioRecovery(source: Player) {
+        if (source !== getActivePlayer()) return
+        if (radioRecovery.observe(radioSnapshot(source))) {
             radioRetryJob?.cancel()
-            radioRetryJob = serviceScope.launch {
-                delay(backoffDelayMs)
-                if (isActive) {
-                    val p = mediaSession?.player ?: player
-                    p.prepare()
-                    p.play()
-                }
+            radioRetryJob = null
+        }
+        if (radioRecovery.shouldClearVisibleError(radioSnapshot(source))) {
+            // Do not keep a stale retry banner visible while the stream is playing.
+            // The finite retry budget remains intact inside RadioRecoveryPolicy.
+            PlaybackStateManager.clearRadioError()
+        }
+    }
+
+    /** Terminal errors and clean radio EOF share one budget; Media3 owns in-load/HLS retries. */
+    private fun handleRadioStreamEnd(source: Player) {
+        if (source !== getActivePlayer()) return
+        val station = resolveRadioStation(source.currentMediaItem) ?: return
+        val snapshot = radioSnapshot(source)
+        if (!snapshot.playWhenReady) return
+        val retry = radioRecovery.onFailure(
+            snapshot,
+            StreamVariantSelector.getAvailableVariants(station).map { it.url }
+        )
+        if (retry == null) {
+            if (!radioRecovery.hasPendingRetry && radioRecovery.attempts >= radioRecovery.maxAttempts) {
+                PlaybackStateManager.setRadioError(getString(R.string.radio_error_failed), radioRecovery.maxAttempts)
             }
-        } else {
-            PlaybackStateManager.setRadioError(
-                getString(R.string.radio_error_failed),
-                5
-            )
+            return
+        }
+        PlaybackStateManager.setRadioError(
+            getString(R.string.radio_retry_status, retry.attempt, radioRecovery.maxAttempts), retry.attempt
+        )
+        val failedItem = source.currentMediaItem ?: return
+        radioRetryJob?.cancel()
+        radioRetryJob = serviceScope.launch {
+            delay(retry.delayMs)
+            // Never fetch a different active player/item after the delay (radio A -> podcast B).
+            if (!isActive || source !== getActivePlayer() || !radioRecovery.claim(retry, radioSnapshot(source))) {
+                return@launch
+            }
+            val replacement = failedItem.buildUpon().setUri(Uri.parse(retry.url)).build()
+            if (!radioRecovery.adoptRetryItem(retry, replacement)) return@launch
+            radioRetryJob = null
+            // Replacing also reopens clean EOF at the live edge instead of preparing an ended item.
+            source.setMediaItem(replacement)
+            source.prepare()
+            source.play()
         }
     }
 
@@ -777,34 +791,37 @@ class PlaybackService : MediaLibraryService() {
         super.onDestroy()
     }
 
-    private inner class PlayerEventListener : Player.Listener {
+    private inner class PlayerEventListener(private val source: Player) : Player.Listener {
         override fun onAudioSessionIdChanged(audioSessionId: Int) {
+            if (source !== player || source !== getActivePlayer()) return
             val target = if (audioSessionId == C.AUDIO_SESSION_ID_UNSET) 0 else audioSessionId
             audioEffectsManager.attachAudioSession(target)
         }
 
         override fun onPlaybackStateChanged(playbackState: Int) {
+            if (source !== getActivePlayer()) return
+            syncRadioRecovery(source)
             when (playbackState) {
                 Player.STATE_BUFFERING -> {
                     PlaybackStateManager.setIsBuffering(true)
                 }
                 Player.STATE_READY -> {
                     PlaybackStateManager.setIsBuffering(false)
-                    radioRetryCount = 0
-                    failedStreamUrls.clear()
-                    PlaybackStateManager.clearRadioError()
-                    val target = if (player.audioSessionId == C.AUDIO_SESSION_ID_UNSET) 0 else player.audioSessionId
-                    audioEffectsManager.attachAudioSession(target)
+                    if (source === player) {
+                        val target = if (player.audioSessionId == C.AUDIO_SESSION_ID_UNSET) 0 else player.audioSessionId
+                        audioEffectsManager.attachAudioSession(target)
+                    }
                 }
                 Player.STATE_ENDED -> {
                     PlaybackStateManager.setIsBuffering(false)
-                    if (currentRadioStation != null) {
+                    handleRadioStreamEnd(source)
+                    if (currentRadioStation != null && radioRecovery.shouldNotifyWishlistOnTerminalState()) {
                         nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
                     }
                 }
                 Player.STATE_IDLE -> {
                     PlaybackStateManager.setIsBuffering(false)
-                    if (currentRadioStation != null) {
+                    if (currentRadioStation != null && radioRecovery.shouldNotifyWishlistOnTerminalState()) {
                         nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
                     }
                 }
@@ -812,12 +829,18 @@ class PlaybackService : MediaLibraryService() {
             nl.jelle.radiomuziek.widget.MediaWidgetManager.updateAllWidgets(this@PlaybackService)
         }
 
+        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            syncRadioRecovery(source)
+        }
+
         override fun onIsPlayingChanged(isPlaying: Boolean) {
+            if (source !== getActivePlayer()) return
+            syncRadioRecovery(source)
             if (isPlaying) {
                 startPositionTicker()
             } else {
                 stopPositionTicker()
-                if (currentRadioStation != null) {
+                if (currentRadioStation != null && radioRecovery.shouldNotifyWishlistOnTerminalState()) {
                     nl.jelle.radiomuziek.recording.WishlistManager.onRadioPlaybackPausedOrStopped(this@PlaybackService)
                 }
             }
@@ -825,6 +848,7 @@ class PlaybackService : MediaLibraryService() {
         }
 
         override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
+            if (source !== getActivePlayer()) return
             val station = currentRadioStation
             if (station != null) {
                 val title = mediaMetadata.title?.toString()
@@ -839,6 +863,8 @@ class PlaybackService : MediaLibraryService() {
         }
 
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+            if (source !== getActivePlayer()) return
+            syncRadioRecovery(source)
             if (mediaItem == null) return
             nl.jelle.radiomuziek.widget.MediaWidgetManager.updateAllWidgets(this@PlaybackService)
 
@@ -913,8 +939,9 @@ class PlaybackService : MediaLibraryService() {
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            if (source !== getActivePlayer()) return
             PlaybackStateManager.setIsBuffering(false)
-            handleRadioStreamError(error)
+            handleRadioStreamEnd(source)
         }
     }
 

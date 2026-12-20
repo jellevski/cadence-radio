@@ -9,7 +9,7 @@ import android.content.Intent
 /**
  * Basisklasse voor de vier home-screen widgets van Radio en Muziek.
  */
-@androidx.media3.common.util.UnstableApi
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 abstract class BaseMediaWidgetProvider(
     val variant: WidgetVariant
 ) : AppWidgetProvider() {

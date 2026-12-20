@@ -12,8 +12,8 @@ android {
         applicationId = "nl.jelle.radiomuziek"
         minSdk = 26
         targetSdk = 36
-        versionCode = 76
-        versionName = "7.4.0"
+        versionCode = 77
+        versionName = "7.4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -103,6 +103,10 @@ dependencies {
 
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    // Real Android integration checks; JVM-only tests cannot verify ICY/player contracts.
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 
     testImplementation("junit:junit:4.13.2")
     // Echte org.json-implementatie voor JVM-unittests: de android.jar-stub gooit

@@ -35,7 +35,8 @@ class MusicRepository(private val context: Context) {
             MediaStore.Audio.Media.DURATION,
             MediaStore.Audio.Media.ALBUM_ID,
             MediaStore.Audio.Media.YEAR,
-            MediaStore.Audio.Media.DATE_ADDED
+            MediaStore.Audio.Media.DATE_ADDED,
+            MediaStore.Audio.Media.DISPLAY_NAME
         ).apply {
             // ALBUM_ARTIST bestaat als kolomconstante pas sinds API 30; op oudere
             // Android-versies valt de MediaStore-provider terug op gewone ARTIST.
@@ -62,6 +63,7 @@ class MusicRepository(private val context: Context) {
                 val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
                 val yearColumn = cursor.getColumnIndex(MediaStore.Audio.Media.YEAR)
                 val dateAddedColumn = cursor.getColumnIndex(MediaStore.Audio.Media.DATE_ADDED)
+                val displayNameColumn = cursor.getColumnIndex(MediaStore.Audio.Media.DISPLAY_NAME)
                 val genreColumn = if (isApi30Plus) cursor.getColumnIndex(MediaStore.Audio.Media.GENRE) else -1
 
                 while (cursor.moveToNext()) {
@@ -114,7 +116,8 @@ class MusicRepository(private val context: Context) {
                                 genre = genre,
                                 year = year,
                                 albumArtist = artist.trim(),
-                                dateAddedSec = dateAddedSec
+                                dateAddedSec = dateAddedSec,
+                                displayName = if (displayNameColumn >= 0) cursor.getString(displayNameColumn) else null
                             )
                         )
                     }
