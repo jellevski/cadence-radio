@@ -56,6 +56,18 @@ class M3uTrackMatcherTest {
         assertEquals(listOf(43L, 42L), M3uTrackMatcher.match(M3uParser.parse(exported), tracks))
     }
 
+    @Test fun ambiguousArtistTitleDoesNotFallBackToAnUnrelatedBareTitle() {
+        val tracks = listOf(
+            track(42, file = "Live.mp3"),
+            track(43, file = "Live.mp3"),
+            track(44, "Queen - Live", "Other", "Live.mp3")
+        )
+        for (location in listOf("Music/Live.mp3", "Missing.mp3")) {
+            assertEquals(location, emptyList<Long>(),
+                M3uTrackMatcher.match(listOf(M3uEntry(location, "Queen - Live")), tracks))
+        }
+    }
+
     @Test fun emptyLibraryAndUnmatchedEntriesStayEmpty() {
         assertEquals(emptyList<Long>(), M3uTrackMatcher.match(listOf(M3uEntry("a.mp3")), emptyList()))
         assertEquals(emptyList<Long>(), M3uTrackMatcher.match(listOf(M3uEntry("missing.mp3")), listOf(track())))
