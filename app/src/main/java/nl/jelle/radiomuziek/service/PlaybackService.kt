@@ -45,6 +45,7 @@ import nl.jelle.radiomuziek.R
 import nl.jelle.radiomuziek.audio.AudioEffectsManager
 import nl.jelle.radiomuziek.cast.CastAvailability
 import nl.jelle.radiomuziek.data.MusicRepository
+import nl.jelle.radiomuziek.data.PlaybackDataSourceFactory
 import nl.jelle.radiomuziek.data.PreferencesRepository
 import nl.jelle.radiomuziek.data.RadioCatalog
 import nl.jelle.radiomuziek.data.StreamVariantSelector
@@ -154,7 +155,9 @@ class PlaybackService : MediaLibraryService() {
 
         player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(
-                DefaultMediaSourceFactory(YtDataSources.factory(this))
+                DefaultMediaSourceFactory(
+                    PlaybackDataSourceFactory(this) { YtDataSources.factory(this) }
+                )
             )
             .setLoadControl(loadControl)
             .setAudioAttributes(audioAttributes, /* handleAudioFocus = */ true)

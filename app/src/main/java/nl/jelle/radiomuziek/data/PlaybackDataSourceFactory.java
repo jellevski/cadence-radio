@@ -26,6 +26,7 @@ import java.util.function.Supplier;
  * This is a DataSource delegate, not a BaseDataSource: response headers (including ICY),
  * redirected URIs and transfer events stay owned by the selected upstream source.
  */
+@androidx.media3.common.util.UnstableApi
 public final class PlaybackDataSourceFactory implements DataSource.Factory {
     private final DataSource.Factory normalFactory;
     private final Supplier<DataSource.Factory> customFactoryProvider;

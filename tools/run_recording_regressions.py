@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--case")
 parser.add_argument("--label", default="verification")
-parser.add_argument("--evidence-dir", type=Path, default=ROOT.parent / "evidence/recording")
+parser.add_argument("--evidence-dir", type=Path, default=ROOT / "build/recording-regressions")
 args = parser.parse_args()
 work = args.evidence_dir / args.label
 work.mkdir(parents=True, exist_ok=True)
@@ -30,11 +30,8 @@ compiler_cp = ":".join([
     dep("org.jetbrains.kotlin", "kotlin-script-runtime", "2.2.0"),
     dep("org.jetbrains.kotlin", "kotlin-reflect", "1.6.10"), coroutines, annotations,
     dep("org.jetbrains.intellij.deps", "trove4j", "1.0.20181211")])
-lib = ROOT.parent / "evidence/m3u/lib"
-junit = lib / "junit-4.13.2.jar"
-hamcrest = lib / "hamcrest-core-1.3.jar"
-if not junit.exists() or not hamcrest.exists():
-    raise SystemExit(f"Missing JUnit jars in {lib}")
+junit = Path(dep("junit", "junit", "4.13.2"))
+hamcrest = Path(dep("org.hamcrest", "hamcrest-core", "1.3"))
 cp = ":".join([stdlib, coroutines, annotations, str(junit), str(hamcrest)])
 production = ROOT / "app/src/main/java/nl/jelle/radiomuziek/recording"
 sources = [production / name for name in ("RecordingService.kt", "RecordingModels.kt", "RecordingUtils.kt")]
