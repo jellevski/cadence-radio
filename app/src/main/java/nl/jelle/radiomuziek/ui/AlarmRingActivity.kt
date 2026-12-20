@@ -82,7 +82,7 @@ import java.util.Locale
  * Schakelt het scherm in, toont boven het vergrendelscherm,
  * laat de gekozen radiozender horen en biedt directe knoppen voor Snooze, Stoppen en Luisteren.
  */
-@androidx.media3.common.util.UnstableApi
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class AlarmRingActivity : ComponentActivity() {
 
     companion object {

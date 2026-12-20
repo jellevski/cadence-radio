@@ -28,7 +28,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,7 +69,9 @@ fun AlbumArtImage(
     // LRU-bitmapcache. Zonder cache haalt elke recompositie of schermwissel dezelfde
     // afbeelding opnieuw op, wat bij lange lijsten zichtbaar hapert.
     val cachedBitmap = albumArtUri?.let { YtThumbnailCache.get(it) }
-    val bitmapState = produceState<Bitmap?>(initialValue = cachedBitmap, key1 = albumArtUri) {
+    // A changed URI owns fresh state; a slow old request must not leave the old cover visible.
+    val bitmapState = remember(albumArtUri) { mutableStateOf(cachedBitmap) }
+    LaunchedEffect(albumArtUri) {
         val loadedBitmap = if (albumArtUri.isNullOrEmpty()) {
             null
         } else if (albumArtUri.startsWith("http://") || albumArtUri.startsWith("https://")) {
@@ -84,7 +88,7 @@ fun AlbumArtImage(
                 }
             }
         }
-        value = loadedBitmap
+        bitmapState.value = loadedBitmap
     }
 
     val bitmap = bitmapState.value
