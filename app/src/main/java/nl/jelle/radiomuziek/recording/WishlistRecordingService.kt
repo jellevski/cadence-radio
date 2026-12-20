@@ -44,7 +44,7 @@ import java.util.UUID
  * BELANGRIJK: startForeground() wordt als ALLEREERSTE uitgevoerd in onStartCommand
  * om ForegroundServiceDidNotStartInTimeException onder Android 14/15 te voorkomen.
  */
-@androidx.media3.common.util.UnstableApi
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class WishlistRecordingService : Service() {
 
     companion object {

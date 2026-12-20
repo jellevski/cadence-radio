@@ -96,7 +96,7 @@ import java.time.LocalDate
  * Centrale ViewModel voor de UI die via MediaController communiceert met PlaybackService,
  * de muziekbibliotheek filtert en sorteert, en instellingen beheert.
  */
-@UnstableApi
+@androidx.annotation.OptIn(UnstableApi::class)
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val preferencesRepository = PreferencesRepository.getInstance(application)

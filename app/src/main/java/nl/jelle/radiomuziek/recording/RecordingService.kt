@@ -36,7 +36,7 @@ import java.net.URL
  * slaat het resultaat op in MediaStore.Audio (Music/Opnames) of de app-fallbackmap,
  * en registreert het bestand als laatste opname.
  */
-@androidx.media3.common.util.UnstableApi
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class RecordingService : Service() {
 
     companion object {

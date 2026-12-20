@@ -62,7 +62,7 @@ import nl.jelle.radiomuziek.ytmusic.YtInnerTubeClient
  * audio-focus beheert, meldingen toont, radio stream retries afhandelt en
  * persistentie van het laatst gespeelde item verzorgt.
  */
-@UnstableApi
+@androidx.annotation.OptIn(UnstableApi::class)
 class PlaybackService : MediaLibraryService() {
 
     companion object {

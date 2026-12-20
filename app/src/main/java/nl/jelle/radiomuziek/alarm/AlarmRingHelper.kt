@@ -20,7 +20,7 @@ import nl.jelle.radiomuziek.ui.AlarmRingActivity
  * Coördineert de wekcyclus: toont het volscherm-wekscherm (AlarmRingActivity),
  * stuurt de heads-up notificatie met hoge prioriteit en initieert de radiozender via PlaybackService.
  */
-@androidx.media3.common.util.UnstableApi
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 object AlarmRingHelper {
 
     private const val TAG = "AlarmRingHelper"

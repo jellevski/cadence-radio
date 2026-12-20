@@ -68,7 +68,7 @@ fun AlbumArtImage(
     // afbeelding opnieuw op, wat bij lange lijsten zichtbaar hapert.
     val cachedBitmap = albumArtUri?.let { YtThumbnailCache.get(it) }
     val bitmapState = produceState<Bitmap?>(initialValue = cachedBitmap, key1 = albumArtUri) {
-        value = if (albumArtUri.isNullOrEmpty()) {
+        val loadedBitmap = if (albumArtUri.isNullOrEmpty()) {
             null
         } else if (albumArtUri.startsWith("http://") || albumArtUri.startsWith("https://")) {
             YtThumbnailCache.loadThumbnail(albumArtUri, 320) ?: cachedBitmap
@@ -84,6 +84,7 @@ fun AlbumArtImage(
                 }
             }
         }
+        value = loadedBitmap
     }
 
     val bitmap = bitmapState.value

@@ -120,7 +120,7 @@ enum class NavigationItem(
  * Hoofdactiviteit die de Material 3 Jetpack Compose UI configureert met
  * vier navigatiebestemmingen en het beheer van runtime-permissies.
  */
-@UnstableApi
+@androidx.annotation.OptIn(UnstableApi::class)
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
