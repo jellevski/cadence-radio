@@ -130,6 +130,42 @@ suspend fun scanSafety(root:File) {
  check(db.getAll().isEmpty()){"complete empty discovery must prune last missing record"}
  println("PASS complete discovery prunes missing files including empty inventory")
 }
+suspend fun scanPaths(root:File) {
+ val c=context(root); val repo=RecordingRepository(c); val db=RecordingDatabaseHelper.getInstance(c)
+ android.os.Environment.root=File(root,"public").also{it.mkdirs()}
+ android.os.Environment.state=android.os.Environment.MEDIA_MOUNTED
+ c.contentResolver.queryImpl={android.database.MapCursor(emptyList())}
+ val failures=mutableListOf<String>()
+ for(sdk in listOf(28,33)) {
+   android.os.Build.VERSION.SDK_INT=sdk
+   val paths=linkedMapOf(
+     "relative" to "Music/Opnames/deleted.mp3",
+     "internal" to File(c.filesDir,"Opnames/deleted.mp3").absolutePath,
+     "cache" to File(c.cacheDir,"scratch/deleted.mp3").absolutePath)
+   for((kind,path) in paths) {
+     db.getAll().forEach{db.deleteById(it.id)}
+     check(android.os.Environment.getExternalStorageState(File(path))==android.os.Environment.MEDIA_UNKNOWN){"fixture must classify $kind as non-volume"}
+     db.insertOrUpdate(recorded("gone-$kind",path).copy(customTitle="Kept until complete",uriString=if(kind=="relative") "content://media/external/audio/media/90" else android.net.Uri.fromFile(File(path)).toString()))
+     val visible=repo.loadRecordedFiles()
+     val status=repo.discoveryStatus.value
+     if(!status.complete || visible.isNotEmpty() || db.getAll().isNotEmpty()) failures.add("SDK=$sdk $kind empty discovery: complete=${status.complete} issues=${status.issues} remaining=${db.getAll().map{it.id}}")
+     else println("PASS SDK=$sdk $kind complete empty discovery prunes last record")
+   }
+   // A detached secondary volume must not poison primary availability, but
+   // must still retain its records. Relative paths also retain via named URI.
+   for(kind in if(sdk>=29) listOf("absolute-external","relative-named-volume") else listOf("absolute-external")) {
+     db.getAll().forEach{db.deleteById(it.id)}
+     val mount=File(root,"detached-card")
+     android.os.Environment.registerExternalRoot(mount,"unmounted")
+     val path=if(kind=="absolute-external") File(mount,"Opnames/gone.mp3").absolutePath else "Music/Opnames/gone.mp3"
+     db.insertOrUpdate(recorded("offline",path).copy(customTitle="Offline title",uriString=if(kind=="absolute-external") android.net.Uri.fromFile(File(path)).toString() else "content://media/detached-card/audio/media/91"))
+     repo.loadRecordedFiles()
+     check(!repo.discoveryStatus.value.complete && db.getById("offline")?.customTitle=="Offline title"){"SDK=$sdk $kind must retain offline metadata"}
+     println("PASS SDK=$sdk $kind incomplete discovery retains custom title")
+   }
+ }
+ check(failures.isEmpty()){failures.joinToString("\n")}
+}
 suspend fun parserStress(root:File) {
  val dates=listOf(
    "Tue, 31 Jan 2017 00:00:00 +0100" to 1485817200000L,
@@ -247,7 +283,7 @@ suspend fun feedParallel(root:File)=coroutineScope {
 }
 fun main(args:Array<String>)=runBlocking {
  val root=File(args[1]).also{it.mkdirs()}
- val tests=linkedMapOf<String,suspend(File)->Unit>("podcast-atomic" to ::podcastAtomic,"podcast-delete" to ::podcastDelete,"rules" to ::ruleAtomic,"wishlist" to ::wishlistAtomic,"scheduler" to ::schedulerOrder,"scan" to ::scanSafety,"parser" to ::parserStress,"feeds" to ::feedLimits,"feed-parallel" to ::feedParallel)
+ val tests=linkedMapOf<String,suspend(File)->Unit>("podcast-atomic" to ::podcastAtomic,"podcast-delete" to ::podcastDelete,"rules" to ::ruleAtomic,"wishlist" to ::wishlistAtomic,"scheduler" to ::schedulerOrder,"receiver" to ::receiverRaces,"scan" to ::scanSafety,"scan-paths" to ::scanPaths,"parser" to ::parserStress,"feeds" to ::feedLimits,"feed-parallel" to ::feedParallel)
  val selected=if(args[0]=="all") tests else tests.filterKeys{it==args[0]}
  check(selected.isNotEmpty())
  var failures=0

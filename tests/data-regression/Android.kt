@@ -2,16 +2,20 @@ package android.content
 import java.io.File
 import android.net.Uri
 import android.database.Cursor
-class Context(val cacheDir: File) {
+class Context(val root: File) {
+ init { android.os.Environment.registerExternalRoot(File(root,"external")) }
  val applicationContext get() = this
  val packageName="regression"
- val filesDir = File(cacheDir, "files").also { it.mkdirs() }
+ val cacheDir = File(root,"cache").also { it.mkdirs() }
+ val filesDir = File(root,"files").also { it.mkdirs() }
+ fun startForegroundService(intent:Intent) {}
+ fun startService(intent:Intent) {}
  val contentResolver = ContentResolver()
  val testStore = androidx.datastore.preferences.core.TestStore()
  var externalAvailable = true
  var permissionGranted = true
  fun checkSelfPermission(permission:String)=if(permissionGranted) 0 else -1
- fun getExternalFilesDir(type: String): File? = if(externalAvailable) File(cacheDir,"external/$type").also{it.mkdirs()} else null
+ fun getExternalFilesDir(type: String): File? = if(externalAvailable) File(root,"external/$type").also{it.mkdirs()} else null
 }
 class ContentResolver {
  var queryImpl: () -> Cursor? = { android.database.MapCursor(emptyList()) }

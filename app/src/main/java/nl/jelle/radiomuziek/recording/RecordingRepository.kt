@@ -79,6 +79,8 @@ class RecordingRepository(private val context: Context) {
 
     private suspend fun mutateRules(
         ruleId: String,
+        fromEpochMs: Long? = null,
+        rescheduleRecurring: Boolean = true,
         transform: (List<RecordingRule>) -> List<RecordingRule>
     ) = rulesMutationMutex.withLock {
         val committed = context.dataStore.edit { preferences ->
@@ -87,8 +89,9 @@ class RecordingRepository(private val context: Context) {
         }
         val rule = RecordingRuleSerializer.deserializeList(committed[KEY_RECORDING_RULES])
             .firstOrNull { it.id == ruleId }
+        if (!rescheduleRecurring && rule?.repeat != RecordingRepeat.ONCE) return@withLock
         if (rule != null && rule.enabled) {
-            RecordingScheduler.scheduleRule(context, rule)
+            RecordingScheduler.scheduleRule(context, rule, fromEpochMs ?: System.currentTimeMillis())
         } else {
             RecordingScheduler.cancelRule(context, ruleId)
         }
@@ -105,6 +108,21 @@ class RecordingRepository(private val context: Context) {
 
     suspend fun deleteRule(ruleId: String) = mutateRules(ruleId) { current ->
         current.filterNot { it.id == ruleId }
+    }
+
+    /**
+     * Complete only the currently stored one-off rule, never a receiver snapshot.
+     * A trigger supplies the next recurring start bound; stop actions do not
+     * reschedule recurring rules. Commit and scheduling share the mutation lock.
+     */
+    suspend fun markExecuted(ruleId: String, nextFromEpochMs: Long? = null) = mutateRules(
+        ruleId,
+        fromEpochMs = nextFromEpochMs,
+        rescheduleRecurring = nextFromEpochMs != null
+    ) { current ->
+        current.map {
+            if (it.id == ruleId && it.repeat == RecordingRepeat.ONCE) it.copy(executed = true) else it
+        }
     }
 
     suspend fun setLastRecordedFile(file: RecordedFile) {
@@ -159,8 +177,21 @@ class RecordingRepository(private val context: Context) {
             val volumes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
                 MediaStore.getExternalVolumeNames(context) else emptySet()
             for (known in dbHelper.getAll()) {
-                if (known.filePath.isNotEmpty() &&
-                    Environment.getExternalStorageState(File(known.filePath)) != Environment.MEDIA_MOUNTED) {
+                // MediaStore records can carry a relative Music/Opnames path;
+                // internal fallback/cache files also do not belong to a volume.
+                // Only absolute paths outside app-internal storage need this
+                // conservative mount check. Named MediaStore volumes below are
+                // checked independently, including for relative paths.
+                val file = File(known.filePath)
+                val internalPath = if (file.isAbsolute) {
+                    val path = file.canonicalPath
+                    listOf(context.filesDir, context.cacheDir).any { root ->
+                        val rootPath = root.canonicalPath
+                        path == rootPath || path.startsWith(rootPath + File.separator)
+                    }
+                } else false
+                if (file.isAbsolute && !internalPath &&
+                    Environment.getExternalStorageState(file) != Environment.MEDIA_MOUNTED) {
                     incomplete("recording-volume-unmounted")
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && known.uriString.startsWith("content://media/")) {

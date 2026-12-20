@@ -18,7 +18,16 @@ class TestStore {
  @Volatile var beforeEdit:Gate?=null
  @Volatile var afterCommit:Gate?=null
  @Volatile var failCommit=false
- val data:Flow<Preferences> = state
+ @Volatile var receiverRead:Gate?=null
+ val data:Flow<Preferences> = flow {
+   state.collect { snapshot ->
+     val gate=receiverRead
+     if(gate!=null && regression.ReceiverMain.isRunning) {
+       gate.entered.complete(Unit); gate.release.await()
+     }
+     emit(snapshot)
+   }
+ }
  suspend fun editImpl(block:suspend(Preferences)->Unit):Preferences {
    val gate=beforeEdit
    if(currentCoroutineContext()[CoroutineName]?.name=="held" && gate!=null) { gate.entered.complete(Unit); gate.release.await() }
