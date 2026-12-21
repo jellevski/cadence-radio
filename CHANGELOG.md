@@ -4,7 +4,19 @@ All notable changes to Cadence are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [7.4.1] - Unreleased
+## [7.4.2] - 2026-12-21
+
+`versionCode` 78
+
+### Fixed
+- YouTube Music: each track now gets its own streaming data source, so jumping to the next track or picking another song no longer fails with a "Source error" (`IllegalStateException` from a shared `DefaultDataSource`).
+- YouTube Music: progressive streams are fetched with a dedicated HttpURLConnection range source instead of Media3's DefaultHttpDataSource, which was receiving HTTP 403 from the stream server.
+- YouTube Music: a rejected progressive stream URL (HTTP 403/410) is retried once with a fresh resolve and otherwise falls back to SABR instead of failing the track; cancelled track loads no longer start a stray fallback session.
+
+### Tests
+- Added an Android instrumentation test guarding independent streaming sources for consecutive YouTube Music tracks.
+
+## [7.4.1] - 2026-12-20
 
 `versionCode` 77
 
