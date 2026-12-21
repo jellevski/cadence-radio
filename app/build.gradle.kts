@@ -12,8 +12,8 @@ android {
         applicationId = "nl.jelle.radiomuziek"
         minSdk = 26
         targetSdk = 36
-        versionCode = 77
-        versionName = "7.4.1"
+        versionCode = 78
+        versionName = "7.4.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

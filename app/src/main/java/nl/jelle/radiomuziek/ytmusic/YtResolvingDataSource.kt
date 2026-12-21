@@ -10,7 +10,10 @@ import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
+import java.io.InputStream
 import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
  * Databron voor de eigen speler die drie soorten bronnen aankan:
@@ -67,6 +70,7 @@ class YtStreamingDataSource(private val fallback: DataSource) : BaseDataSource(t
      */
     private var progressiveUrl: String? = null
     private var progressiveTried = false
+    private var progressiveSource: ProgressiveAudioDataSource? = null
 
     override fun open(dataSpec: DataSpec): Long {
         transferInitializing(dataSpec)
@@ -93,12 +97,13 @@ class YtStreamingDataSource(private val fallback: DataSource) : BaseDataSource(t
         // Al bepaald dat dit nummer progressief kan: elke (her)open is gewoon een
         // nieuwe Range-GET op dezelfde URL, met de juiste startpositie.
         progressiveUrl?.let { url ->
-            val spec = dataSpec.buildUpon()
-                .setUri(Uri.parse(url))
-                .setHttpRequestHeaders(mapOf("User-Agent" to YtInnerTubeClient.VISIONOS_USER_AGENT))
-                .build()
-            delegate = fallback
-            val length = fallback.open(spec)
+            val source = progressiveSource ?: ProgressiveAudioDataSource().also { progressiveSource = it }
+            delegate = source
+            val length = source.open(
+                dataSpec.buildUpon()
+                    .setUri(Uri.parse(url))
+                    .build()
+            )
             transferStarted(dataSpec)
             return length
         }
@@ -111,21 +116,57 @@ class YtStreamingDataSource(private val fallback: DataSource) : BaseDataSource(t
             val progressive = try {
                 YtInnerTubeClient.resolveProgressiveBlocking(videoId)
             } catch (error: Exception) {
+                if (Thread.currentThread().isInterrupted ||
+                    error.message?.contains("interrupt", ignoreCase = true) == true
+                ) {
+                    // ExoPlayer breekt een lopende load af door de thread te onderbreken.
+                    // Niet terugvallen op SABR: deze bron is al verlaten.
+                    throw IOException("YouTube Music-resolve onderbroken", error)
+                }
                 Log.w(TAG, "progressieve route mislukt (${error.message}), terugval naar SABR")
                 null
             }
             if (progressive != null && progressive.url.isNotBlank()) {
-                progressiveUrl = progressive.url
-                val spec = dataSpec.buildUpon()
-                    .setUri(Uri.parse(progressive.url))
-                    .setHttpRequestHeaders(mapOf("User-Agent" to YtInnerTubeClient.VISIONOS_USER_AGENT))
-                    .build()
-                delegate = fallback
-                val length = fallback.open(spec)
-                Log.i(TAG, "progressief: url#" + (progressive.url.hashCode() and 0xffff) +
-                    " mime=" + progressive.mimeType + " len=" + length)
-                transferStarted(dataSpec)
-                return length
+                var url = progressive.url
+                for (attempt in 1..2) {
+                    val source = ProgressiveAudioDataSource()
+                    progressiveSource = source
+                    delegate = source
+                    val length = try {
+                        source.open(
+                            dataSpec.buildUpon()
+                                .setUri(Uri.parse(url))
+                                .build()
+                        )
+                    } catch (error: IOException) {
+                        val code = (error as? androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)?.responseCode
+                        runCatching { source.close() }
+                        progressiveSource = null
+                        delegate = null
+                        if ((code == 403 || code == 410) && attempt == 1) {
+                            // De VISIONOS-URL is geweigerd (edge-afhankelijke controle). Een
+                            // verse resolve levert soms een werkende URL op een andere server.
+                            Log.w(TAG, "progressieve stream geweigerd (HTTP $code), nieuwe resolve proberen")
+                            val fresh = runCatching {
+                                YtInnerTubeClient.resolveProgressiveBlocking(videoId, forceRefresh = true)
+                            }.getOrNull()
+                            if (fresh != null && fresh.url.isNotBlank()) {
+                                url = fresh.url
+                                continue
+                            }
+                        }
+                        if (code == 403 || code == 410) {
+                            Log.w(TAG, "progressieve stream geweigerd (HTTP $code), terugval naar SABR")
+                        }
+                        progressiveUrl = null
+                        break
+                    }
+                    progressiveUrl = url
+                    Log.i(TAG, "progressief: url#${url.hashCode() and 0xffff}" +
+                        " mime=${progressive.mimeType} len=$length")
+                    transferStarted(dataSpec)
+                    return length
+                }
             }
         }
 
@@ -400,6 +441,7 @@ class YtStreamingDataSource(private val fallback: DataSource) : BaseDataSource(t
         sessionStartMs = 0L
         progressiveUrl = null
         progressiveTried = false
+        progressiveSource = null
     }
 
     private companion object {
@@ -418,20 +460,154 @@ class YtStreamingDataSource(private val fallback: DataSource) : BaseDataSource(t
     }
 }
 
-/** Fabriek die per speler een eigen [YtStreamingDataSource] maakt. */
+/**
+ * Minimale range-GET-bron voor googlevideo-streams.
+ *
+ * Bewust geen DefaultHttpDataSource: Media3's implementatie kreeg op de emulator
+ * met dezelfde headers als een gewone HttpURLConnection systematisch HTTP 403 van
+ * de streamserver. Deze bron gebruikt exact dezelfde HttpURLConnection-aanroep als
+ * de resolve- en zoekclient, die aantoonbaar wel wordt geaccepteerd.
+ */
+@OptIn(UnstableApi::class)
+private class ProgressiveAudioDataSource : BaseDataSource(true) {
+
+    private var connection: HttpURLConnection? = null
+    private var input: InputStream? = null
+    private var currentUri: Uri? = null
+    private var responseHeaders: Map<String, List<String>> = emptyMap()
+    private var bytesRemaining = C.LENGTH_UNSET.toLong()
+    private var started = false
+
+    override fun open(dataSpec: DataSpec): Long {
+        transferInitializing(dataSpec)
+        val conn = (URL(dataSpec.uri.toString()).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 20_000
+            requestMethod = "GET"
+            instanceFollowRedirects = true
+            setRequestProperty("User-Agent", YtInnerTubeClient.VISIONOS_USER_AGENT)
+            setRequestProperty("Accept-Encoding", "identity")
+        }
+        connection = conn
+        buildRangeHeader(dataSpec.position, dataSpec.length)?.let {
+            conn.setRequestProperty("Range", it)
+        }
+        val code = try {
+            conn.responseCode
+        } catch (error: IOException) {
+            runCatching { conn.disconnect() }
+            connection = null
+            throw error
+        }
+        if (code !in 200..299) {
+            val headers = cleanHeaders(conn)
+            val message = conn.responseMessage ?: ""
+            Log.w("YtProg", "HTTP $code van ${conn.url.host}, headers=$headers")
+            runCatching { conn.disconnect() }
+            connection = null
+            throw androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException(
+                code, message, null, headers, dataSpec, ByteArray(0)
+            )
+        }
+        val stream = conn.inputStream
+        if (dataSpec.position > 0L && code == 200) skipFully(stream, dataSpec.position)
+        input = stream
+        currentUri = dataSpec.uri
+        responseHeaders = cleanHeaders(conn)
+        val contentLength = conn.contentLengthLong
+        bytesRemaining = when {
+            dataSpec.length != C.LENGTH_UNSET.toLong() -> dataSpec.length
+            contentLength >= 0L -> if (code == 200 && dataSpec.position > 0L) {
+                (contentLength - dataSpec.position).coerceAtLeast(0L)
+            } else {
+                contentLength
+            }
+            else -> C.LENGTH_UNSET.toLong()
+        }
+        started = true
+        transferStarted(dataSpec)
+        return bytesRemaining
+    }
+
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        if (length == 0) return 0
+        if (bytesRemaining == 0L) return C.RESULT_END_OF_INPUT
+        val source = input ?: return C.RESULT_END_OF_INPUT
+        val toRead = if (bytesRemaining == C.LENGTH_UNSET.toLong()) {
+            length
+        } else {
+            minOf(length.toLong(), bytesRemaining).toInt()
+        }
+        val read = source.read(buffer, offset, toRead)
+        if (read == -1) return C.RESULT_END_OF_INPUT
+        if (bytesRemaining != C.LENGTH_UNSET.toLong()) bytesRemaining -= read
+        bytesTransferred(read)
+        return read
+    }
+
+    override fun getUri(): Uri? = currentUri
+
+    override fun getResponseHeaders(): Map<String, List<String>> = responseHeaders
+
+    override fun close() {
+        val wasStarted = started
+        started = false
+        try {
+            runCatching { input?.close() }
+            input = null
+            connection?.disconnect()
+            connection = null
+        } finally {
+            currentUri = null
+            responseHeaders = emptyMap()
+            if (wasStarted) transferEnded()
+        }
+    }
+
+    private fun skipFully(stream: InputStream, bytes: Long) {
+        var remaining = bytes
+        val scratch = ByteArray(8192)
+        while (remaining > 0L) {
+            val read = stream.read(scratch, 0, minOf(scratch.size.toLong(), remaining).toInt())
+            if (read == -1) throw IOException("Onverwacht einde stroom bij overslaan van $bytes bytes")
+            remaining -= read
+        }
+    }
+
+    private fun cleanHeaders(conn: HttpURLConnection): Map<String, List<String>> {
+        val fields = conn.headerFields ?: return emptyMap()
+        val result = LinkedHashMap<String, List<String>>(fields.size)
+        for ((key, value) in fields) {
+            if (key != null && value != null) result[key] = value
+        }
+        return result
+    }
+
+    private fun buildRangeHeader(position: Long, length: Long): String? {
+        if (position == 0L && length == C.LENGTH_UNSET.toLong()) return null
+        val end = if (length == C.LENGTH_UNSET.toLong()) "" else (position + length - 1).toString()
+        return "bytes=$position-$end"
+    }
+}
+
+/**
+ * Fabriek die per media source een eigen [YtStreamingDataSource] maakt.
+ *
+ * ExoPlayer roept [createDataSource] één keer per media source (nummer) aan en
+ * hergebruikt die instantie daarna voor heropeningen (seek, rebuffer) van
+ * hetzelfde nummer. Elke bron heeft een eigen [DefaultDataSource]; een
+ * gedeelde instantie laat twee nummers tegelijk dezelfde onderliggende bron
+ * openen, waarop `DefaultDataSource.open` met een `IllegalStateException`
+ * ("Source error") afbreekt zodra je van nummer wisselt of op volgende drukt.
+ */
 @OptIn(UnstableApi::class)
 class YtStreamingDataSourceFactory(context: Context) : DataSource.Factory {
     private val applicationContext = context.applicationContext
-    private var shared: YtStreamingDataSource? = null
 
     override fun createDataSource(): DataSource {
-        // Dezelfde instantie hergebruiken: ExoPlayer maakt per bron een DataSource
-        // aan, maar de SABR-sessie (en dus de buffer) moet binnen één nummer
-        // behouden blijven.
-        val existing = shared ?: YtStreamingDataSource(
+        return YtStreamingDataSource(
             DefaultDataSource.Factory(applicationContext).createDataSource()
-        ).also { shared = it }
-        return existing
+        )
     }
 }
 
